@@ -24,5 +24,9 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `det_form_worst.py` | `python3 det_form_worst.py 1500` | 和を大きくする数列の探索と、掛け算の波との相関 |
 | `det_form_zoo.py` | `python3 det_form_zoo.py 1500` | 波でない構造的な数列での値、変数 2 つを素数にした行列の特異値 |
 | `pell_trace.py` | `python3 pell_trace.py` | チェビシェフ写像での不変性、類群の 2 階数と双子素数（要 cypari） |
+| `ff_det_form.py`、`ff_two_point.py` | `python3 ff_det_form.py` など | F_3[t] での 4 変数の和、3 乗の方向の 1 周期分の 2 点和 |
+| `det_more.py`、`det_starts.py` | `python3 det_more.py` など | 極値の近く、滑らかな変数 1 つの場合、出発点による違い（`det_form_worst.py` と同じ場所で実行） |
+| `det_anomaly.py`〜`det_anomaly3.py`、`det_check_random.py` | 順に実行 | 波と合わないように見えた数列の解析（周波数の大きい波だった）と、到達点の再確認 |
+| `one_sided.py` | `python3 one_sided.py` | 片側の形：S₁、S₂ と素因数の個数ごとの内訳、ずらした素数の上の μ の和 |
 
 結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`（後半）にまとめています。
