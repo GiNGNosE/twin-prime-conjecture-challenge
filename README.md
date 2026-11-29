@@ -26,9 +26,11 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 
 - OpenAI, *Prime Predecessors with an Even Number of Prime Factors*（2026-09-17）
 - OpenAI, *Weighted dilation graphs, smooth shifted primes and totient fibers*（2026-09-24）
+- OpenAI, *The Poisson–Dirichlet law for prime predecessors*（2026-09-24）。2026-11-30 から参照（`docs/14-other-manuscripts.md`）
 - 公開場所：<https://github.com/openai/math>
 
-どちらも AI が書いた未査読の原稿です。このリポジトリには原稿の本文を複製していません。
+いずれも AI が書いた未査読の原稿で、Lean の形式化はついていません。このリポジトリには原稿の本文を複製していません。
+同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
 
 ## 構成
 
@@ -47,6 +49,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/11-how-accurate.md` | 足りない不等式に必要な精度（定数倍で足りる）、長方形の個数による言い換え、既知の上界との距離 |
 | `docs/12-below-two.md` | 2 倍を下回る余地の候補を当たった記録、λ(p+2) の打ち消しへの絞り込み、出せる上界の訂正 |
 | `docs/13-what-the-method-reaches.md` | 原稿の証明を段階ごとに追った結果：届く主張（素数 × 小さい因子の対）、同じ定理から出るチャウラ型の系、印が外せない理由 |
+| `docs/14-other-manuscripts.md` | 同じ公開資料の他の原稿（2 点のチャウラ予想、素数の 1 つ前の数の素因数の分布）の内容と、そこから出る主張、双子素数に届かない理由の更新 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
