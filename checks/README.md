@@ -30,5 +30,6 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `one_sided.py` | `python3 one_sided.py` | 片側の形：S₁、S₂ と素因数の個数ごとの内訳、ずらした素数の上の μ の和 |
 | `parity_split.py` | `python3 parity_split.py` | 片側の形を偶奇で分けた恒等式の確認、各項の正負の部分、等差数列の中の λ(p+2) |
 | `f2_rank.py`、`f2_types.py` | `python3 f2_rank.py` など | 粗い対の間の乗法的な関係の個数（F₂ 上の階数）と、対の種類ごとの内訳 |
+| `four_sums.py` | `python3 four_sums.py` | 粗い対の上の 4 つの和と双子素数の個数の一致、粗い数の上の λ の平均、λ を使った片側の形 |
 
 結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`（後半）にまとめています。
