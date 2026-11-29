@@ -34,5 +34,10 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `bloch_check.py` | `python3 bloch_check.py`（`checks/` の中で実行） | 周期性による移し替え：整数の上のノルムと、剰余の模型でのノルムの一致 |
 | `moments_small_vs_haar.py`、`moments_small_windows.py`、`moments_threshold.py` | 同上（数分かかる） | 小さい整数の区間での閉じた歩みの和を、剰余が独立一様な模型と比べる |
 | `trace_loss.py` | 同上 | 「最大固有値は跡以下」で実際にどれだけ失っているか |
+| `sieve_lp.py`、`lp_tables.py`、`lp_gamma.py`、`lp_refine.py` | `python3 sieve_lp.py` など（`checks/` の中で実行、数分） | 素数を出すのに必要な双線形情報の量：仮想の世界を探す線形計画。文献の値との照合、範囲と水準を変えた表 |
+| `m3.py` | `python3 m3.py` | 具体的な仮想の世界のしきい値（$M_3(\theta)=1/2$ となる $\theta$） |
+| `type2_svd.py`、`type2_svd_rect.py` | `python3 type2_svd.py big` | 必要な双線形の和の最大特異値を、独立な乱数の模型と比べる |
+| `six_form.py`、`six_form_se.py` | `python3 six_form.py 200` | $abc-def=2$ の 6 変数の和を大きくできる係数の探索、$\lambda$ の値の有意性 |
+| `pseudo_twin.py` | `python3 pseudo_twin.py` | 模型の数列（擬似双子素数）の個数と、本物の相手の集合との構造の違い |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`（後半）にまとめています。
