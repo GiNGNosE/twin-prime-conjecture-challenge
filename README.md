@@ -39,6 +39,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/03-verification-log.md` | 読んだ範囲と数値検算の記録 |
 | `docs/04-findings-and-strategy.md` | 得られた知見と、双子素数に向けた方針 |
 | `docs/05-new-structures.md` | 「素数をさらに分解する」構造の探索（12 通りの検討と数値確認） |
+| `docs/06-predictors-and-exponential-worlds.md` | 素数を出す数・関数を仮定した場合の帰結、足し算を掛け算に移す試み |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 

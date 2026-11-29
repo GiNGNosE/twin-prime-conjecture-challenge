@@ -15,5 +15,9 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `zeros_gen.py`、`zeros_resolution.py` | `python3 zeros_gen.py 1000 && python3 zeros_resolution.py` | ゼータの零点から素数を再現するのに必要な零点の数 |
 | `circle_method_arcs.py` | `python3 circle_method_arcs.py` | 双子素数の和の周波数ごとの内訳 |
 | `arithmetic_derivative_check.py` | `python3 arithmetic_derivative_check.py` | 算術的な微分とヤコビ記号の恒等式 |
+| `prime_machines.py` | `python3 prime_machines.py` | 素数を順に出す分数の列と定数、打ち切りの影響、Robinson の恒等式 |
+| `character_predictor.py` | `python3 character_predictor.py` | μ を真似る指標から作った素数の予測関数の純度（実在の指標と仮想の関数） |
+| `character_records.py` | `python3 character_records.py` | 小さい素数で −1 が最も長く続く実指標の記録 |
+| `smooth_pairs.py` | `python3 smooth_pairs.py` | 7 以下の素因数だけの数で差が 2 の組 |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`（後半）にまとめています。
