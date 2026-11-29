@@ -42,5 +42,7 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `lp_eta.py`、`lp_eta_onesided.py` | `python3 lp_eta.py 60 5`（十数分） | 双線形の情報が粗い場合（両側・片側）に残る素数の下界 |
 | `rectangles.py` | `python3 rectangles.py`（数分） | 「mn−2 が素数」のグラフの長方形の個数を、予測・乱数のグラフ・偶奇の世界と比べる |
 | `lp_patterns.py`、`lp_patterns_g0.py` | `python3 lp_patterns.py` | どの型の個数が分かれば足りるか（目安）と、小さい素因数を許したときの変化 |
+| `folded_identity.py` | `python3 folded_identity.py` | 約数を √n 未満に折り返した恒等式 $T=S_1-S_\lambda$ の確認と内訳 |
+| `lp_lambda.py`、`lp_lambda_b.py`、`lp_eta_g0.py` | `python3 lp_lambda.py`（十数分） | λ を掛けた 1 変数の情報だけで足りるか、必要な水準と精度、切り捨てへの依存 |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`（後半）にまとめています。
