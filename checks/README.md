@@ -9,6 +9,7 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `lifespan_check.py` | `python3 lifespan_check.py` | 素数 1 個の寿命の展開 |
 | `memory_identity_check.py` | `python3 memory_identity_check.py` | 記憶の恒等式（両辺を別々に実装して比較） |
 | `root_number_check.py` | `python3 root_number_check.py 12001` | 曲線の符号と λ(n)λ(n+2) の関係 |
+| `reading_checks.py` | `python3 reading_checks.py` | 原稿 02、04、06 節と補題 2.9、7.4 で使われる補題・恒等式（解の個数、ふるいの挟み込み、密度の積分恒等式） |
 | `representation_counts.py` | `python3 representation_counts.py` | 平方の和への表し方の個数と素数の判定、双子素数と 2 次曲面の点の対応 |
 | `ff_moebius_periodicity.py` | `python3 ff_moebius_periodicity.py` | F_3[t] で μ(f+g³) が g mod f' だけで決まること |
 | `liouville_additive_structure.py` | `python3 liouville_additive_structure.py` | 整数の λ に足し算の方向の構造があるかの検定 |
