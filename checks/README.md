@@ -41,5 +41,6 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `pseudo_twin.py` | `python3 pseudo_twin.py` | 模型の数列（擬似双子素数）の個数と、本物の相手の集合との構造の違い |
 | `lp_eta.py`、`lp_eta_onesided.py` | `python3 lp_eta.py 60 5`（十数分） | 双線形の情報が粗い場合（両側・片側）に残る素数の下界 |
 | `rectangles.py` | `python3 rectangles.py`（数分） | 「mn−2 が素数」のグラフの長方形の個数を、予測・乱数のグラフ・偶奇の世界と比べる |
+| `lp_patterns.py`、`lp_patterns_g0.py` | `python3 lp_patterns.py` | どの型の個数が分かれば足りるか（目安）と、小さい素因数を許したときの変化 |
 
 結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`（後半）にまとめています。
