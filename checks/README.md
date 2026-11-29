@@ -49,5 +49,6 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `bilinear_chowla.py` | `python3 bilinear_chowla.py`（1 分程度） | 行列 λ(ef+2) の最大特異値を、独立な符号の行列と比べる |
 | `semiprime_twin.py` | `python3 semiprime_twin.py 2e8` | N = p'P'（素数 2 個）で N−2 = s·q となる個数と、大きい素数を代用に置き換えた値の比較 |
 | `almost_twin_constant.py` | `python3 almost_twin_constant.py 2e8` | `almost_twin.py` の個数を、局所密度からの予測（主項の定数）と照合 |
+| `marked_unmarked_split.py` | `python3 marked_unmarked_split.py 1e8 0.45 5 7`（30 秒程度） | $\sum_p\Lambda(p+2)$ を、約数 $d\le\alpha$ の部分と残りに分け、$p+2$ が印の素数を持つ場合と持たない場合で比べる（docs/16 §3） |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`、`docs/13-what-the-method-reaches.md`、`docs/14-other-manuscripts.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`、`docs/13-what-the-method-reaches.md`、`docs/14-other-manuscripts.md`、`docs/16-modulus-is-not-the-obstacle.md`（後半）にまとめています。
