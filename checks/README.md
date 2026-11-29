@@ -20,5 +20,9 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `character_predictor.py` | `python3 character_predictor.py` | μ を真似る指標から作った素数の予測関数の純度（実在の指標と仮想の関数） |
 | `character_records.py` | `python3 character_records.py` | 小さい素数で −1 が最も長く続く実指標の記録 |
 | `smooth_pairs.py` | `python3 smooth_pairs.py` | 7 以下の素因数だけの数で差が 2 の組 |
+| `det_form_mu.py` | `python3 det_form_mu.py` | 行列式の式 ad−bc=2 の上の 4 変数の和（μ、λ、無作為な符号） |
+| `det_form_worst.py` | `python3 det_form_worst.py 1500` | 和を大きくする数列の探索と、掛け算の波との相関 |
+| `det_form_zoo.py` | `python3 det_form_zoo.py 1500` | 波でない構造的な数列での値、変数 2 つを素数にした行列の特異値 |
+| `pell_trace.py` | `python3 pell_trace.py` | チェビシェフ写像での不変性、類群の 2 階数と双子素数（要 cypari） |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`（後半）にまとめています。
