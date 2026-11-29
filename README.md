@@ -12,11 +12,12 @@
 
 | 項目 | 状態 |
 |---|---|
-| P₂ | **条件つき**。OpenAI が 2026 年に公開した AI 生成の原稿（未査読）の定理が正しければ従う、という段階 |
+| P₂ | **このリポジトリの成果ではない**。2026-10-14 に Lü–Wang–Wu（arXiv:2610.20242、未査読）が、より強い主張 $\sum_{p\le x}\mu(p+2)=o(\pi(x))$ の証明を公開済みで、P₂ はその系。ここでの導出は、同じ公開資料の別の原稿の方法を、それを知らずに遅れてたどったもの（`docs/15-literature-survey-2026-11.md`） |
 | 原稿の定理の検証 | 中心の定理を原文で通読し、誤りは見つかっていない。査読の代わりにはならない |
 | p+2 版への書き換え | 変更点を特定済み（`docs/02-p2-adaptation.md`）。全文の書き下しは未了 |
 | Lean による形式化 | 代数・組合せの補題 3 本のみ（`lean/`）。解析的な部分は未着手 |
-| 双子素数予想 | 未解決。この方法では届かない理由を `docs/04-findings-and-strategy.md` に整理 |
+| 双子素数予想 | 未解決（2026-11-30 に公開成果を調べ直して確認）。この方法では届かない理由を `docs/04-findings-and-strategy.md`、残る距離の言い直しを `docs/15-literature-survey-2026-11.md` §3 に整理 |
+| 外部の成果の確認 | 2026-11-30 に初めて系統的に調査。それ以前の docs/01〜14 は 2026 年 6 月より後の成果を踏まえていない箇所がある |
 
 P₂ は双子素数予想ではありません。P₂ で得られる p+2 は、小さい素数を含む多数の素因数を持ちます。
 
@@ -28,6 +29,8 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - OpenAI, *Weighted dilation graphs, smooth shifted primes and totient fibers*（2026-09-24）
 - OpenAI, *The Poisson–Dirichlet law for prime predecessors*（2026-09-24）。2026-11-30 から参照（`docs/14-other-manuscripts.md`）
 - 公開場所：<https://github.com/openai/math>
+- G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*（arXiv:2610.20242、2026-10-14）。上の方法を $p+2$ に移した論文。2026-11-30 に存在を確認
+- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20）
 
 いずれも AI が書いた未査読の原稿で、Lean の形式化はついていません。このリポジトリには原稿の本文を複製していません。
 同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
@@ -50,6 +53,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/12-below-two.md` | 2 倍を下回る余地の候補を当たった記録、λ(p+2) の打ち消しへの絞り込み、出せる上界の訂正 |
 | `docs/13-what-the-method-reaches.md` | 原稿の証明を段階ごとに追った結果：届く主張（素数 × 小さい因子の対）、同じ定理から出るチャウラ型の系、印が外せない理由 |
 | `docs/14-other-manuscripts.md` | 同じ公開資料の他の原稿（2 点のチャウラ予想、素数の 1 つ前の数の素因数の分布）の内容と、そこから出る主張、双子素数に届かない理由の更新 |
+| `docs/15-literature-survey-2026-11.md` | 2026 年 6 月以降の公開成果の調査：すでに公開されていた主張との対応、検証の状態、双子素数まで残る距離の言い直し |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
@@ -64,6 +68,8 @@ lake build
 ## English summary
 
 Working notes toward the twin prime conjecture. **Nothing here is a proof.** The first milestone is the
-statement P₂ (infinitely many primes p with λ(p+2) = −1). It is *conditional* on unrefereed AI-generated
-manuscripts released by OpenAI in 2026; this repository records how their argument for p−1 transfers to p+2,
-what was checked (reading, numerical checks, three lemmas formalised in Lean 4), and what remains open.
+statement P₂ (infinitely many primes p with λ(p+2) = −1). **P₂ is not a result of this repository**: a
+stronger statement (Σ_{p≤x} μ(p+2) = o(π(x))) was posted by Lü, Wang and Wu on 2026-10-14 (arXiv:2610.20242,
+unrefereed), adapting a manuscript from the same OpenAI collection. This repository records a later walk
+through a similar adaptation made without knowledge of that paper, what was checked (reading, numerical checks, three lemmas formalised in Lean 4), a survey
+of results published since June 2026 (`docs/15`), and what remains open.
