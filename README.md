@@ -41,6 +41,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/05-new-structures.md` | 「素数をさらに分解する」構造の探索（12 通りの検討と数値確認） |
 | `docs/06-predictors-and-exponential-worlds.md` | 素数を出す数・関数を仮定した場合の帰結、足し算を掛け算に移す試み |
 | `docs/07-new-mechanisms.md` | 粗い数に働く仕組みの候補を試した記録（行列式の式の上の 4 変数の和、数値探索） |
+| `docs/08-parity-margin.md` | 片側の形の内訳と、符号の違う項を結ぶ関係が既存の情報からは出ない理由 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
