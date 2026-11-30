@@ -31,6 +31,9 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - 公開場所：<https://github.com/openai/math>
 - G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*（arXiv:2610.20242、2026-10-14）。上の方法を $p+2$ に移した論文。2026-11-30 に存在を確認
 - J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20）
+- W. Sawin, M. Shusterman, *On the Chowla and twin primes conjectures over $\mathbb F_q[T]$*（arXiv:1808.04001、Ann. of Math. 2022）
+- H. A. Helfgott, *On the behaviour of root numbers in families of elliptic curves*（arXiv:math/0408141）
+- L. Wang, Zenodo 10.5281/zenodo.23733715、10.5281/zenodo.23804621（2026-10、AI 支援・未査読。説明文のみ確認）
 
 いずれも AI が書いた未査読の原稿で、Lean の形式化はついていません。このリポジトリには原稿の本文を複製していません。
 同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
@@ -59,6 +62,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/18-determinant-sums.md` | 行列式の条件つきの 4 変数の和を、滑らかな変数の個数で分けた文献の現状。双子素数の和の Vaughan の恒等式による分解と数値、残る量（印を持たない合成数の対） |
 | `docs/19-semiprime-twins.md` | 2 個の素数の積どうしの差 2 の現状、双子素数の個数との正確な関係（未知量は 1 つ）と数値、偶数個の側から下界が取れない理由。docs/15〜19 の整理の表 |
 | `docs/20-two-variable-and-mobius-form.md` | 2 次体（2 変数）の形が双子素数に新しい情報を与えない理由。$\mu$ を両側で使った形と、既知の評価が届く領域・届かない領域の数値。関数体での証明との対応 |
+| `docs/21-function-field-mechanism-over-integers.md` | 関数体での証明（Sawin–Shusterman）の整数版を探した記録。仕組みを 3 つの部品に分けた整数側の状況、$\mathbb F_3[T]$ での小さい例と打ち消しの実測、$\lambda(n)\lambda(n+2)$ を楕円曲線の根数で書く式（既知の辞書の具体形）、$q$ が大きくなければならない理由 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
