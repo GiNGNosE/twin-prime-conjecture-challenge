@@ -57,5 +57,6 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `ff_coset_character.py` | `python3 ff_coset_character.py 7`（1 秒） | $\mathbb F_3[T]$ で Pellet の公式と、微分が同じ剰余類の上で $\mu$ が法 $r'$ の指標になることを総当たりで確認し、例を 1 つ表にする（docs/21 §2.2） |
 | `ff_coset_sums.py` | `python3 ff_coset_sums.py 200 7 6,9,12,15,18,21`（40 秒） | $q=3$ で、その剰余類の上の $\mu$ の和と 2 点の和が実際にどれだけ打ち消すかを測り、証明済みの上界と並べる（docs/21 §3.3） |
 | `root_number_twin.py` | `python3 root_number_twin.py 300000`（5 秒、`cypari` が必要） | $y^2=x(x-n)(x+2)$ の根数と $\lambda(n)\lambda(n+2)$ の関係、1 点の形 $\mu(n)=\pm w(E'_n)$、$q$ 展開から符号を読む方法の照合（docs/21 §4） |
+| `ff_digit_formula.py` | `python3 ff_digit_formula.py 6`（30 秒） | $\mathbb F_3[T]$ で $\mu$ を $U=T^3$ の 3 つの桁の Jacobi 記号で書く式の照合と、$f''=0$ の平面の上の 2 点の和（docs/21 §8） |
 
 結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`、`docs/13-what-the-method-reaches.md`、`docs/14-other-manuscripts.md`、`docs/16-modulus-is-not-the-obstacle.md`、`docs/17-mark-ceiling.md`、`docs/18-determinant-sums.md`、`docs/19-semiprime-twins.md`、`docs/20-two-variable-and-mobius-form.md`、`docs/21-function-field-mechanism-over-integers.md`（後半）にまとめています。
