@@ -35,7 +35,9 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - H. A. Helfgott, *On the behaviour of root numbers in families of elliptic curves*（arXiv:math/0408141）
 - L. Wang, Zenodo 10.5281/zenodo.23733715、10.5281/zenodo.23804621（2026-10、AI 支援・未査読。説明文のみ確認）
 - M. O. Rubinstein, *An outline of the shortened proof of the Riemann Hypothesis*（第 1.5 版、2026-11-27、https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ 。要約で読んだ。`docs/24`、`docs/25`）
-- N. Kandhil, A. Languasco, P. Moree, *Pair correlation of zeros of Dirichlet L-functions: a possible path towards the conjectures of Chowla, Elliott–Halberstam and Montgomery*（Math. Ann. 394 (2026), article 43。要旨のみ確認。`docs/25` §4）
+- N. Kandhil, A. Languasco, P. Moree, *Pair correlation of zeros of Dirichlet L-functions: a possible path towards the conjectures of Chowla, Elliott–Halberstam and Montgomery*（Math. Ann. 394 (2026), article 43。arXiv:2411.19762。要約で確認。`docs/25` §4、`docs/26` §3）
+- J. P. Keating, D. J. Smith, *Twin prime correlations from the pair correlation of Riemann zeros*（arXiv:1903.07057。要約で確認。`docs/26` §3）
+- L. Alpöge, 発表文（https://alpo.ge/remark.pdf 、2026-11-20。要約で確認。`docs/26` §5）
 
 最初の 3 本（OpenAI の原稿）は AI が書いた未査読の原稿で、Lean の形式化はついていません。それ以外は人の著者による論文・解説です（査読の有無は各行のとおり）。このリポジトリには原稿の本文を複製していません。
 同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
@@ -69,6 +71,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/23-fifth-mechanism-screening.md` | 既知の 4 つ以外に偶奇を区別できる情報源があるかの探索。判定の基準（感度と独立な計算）と、6 つの候補（根数と Selmer 群、跡公式、素因数の個数についての解析接続など）の判定 |
 | `docs/24-fifth-mechanism-screening-2.md` | 探索の続き。一般リーマン予想の形式証明の仕組み（惰性的な素数についての片側の鋭い上界を、割り切れと大きさの比較で出す）とその検算、双子素数に届かない理由、候補 D ほか 5 件の判定、感度の測定 |
 | `docs/25-divisibility-versus-size-toy-model.md` | 形式証明の仕組みの縮小模型（形式群の指数関数の Hankel 行列式で、片側の評価の先頭の項が鋭く出る）、高さを指定した形式群で双子素数を割り切れで検出できるが大きさが計算できないこと、片側の上界への書き直しと数値、一般リーマン予想の後に残る 2 段の仮定 |
+| `docs/26-twin-primes-in-terms-of-zeros.md` | 双子素数の和を $\zeta$ の零点の 2 次形式として書いた記録。零点からの数値での再現、必要な主張が「符号の定まらない形式の片側の下界」であること、水準 $1/2$ 超を導く既知の仮定（零点の対相関の上界）とは種類が違うこと、Tao の記事と Alpöge の発表文の内容 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
