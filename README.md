@@ -43,6 +43,8 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - L. Wang, *Why expansion methods for Chowla do not reach twin primes*, v1.2（Zenodo 10.5281/zenodo.23734041、2026-10-28。AI の補助つき・未検証と明記。記録の説明文を要約で確認。`docs/29` §6）
 - B. Gross, D. Zagier, *On singular moduli*（J. reine angew. Math. 355 (1985)。記憶による引用、`docs/29` §4.3 で 10 組を数値で確認）
 - J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20。要旨で確認）
+- R. Zhang, *A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis*（IHES、2026-11-22。著者が「第 2 節以降の大半は AI が書いた」と明記。前半を要約で確認。`docs/30`）
+- N. C. Ankeny, *Representations of primes by quadratic forms*（Amer. J. Math. 74 (1952)）、J. Kubilius（1955）：Hecke の $L$ 関数の一般リーマン予想の下で $p=a^2+b^2$、$b\ll\log p$（他の論文の引用で確認。`docs/30` §6）
 
 最初の 3 本（OpenAI の原稿）は AI が書いた未査読の原稿で、Lean の形式化はついていません。それ以外は人の著者による論文・解説です（査読の有無は各行のとおり）。このリポジトリには原稿の本文を複製していません。
 同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
@@ -80,6 +82,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/27-grh-as-input.md` | 一般リーマン予想を入力に入れたときに印の方法の各段が動くかの点検（壁は動かない）と、素数の対についての条件つき定理の棚卸し。ずれについて平均した形（窓 $\log^{6+\varepsilon}X$、例外 $O(H^{1/2}\log^3X)$ 個）と、双子素数までに残る距離 |
 | `docs/28-prime-pairs-on-average-under-grh.md` | 一般リーマン予想の下で、ずれ $h\le H$ について平均した素数の対の評価 $\sum_{h\le H}(r(h)-\mathfrak S(h)X)^2\ll H^{1/2}X^2\log^3X$ の証明の書き下し（補題 16 本）、数値での検算、正定値性から出る制約。双子素数予想の証明ではない |
 | `docs/29-substitutes-for-the-derivative.md` | 形式証明の「整数の微分の代用品」の読解（微分されるのは補助のテータ関数で、重複度の役は $p$ 進付値）、関数体の証明の部品との照合（微分の役は余因子の固定・族の大きさ・素数ごとの符号 $-1$ の 3 つ）、整数への移し替えの試みと失敗の理由、整数で $-1$ を出す仕組みの一覧（Gross–Zagier の公式、新形式の個数、類数による双子素数の判定）。代用品は見つかっていない |
+| `docs/30-signs-in-the-theta-chain.md` | 形式証明の解説の第 III 部以降と R. Zhang の覚え書きの読解：テータリフトの鎖に局所符号の条件はなく、符号は補助の 2 次指標 2 つだけ（補助の体は小さい素数が全て分裂するように選ばれる）。指標による「なりすまし」と篩の組み合わせが使えない理由と数値。約数 $\sqrt x$ で切った分解の数値。5 つの仕組みが固定したずれ 2 で詰まる場所の一覧 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
