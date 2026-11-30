@@ -12,10 +12,14 @@ With S_N(h) = sum_{a mod N} (a(a+1)/N) e(h a / N):
       sum_n mu(n(n+2)) that comes from a much smaller than sqrt(n).  The partial sums do not converge:
       c_a is of size 1/3 or so whenever a(a+1) is 4^k * 3 * square (a Pell equation).
 
+  T6  (1/N) sum_h |S_N(h)/sqrt N|^s is close to m(s)^omega(N), m(s) = E|2 cos theta|^s for the Sato-Tate measure
+      = (2/pi) 2^s B((s+1)/2, 3/2);  m(1) = 8/(3 pi), m(4) = 2, m(6) = 5.  So the moments of the Fourier side are
+      the values of w^omega(N) at w = m(s): the same data as the generating function of section 4.
+
 usage: python3 jacobi_autocorrelation.py
 needs numpy, cypari
 """
-from math import sqrt, pi
+from math import sqrt, pi, gamma
 import numpy as np
 from cypari import pari
 
@@ -135,3 +139,16 @@ for a in (3, 4, 11, 15, 27):
     vals = [int(pari.kronecker(x, n * (n + 2))) for n in range(1, 2 * per, 2)]
     errs.append(abs(sum(vals) / len(vals) - c_of(a)))
 print(f"    direct averages for a in (3, 4, 11, 15, 27) agree with the formula to {max(errs):.1e}")
+
+
+# T6: general moments
+def m_of(s):
+    return (2 / pi) * 2 ** s * gamma((s + 1) / 2) * gamma(1.5) / gamma(s / 2 + 2)
+
+
+print("T6  N: (1/N) sum_h |S_N(h)/sqrt N|^s  versus  m(s)^omega(N), for s = 1, 3, 6")
+for N in (8999, 9973, 83 * 107, 97 * 101, 41 * 43 * 47, 23 * 29 * 31 * 37):
+    ps = factor(N)
+    A = np.abs(S_of(N, ps)) / sqrt(N)
+    print("      " + f"{N} = {'*'.join(map(str, ps))}: "
+          + ", ".join(f"{(A ** s).mean():.3f} vs {m_of(s) ** len(ps):.3f}" for s in (1, 3, 6)))
