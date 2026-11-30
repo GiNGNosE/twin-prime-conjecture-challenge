@@ -50,8 +50,8 @@ Python 3（numpy）で動きます。`root_number_check.py` は `cypari`、下�
 | `semiprime_twin.py` | `python3 semiprime_twin.py 2e8` | N = p'P'（素数 2 個）で N−2 = s·q となる個数と、大きい素数を代用に置き換えた値の比較 |
 | `almost_twin_constant.py` | `python3 almost_twin_constant.py 2e8` | `almost_twin.py` の個数を、局所密度からの予測（主項の定数）と照合 |
 | `vaughan_twin_split.py` | `python3 vaughan_twin_split.py 1e7 0.2 5 47`（数秒） | $\sum\Lambda(n)\Lambda(n+2)$ を Vaughan の恒等式で 4 つの部分に分け、(II,II) を印の有無で分ける。恒等式の照合つき（docs/18） |
-| `rough_pair_types.py` | `python3 rough_pair_types.py 1e7 47`（数秒） | 小さい素因数を持たない対 $(n,n+2)$ を素因数の個数で分けた重みつきの個数と、（素数, 素数）−（合成数, 合成数）の恒等式（docs/18 §3） |
+| `rough_pair_types.py` | `python3 rough_pair_types.py 1e7 47`、`python3 rough_pair_types.py 4e7 342 0.5`（数秒〜1 分） | 小さい素因数を持たない対 $(n,n+2)$ を素因数の個数で分けた重みつきの個数、（素数, 素数）−（合成数, 合成数）の恒等式、偶奇の和 $R,S_1,S_2,S_{12}$ と双子素数の個数の関係（docs/18 §3、docs/19 §2） |
 | `large_marks_offdiag.py` | `python3 large_marks_offdiag.py 2e7 11`（数秒） | 印を 1 個の素数とし、その大きさを $\exp(\sqrt{\log X})$ の先まで上げたとき、2 乗和の非対角部分が自明な上界に比べて小さいままか（docs/17 §4） |
 | `marked_unmarked_split.py` | `python3 marked_unmarked_split.py 1e8 0.45 5 7`（30 秒程度） | $\sum_p\Lambda(p+2)$ を、約数 $d\le\alpha$ の部分と残りに分け、$p+2$ が印の素数を持つ場合と持たない場合で比べる（docs/16 §3） |
 
-結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`、`docs/13-what-the-method-reaches.md`、`docs/14-other-manuscripts.md`、`docs/16-modulus-is-not-the-obstacle.md`、`docs/17-mark-ceiling.md`、`docs/18-determinant-sums.md`（後半）にまとめています。
+結果は `docs/03-verification-log.md`（前半）と `docs/05-new-structures.md`、`docs/06-predictors-and-exponential-worlds.md`、`docs/07-new-mechanisms.md`、`docs/08-parity-margin.md`、`docs/09-mark-window-barrier.md`、`docs/10-missing-information.md`、`docs/11-how-accurate.md`、`docs/12-below-two.md`、`docs/13-what-the-method-reaches.md`、`docs/14-other-manuscripts.md`、`docs/16-modulus-is-not-the-obstacle.md`、`docs/17-mark-ceiling.md`、`docs/18-determinant-sums.md`、`docs/19-semiprime-twins.md`（後半）にまとめています。
