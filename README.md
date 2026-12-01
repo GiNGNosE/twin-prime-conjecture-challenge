@@ -30,7 +30,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - OpenAI, *The Poisson–Dirichlet law for prime predecessors*（2026-09-24）。2026-11-30 から参照（`docs/14-other-manuscripts.md`）
 - 公開場所：<https://github.com/openai/math>
 - G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*（arXiv:2610.20242、2026-10-14）。上の方法を $p+2$ に移した論文。2026-11-30 に存在を確認
-- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20）
+- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20。HTML 版を 1 区間を除いて要約で読んだ。`docs/16` §1、`docs/17`、`docs/32` §1）
 - W. Sawin, M. Shusterman, *On the Chowla and twin primes conjectures over $\mathbb F_q[T]$*（arXiv:1808.04001、Ann. of Math. 2022）
 - H. A. Helfgott, *On the behaviour of root numbers in families of elliptic curves*（arXiv:math/0408141）
 - L. Wang, Zenodo 10.5281/zenodo.23733715、10.5281/zenodo.23804621（2026-10、AI 支援・未査読。説明文のみ確認）
@@ -42,9 +42,10 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - H. Li, Z. Liu, *Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes*（arXiv:2610.26756。要旨で確認。`docs/27` §3）
 - L. Wang, *Why expansion methods for Chowla do not reach twin primes*, v1.2（Zenodo 10.5281/zenodo.23734041、2026-10-28。AI の補助つき・未検証と明記。記録の説明文を要約で確認。`docs/29` §6）
 - B. Gross, D. Zagier, *On singular moduli*（J. reine angew. Math. 355 (1985)。記憶による引用、`docs/29` §4.3 で 10 組を数値で確認）
-- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*（arXiv:2611.28392、2026-11-20。要旨で確認）
 - R. Zhang, *A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis*（IHES、2026-11-22。著者が「第 2 節以降の大半は AI が書いた」と明記。前半を要約で確認。`docs/30`）
 - N. C. Ankeny, *Representations of primes by quadratic forms*（Amer. J. Math. 74 (1952)）、J. Kubilius（1955）：Hecke の $L$ 関数の一般リーマン予想の下で $p=a^2+b^2$、$b\ll\log p$（他の論文の引用で確認。`docs/30` §6）
+- 「第 3 の道」（$p+2$ の最大の素因数）：arXiv:2508.18285、Y. Ding, Z. Wang, arXiv:2510.04026（序文を検索結果で確認。`docs/32` §1）
+- arXiv:2508.12340（*On the analytic rank of the twin prime elliptic curve $y^2=x(x-2)(x-p)$*）、M. Young, arXiv:math/0412464、arXiv:0708.4042（検索結果の抜粋で確認。`docs/32` §3）
 
 最初の 3 本（OpenAI の原稿）は AI が書いた未査読の原稿で、Lean の形式化はついていません。それ以外は人の著者による論文・解説です（査読の有無は各行のとおり）。このリポジトリには原稿の本文を複製していません。
 同じ公開資料には約 730 本の原稿があり、対数平均なしの 2 点のチャウラ予想を主張する原稿（形式化つきとされる）も含まれます。こちらでは構築・照合していません。
@@ -84,6 +85,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/29-substitutes-for-the-derivative.md` | 形式証明の「整数の微分の代用品」の読解（微分されるのは補助のテータ関数で、重複度の役は $p$ 進付値）、関数体の証明の部品との照合（微分の役は余因子の固定・族の大きさ・素数ごとの符号 $-1$ の 3 つ）、整数への移し替えの試みと失敗の理由、整数で $-1$ を出す仕組みの一覧（Gross–Zagier の公式、新形式の個数、類数による双子素数の判定）。代用品は見つかっていない |
 | `docs/30-signs-in-the-theta-chain.md` | 形式証明の解説の第 III 部以降と R. Zhang の覚え書きの読解：テータリフトの鎖に局所符号の条件はなく、符号は補助の 2 次指標 2 つだけ（補助の体は小さい素数が全て分裂するように選ばれる）。指標による「なりすまし」と篩の組み合わせが使えない理由と数値。約数 $\sqrt x$ で切った分解の数値。5 つの仕組みが固定したずれ 2 で詰まる場所の一覧 |
 | `docs/31-original-ideas-round.md` | 既知の 5 つの仕組みに頼らない案を立てて、その場で確かめた記録。$\mu(N)=\sum_{a\bmod N}\bigl(\tfrac{a(a+t)}{N}\bigr)$（Jacobi 記号、素因数分解なし）とその Fourier 側、高次のモーメントから下ろす不等式、素因数の個数の母関数の外挿、割り切れ対大きさの直接の適用。どれも言い換えか否定で、壁を越える案は出ていない |
+| `docs/32-lichtman-reread-and-saturation.md` | Lichtman の論文の再読（docs/16、17 の確認。一般リーマン予想では印の上端は動かない）。「割り切れ対大きさ」の基準としての飽和率（二項係数 0.72、双子素数に結びつく作り方では 0 に近づく）。偶奇に結びついた負にならない量 $L(E_p,1)$（$E_p:y^2=x(x-p)(x+2)$）：0 でなければ $p+2$ の素因数は奇数個。足し上げる手段は元の問題と同じ所で止まる |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
