@@ -18,6 +18,10 @@
       Then Omega(p + 2) is odd.  (chi_-3 cannot be used: it would force 3 | p.)  Table of the members by Omega, and the share of primes.
       For k = 1: number of members of the form (multiplier) x (prime) for small multipliers.
   T5  Shift identity:  pi_2(x) = sum over d of mu(d) P_x(2d),  P_x(q) = #{p < p' <= x : q | p' - p}.
+  T6  On squarefree N with an odd number of prime factors:
+      Lambda(N) = 2 * sum over d | N, d < sqrt N of mu(d) log(sqrt N / d)      (a divisor sum of level 1/2).
+      Checked on squarefree N = p + 2.  With an even number of prime factors the right side is not 0
+      (2 log of the smaller prime for two prime factors; either sign for four or more).
 
 usage: python3 certificates_and_ladder.py [N1] [M3] [X4]     (defaults 1200, 4000000, 20000000; about 20 s)
 needs numpy, cypari
@@ -230,6 +234,43 @@ def t5(x=10000):
     assert total == pi2
 
 
+# ---------------------------------------------------------------- T6
+def t6(x=300000):
+    isp = prime_sieve(x + 2)
+    n_odd = n_even = n_neg = 0
+    worst = 0.0
+    sum_w_class = sum_log_twin = sum_w_even = 0.0
+    for p in np.nonzero(isp)[0].tolist():
+        if p % 4 != 1 or p > x:
+            continue
+        N = p + 2
+        f = pari.factor(N)
+        rs = [int(r) for r in f[0]]
+        if any(int(e) > 1 for e in f[1]):
+            continue
+        divs = [(1, 1)]
+        for r in rs:
+            divs += [(d * r, -m) for d, m in divs]
+        w = 2 * sum(m * log(N ** 0.5 / d) for d, m in divs if d * d < N)
+        if len(rs) % 2 == 1:
+            lam = log(N) if len(rs) == 1 else 0.0
+            worst = max(worst, abs(w - lam))
+            if all(r % 4 == 3 for r in rs):
+                n_odd += 1
+                sum_w_class += w
+                sum_log_twin += lam
+        else:
+            n_even += 1
+            sum_w_even += w
+            if len(rs) == 2:
+                assert abs(w - 2 * log(min(rs))) < 1e-9
+            n_neg += w < 0
+    print(f"T6  x = {x}: squarefree N = p + 2 with omega odd: max |W - Lambda| = {worst:.1e};"
+          f"  class 1: {n_odd} members, sum W = {sum_w_class:.3f}, sum of log N over twin primes = {sum_log_twin:.3f};"
+          f"  omega even: {n_even} cases ({n_neg} with W < 0), sum W = {sum_w_even:.1f}")
+    assert worst < 1e-9
+
+
 if __name__ == "__main__":
     n1 = int(sys.argv[1]) if len(sys.argv) > 1 else 1200
     m3 = int(sys.argv[2]) if len(sys.argv) > 2 else 4000000
@@ -239,3 +280,4 @@ if __name__ == "__main__":
     t3(m3)
     t4(x4)
     t5()
+    t6()
