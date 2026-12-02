@@ -46,6 +46,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 - N. C. Ankeny, *Representations of primes by quadratic forms*（Amer. J. Math. 74 (1952)）、J. Kubilius（1955）：Hecke の $L$ 関数の一般リーマン予想の下で $p=a^2+b^2$、$b\ll\log p$（他の論文の引用で確認。`docs/30` §6）
 - 「第 3 の道」（$p+2$ の最大の素因数）：arXiv:2508.18285、Y. Ding, Z. Wang, arXiv:2510.04026（序文を検索結果で確認。`docs/32` §1）
 - arXiv:2508.12340（*On the analytic rank of the twin prime elliptic curve $y^2=x(x-2)(x-p)$*）、M. Young, arXiv:math/0412464、arXiv:0708.4042（検索結果の抜粋で確認。`docs/32` §3）
+- N. Debouzy, arXiv:1907.06393、K. Ford, arXiv:math/0401215、M. R. Murty, A. Vatwani, *Twin primes and the parity problem*（J. Number Theory 180 (2017)）：Bombieri の漸近篩とその限界、偶奇の仮定を足す道（要旨と抜粋で確認。`docs/36`）
 - C. Pomerance, *On the distribution of pseudoprimes*（Math. Comp. 37 (1981)。要旨で評価の式を確認。`docs/35` §2）
 - J. Silverman, K. Stange, arXiv:0912.1831、arXiv:1212.1983、P. Mihăilescu, arXiv:0709.4113（楕円曲線の点の個数でつながる素数の組。検索結果の抜粋で題と主題だけ確認。`docs/35` §1）
 
@@ -91,6 +92,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/33-one-curve-at-a-time.md` | $E_p:y^2=x(x-p)(x+2)$ を 1 本ずつ扱う判定式（Fricke の固定点での値 $\Theta$、片側の符号、明示公式による短い判定、3-Selmer 群）。どれも $p+2$ を分解せずに偶奇を決めるが、足し上げる手段がない。2 進的な道具は素因数ごとのデータを要する。双対側は $\mu(m)$ つきの Kloosterman 和。docs/32 §3 の「正値性」の訂正を含む |
 | `docs/34-three-division-fields.md` | $E_p$ の 3 等分点の体での偶奇の見え方。根数が数えるのは $p+2$ の素因数のうち分裂還元のもの（$r\equiv1,3\bmod8$）の個数で、3 等分点の体ではそれが分岐素イデアルの分解の型として現れる。類群の 3 階数は偶奇と無関係。docs/33 §6 の訂正を含む。$E_p$ を 1 本ずつ扱う方向の打ち切り |
 | `docs/35-certificates-and-the-ladder.md` | 3 条件を満たす案の探索。跡 3 の楕円曲線（$p$ を $p+2$ の証明書に使う。飽和率は 1 に近いが循環する）、偶奇が現れない合同式 $2^{m+1}\equiv3m+5\ (\mathrm{mod}\ m^2-1)$（例外は擬素数だけ。解を数える手段がない）、素因数の型を絞る梯子（偶奇の障害が 2 次の項の精度の問題に変わる）。道は出ていない |
+| `docs/36-chain-from-marks.md` | 印つきの定理を篩の恒等式で印のない数まで運ぶ鎖。1 段の式 $x_P\ge\rho(2-x_F)-\varepsilon$、十分条件（小さい素因数つきの $p+2=q\ell$ の個数に $2-\eta$ 倍の上界）、$K$ 段では $(1-a)K<1$ が要り現状は届かないこと、等式版の誤り 2 回と反例の世界の構成、精度の床の正体。道は出ていない |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
