@@ -75,6 +75,8 @@ $$T(x)\sim\mathfrak Sx\iff(\mathrm H_Y),\qquad Y=\exp(L^{\theta}),\ \theta<\tfra
 | $\theta>\tfrac12$ | 出ない [見立て]。重み $1+c\,\lambda(N)1_{N\text{ は }\exp(L^{1/2-\varepsilon})\text{ 未満の素因数なし}}$ の世界が両方と矛盾しない |
 | $\theta=1$（普通の予想、$Y=x^{\varepsilon}$） | 出ない（Bombieri、Ford。docs/36 §5） |
 
+［補足（docs/38 §6）：約数 $k$ 自身の印を勘定に入れると、鋭い切り方のままでも $\theta<\tfrac12$ まで閉じます。前提は同じです。］
+
 注（$\tfrac14$ と $\tfrac12$ の間）：$T_Y$ のうち印を十分持つ $N$ の部分は、どの $Y$ でも小さくなります（印つきの定理 [文献＋docs/16 の導出]）。
 残るのは印の少ない $N$ で、その割合は $L^{-(1/2-\theta)+o(1)}$。これに重みの絶対値の和（質量）をかけたものが自明な評価です。
 
