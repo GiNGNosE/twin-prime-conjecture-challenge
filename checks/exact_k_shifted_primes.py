@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Shifted primes p+2 with a prescribed number of prime factors (docs/40).
+
+Usage: python3 exact_k_shifted_primes.py [XB] [XA]
+       (defaults 10000000 and 100000000; about 5 s, under 1 GB)
+
+Part B (range (XB, 2*XB]): for each k, compares
+    P_k = sum_{XB < p <= 2XB, omega(p+2) = k} log p
+with the model
+    M_k = sum_{XB+2 < u <= 2XB+2, u odd, omega(u) = k} S(u),
+    S(u) = 2*C2 * prod_{q | u, q > 2} (q-1)/(q-2),   C2 = twin prime constant,
+and the same for the sums weighted by z^omega (z = -1, e(1/3), i, 1/2).
+
+Part A (range (XA, 2*XA]): toy version of the marked structure
+    p + 2 = a * s * l,  a = p1*p2 with p1 in {5,7,11}, p2 in {13,...,29},
+    s odd squarefree with omega(s) = j, coprime to a, s <= 300,  l prime > 300,
+comparing  sum log p  over such primes p  with  sum S(a*s*l)  over the
+admissible (a, s, l).
+
+These are checks of the main term (the function S and the bookkeeping), at a
+height where the mark windows of the theorem do not exist.  They are not
+evidence for the Type II estimate the theorem rests on.
+"""
+import sys
+from itertools import combinations
+
+import numpy as np
+
+C2 = 0.6601618158468696
+
+
+def prime_table(n):
+    is_p = np.ones(n + 1, dtype=bool)
+    is_p[:2] = False
+    for q in range(2, int(n ** 0.5) + 1):
+        if is_p[q]:
+            is_p[q * q::q] = False
+    return is_p
+
+
+def omega_and_s(n):
+    """omega(u) and S(u)/ (2*C2) for all u <= n (S only meaningful for odd u)."""
+    om = np.zeros(n + 1, dtype=np.int8)
+    sg = np.ones(n + 1, dtype=np.float64)
+    rem = np.arange(n + 1, dtype=np.int64)
+    small = prime_table(int(n ** 0.5) + 1)
+    for q in np.nonzero(small)[0]:
+        q = int(q)
+        om[q::q] += 1
+        if q > 2:
+            sg[q::q] *= (q - 1.0) / (q - 2.0)
+        pk = q
+        while pk <= n:
+            rem[pk::pk] //= q
+            pk *= q
+    big = rem > 1
+    om[big] += 1
+    r = rem[big].astype(np.float64)
+    sg[big] *= (r - 1.0) / (r - 2.0)
+    return om, sg
+
+
+def part_b(x):
+    n = 2 * x + 2
+    om, sg = omega_and_s(n)
+    is_p = prime_table(n)
+    # check omega on a short range by trial division
+    for u in range(2, 3000):
+        m, k, d = u, 0, 2
+        while d * d <= m:
+            if m % d == 0:
+                k += 1
+                while m % d == 0:
+                    m //= d
+            d += 1
+        if m > 1:
+            k += 1
+        assert om[u] == k, u
+    p = np.nonzero(is_p[x + 1:2 * x + 1])[0] + x + 1
+    lp = np.log(p.astype(np.float64))
+    kp = om[p + 2]
+    u = np.arange(x + 3, n + 1, dtype=np.int64)
+    u = u[u % 2 == 1]
+    ku = om[u]
+    su = 2 * C2 * sg[u]
+    print(f"Part B: x = {x};  sum log p = {lp.sum():.1f},  sum S(u) = {su.sum():.1f}")
+    print(f"{'k':>3} {'P_k':>12} {'M_k':>12} {'P_k/M_k':>8}")
+    for k in range(1, 9):
+        a = float(lp[kp == k].sum())
+        b = float(su[ku == k].sum())
+        if b > 0:
+            print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f}")
+    for name, z in [("-1", -1.0), ("e(1/3)", np.exp(2j * np.pi / 3)),
+                    ("i", 1j), ("1/2", 0.5)]:
+        a = (lp * z ** kp.astype(np.float64)).sum()
+        b = (su * z ** ku.astype(np.float64)).sum()
+        print(f"  z = {name:>6}: primes {a.real / x:+.5f}{a.imag / x:+.5f}i   "
+              f"model {b.real / x:+.5f}{b.imag / x:+.5f}i   (divided by x)")
+
+
+def part_a(x):
+    n = 2 * x + 2
+    is_p = prime_table(n)
+    lim = n // 65 + 1
+    primes = np.nonzero(is_p[:lim + 1])[0].astype(np.int64)
+    marks1, marks2 = [5, 7, 11], [13, 17, 19, 23, 29]
+    others = [q for q in range(3, 300) if is_p[q] and q not in marks1 + marks2]
+
+    def sfac(q):
+        return (q - 1.0) / (q - 2.0)
+
+    print(f"Part A: x = {x};  p + 2 = a*s*l")
+    print(f"{'j':>3} {'#p':>9} {'sum log p':>12} {'model':>12} {'ratio':>7}")
+    for j in range(0, 3):
+        svals = []
+        for c in combinations(others, j):
+            s = int(np.prod(c)) if c else 1
+            if s <= 300:
+                svals.append((s, c))
+        cnt, lhs, rhs = 0, 0.0, 0.0
+        for p1 in marks1:
+            for p2 in marks2:
+                a = p1 * p2
+                for s, c in svals:
+                    t = a * s
+                    lo, hi = (x + 2) // t, (2 * x + 2) // t
+                    i0 = np.searchsorted(primes, max(lo, 300), side="right")
+                    i1 = np.searchsorted(primes, hi, side="right")
+                    ell = primes[i0:i1]
+                    ell = ell[(ell * t > x + 2) & (ell * t <= 2 * x + 2)]
+                    if ell.size == 0:
+                        continue
+                    f = 2 * C2 * sfac(p1) * sfac(p2)
+                    for q in c:
+                        f *= sfac(q)
+                    rhs += f * float(((ell - 1.0) / (ell - 2.0)).sum())
+                    hit = is_p[ell * t - 2]
+                    cnt += int(hit.sum())
+                    lhs += float(np.log((ell[hit] * t - 2).astype(np.float64)).sum())
+        print(f"{j:>3} {cnt:>9} {lhs:>12.1f} {rhs:>12.1f} {lhs / rhs:>7.4f}")
+
+
+def main():
+    xb = int(sys.argv[1]) if len(sys.argv) > 1 else 10_000_000
+    xa = int(sys.argv[2]) if len(sys.argv) > 2 else 100_000_000
+    part_b(xb)
+    part_a(xa)
+
+
+if __name__ == "__main__":
+    main()
