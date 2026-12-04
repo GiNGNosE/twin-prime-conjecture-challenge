@@ -9,7 +9,8 @@ Part B (range (XB, 2*XB]): for each k, compares
 with the model
     M_k = sum_{XB+2 < u <= 2XB+2, u odd, omega(u) = k} S(u),
     S(u) = 2*C2 * prod_{q | u, q > 2} (q-1)/(q-2),   C2 = twin prime constant,
-and the same for the sums weighted by z^omega (z = -1, e(1/3), i, 1/2).
+and the same for the sums weighted by z^omega (z = -1, e(1/3), i, 1/2), and
+the shares of the residues of omega(p+2) and Omega(p+2) modulo 2, 3, 4 (docs/41).
 
 Part A (range (XA, 2*XA]): toy version of the marked structure
     p + 2 = a * s * l,  a = p1*p2 with p1 in {5,7,11}, p2 in {13,...,29},
@@ -39,8 +40,9 @@ def prime_table(n):
 
 
 def omega_and_s(n):
-    """omega(u) and S(u)/ (2*C2) for all u <= n (S only meaningful for odd u)."""
+    """omega(u), Omega(u) and S(u)/(2*C2) for all u <= n (S only meaningful for odd u)."""
     om = np.zeros(n + 1, dtype=np.int8)
+    bo = np.zeros(n + 1, dtype=np.int8)
     sg = np.ones(n + 1, dtype=np.float64)
     rem = np.arange(n + 1, dtype=np.int64)
     small = prime_table(int(n ** 0.5) + 1)
@@ -52,17 +54,19 @@ def omega_and_s(n):
         pk = q
         while pk <= n:
             rem[pk::pk] //= q
+            bo[pk::pk] += 1
             pk *= q
     big = rem > 1
     om[big] += 1
+    bo[big] += 1
     r = rem[big].astype(np.float64)
     sg[big] *= (r - 1.0) / (r - 2.0)
-    return om, sg
+    return om, bo, sg
 
 
 def part_b(x):
     n = 2 * x + 2
-    om, sg = omega_and_s(n)
+    om, bo, sg = omega_and_s(n)
     is_p = prime_table(n)
     # check omega on a short range by trial division
     for u in range(2, 3000):
@@ -96,6 +100,14 @@ def part_b(x):
         b = (su * z ** ku.astype(np.float64)).sum()
         print(f"  z = {name:>6}: primes {a.real / x:+.5f}{a.imag / x:+.5f}i   "
               f"model {b.real / x:+.5f}{b.imag / x:+.5f}i   (divided by x)")
+    # residues of omega(p+2) and Omega(p+2) modulo m (docs/41)
+    tot, totm = float(lp.sum()), float(su.sum())
+    for label, arr in (("omega", om), ("Omega", bo)):
+        for m in (2, 3, 4):
+            a = [float(lp[arr[p + 2] % m == r].sum()) / tot for r in range(m)]
+            b = [float(su[arr[u] % m == r].sum()) / totm for r in range(m)]
+            print(f"  {label} mod {m}: primes " + " ".join(f"{v:.4f}" for v in a)
+                  + "   model " + " ".join(f"{v:.4f}" for v in b))
 
 
 def part_a(x):
