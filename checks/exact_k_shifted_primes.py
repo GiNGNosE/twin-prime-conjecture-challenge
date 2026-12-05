@@ -73,6 +73,16 @@ def lambda2(z, pmax=10 ** 6):
         np.exp(np.sum(np.log1p(z / (ps - 2)) + z * np.log1p(-1 / ps))))
 
 
+def lambda2_Omega(z, pmax=10 ** 6):
+    """The same constant for Omega (docs/45), valid for z < 3:
+    2*C2 / Gamma(1+z) * 2^(-z) * prod_{p>2} (p(p-2)+z) / ((p-2)(p-z)) * (1 - 1/p)^z."""
+    import math
+    is_p = prime_table(pmax)
+    ps = np.nonzero(is_p)[0][1:].astype(np.float64)
+    return 2 * C2 / math.gamma(1 + z) * 2.0 ** (-z) * float(
+        np.exp(np.sum(np.log((ps * (ps - 2) + z) / ((ps - 2) * (ps - z))) + z * np.log1p(-1 / ps))))
+
+
 def part_b(x):
     n = 2 * x + 2
     om, bo, sg = omega_and_s(n)
@@ -107,6 +117,19 @@ def part_b(x):
         if b > 0:
             lead = x / math.log(1.5 * x) * ll ** (k - 1) / math.factorial(k - 1) * lambda2((k - 1) / ll)
             print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f} {lead:>13.1f} {b / lead:>11.4f}")
+    # the same comparison for Omega (docs/45)
+    kpO, kuO = bo[p + 2], bo[u]
+    print(f"{'k':>3} {'P_k (Omega)':>12} {'M_k (Omega)':>12} {'P_k/M_k':>8} {'leading term':>13} {'M_k/leading':>11}")
+    for k in range(1, 12):
+        a = float(lp[kpO == k].sum())
+        b = float(su[kuO == k].sum())
+        if b > 0:
+            zz = (k - 1) / ll
+            if zz < 2.9:
+                lead = x / math.log(1.5 * x) * ll ** (k - 1) / math.factorial(k - 1) * lambda2_Omega(zz)
+                print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f} {lead:>13.1f} {b / lead:>11.4f}")
+            else:
+                print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f} {'-':>13} {'-':>11}")
     for name, z in [("-1", -1.0), ("e(1/3)", np.exp(2j * np.pi / 3)),
                     ("i", 1j), ("1/2", 0.5)]:
         a = (lp * z ** kp.astype(np.float64)).sum()
