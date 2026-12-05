@@ -27,7 +27,7 @@
 
 % DRAFT. Author name and affiliation to be filled in by the author.
 \author{[Author]}
-\date{Draft of December 5, 2026}
+\date{Draft of December 6, 2026}
 
 \begin{abstract}
 L\"u, Wang and Wu recently proved that $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. Their Type~II estimate rests on two propositions
@@ -38,8 +38,10 @@ $\eps\log\log x\le k\le C\log\log x$, where $\lambda$ is an explicit function wi
 $2C_2$. We prove the analogous formula for prime factors counted with multiplicity when $k\le(3-\eps)\log\log x$, show that the joint
 law of $(\omega(p+2),\Omega(p+2))$ converges in total variation to its natural model, obtain the asymptotic behaviour of
 $\sum_{p\le x}z^{\omega(p+2)}$ for every fixed $z>0$, and show that for every fixed sufficiently large $k$ there are infinitely many
-primes $p$ such that $p+2$ is squarefree with exactly $k$ prime factors. The main new device is an exact partition over
-$K$-element subsets of a larger family of prime bands, which avoids the mean-square removal of the auxiliary weight.
+primes $p$ such that $p+2$ is squarefree with exactly $k$ prime factors. The auxiliary weight of L\"u, Wang and Wu is removed by
+an exact decomposition according to the prime bands that contain a prime factor, a device introduced by Lichtman in his
+quantitative version of their theorem; the integers with prime factors in few bands are controlled by Ford's inequality of
+Hardy--Ramanujan type.
 \end{abstract}
 
 \maketitle
@@ -56,15 +58,24 @@ uniformly for $1\le k\le C\lt$,
 with $\lambda_0(z)=\Gamma(1+z)^{-1}\prod_p(1+\tfrac{z}{p-1})(1-\tfrac1p)^z$.
 
 For shifted primes much less is known. Uniform upper bounds of the expected order for
-$\#\{p\le x:\omega(p+a)=k\}$ were proved by Timofeev \cite{Tim} and, for all $k$, by Ford \cite{For}. As Ford remarks, the
+$\#\{p\le x:\omega(p+a)=k\}$ were proved by Timofeev \cite{Tim} and, for all $k$, by Ford \cite{For}; see also Fan \cite{Fan}. As Ford remarks, the
 corresponding lower bound was not known for any $k$; the best result in this direction is Timofeev's lower bound for
-$\omega(p+2)\in\{k,k+1\}$, whose case $k=1$ is Chen's theorem. The obstruction is the parity problem of sieve theory.
+$\omega(p+2)\in\{k,k+1\}$, whose case $k=1$ is Chen's theorem. The obstruction is the parity problem of sieve theory. For the
+prime factors of $p+a$ that do not exceed $y$, Ford \cite{For2} constructed a model of Kubilius type and bounded its total
+variation distance from the truth; that estimate is effective when $\log y=o(\log x)$ and does not determine the law of
+$\omega(p+a)$ itself.
 
 L\"u, Wang and Wu \cite{LWW} have now proved that $\sum_{p\le x}\mu(p+2)=o(\pi(x))$, building on a manuscript released by
 OpenAI \cite{OAI} and on the graph-theoretic high moment method of Helfgott--Radziwi\l\l{} and Pilatte (see the references in
 \cite{LWW}). Their proof passes through a bilinear (Type~II) estimate in which, after one application of the Cauchy--Schwarz
-inequality, the function evaluated at $p+2$ no longer appears. The purpose of this note is to record what this estimate gives
-for the distribution of $\omega(p+2)$ and $\Omega(p+2)$.
+inequality, the function evaluated at $p+2$ no longer appears; the same feature is explicit in \cite[Theorem~3.1]{OAI} and in
+\cite[Lemma~4.1]{HLWW}, where that function is an arbitrary bounded function invariant under multiplication by the marked primes.
+Lichtman \cite{Li} sharpened the theorem of \cite{LWW} to
+$\sum_{p\le x}\mu(p+2)\ll_\eps\pi(x)(\log x)^{-1/2+\eps}$ by replacing the averaged weights of \cite{LWW} with an exact
+decomposition of the integers into typical and exceptional ones. The purpose of this note is to record what these estimates give
+for the distribution of $\omega(p+2)$ and $\Omega(p+2)$. We have not found the statements below in the literature
+(search of December~6, 2026), but they lie close to \cite{LWW,HLWW,Li}, and the ingredients of the proofs are taken from those papers
+and from \cite{For}.
 
 \subsection{The hypothesis}
 Throughout, $x$ is large, $L=\log x$, $Z=\exp(L^{0.24})$, and $R_Z$ is the indicator function of the integers all of whose prime
@@ -181,14 +192,24 @@ $\sum_{x<n\le2x}\Lambda(n)\tau_k(n+h)\sim C_{k,h}\,x(\log x)^{k-1}$ for fixed in
 Type~II estimate of \cite{OAI} to general shifts. The model of Theorem~\ref{thm:tv} predicts the constant
 $\tfrac1{(k-1)!}\,2^{-(k-1)}\prod_{p>2}\tfrac{p}{p-1}\bigl[1-\tfrac1p(1-\tfrac1p)^{k-1}\bigr]$ for $h=2$, which agrees with $C_{k,2}$.
 Their Type~II estimate allows an arbitrary shift $h\neq0$, and we expect the results of this note to extend to $p+h$ accordingly;
-we have not carried this out.
+we have not carried this out. (c) Lichtman \cite{Li} splits $[\exp(L^{\alpha}),\exp(L^{\beta})]$, $0<\alpha<\beta<\tfrac12$, into
+about $(\beta-\alpha)\log L/\log 2$ intervals $(y,y^{2}]$, calls an integer typical if at least $3k$ of these intervals contain one of
+its prime factors, writes the indicator function of the typical integers as a sum of disjoint pattern indicators
+\cite[(4.3)]{Li}, and extracts one prime from each active interval by Ramar\'e's identity \cite[Lemma~6.1]{Li}.
+Lemma~\ref{lem:partition} below is a variant of this decomposition for a bounded number of well separated bands. The theorems of \cite{Li} concern $\mu$, $\lambda$ and smooth shifted primes, and the local laws above
+are not stated there. In \cite{Li} the number of intervals grows with $x$ and the exceptional integers have density
+$(\log x)^{-(\beta-\alpha)+o(1)}$, so we expect the method of \cite{Li} to give Theorems~\ref{thm:omega}--\ref{thm:tv} with
+an error term saving a power of $\log x$; we have not carried this out. (d) Theorem~\ref{thm:tv} concerns all prime factors of
+$p+2$. For the prime factors up to $y$ with $\log y=o(\log x)$, a total variation estimate was proved earlier by Ford
+\cite{For2}.
 \end{remark}
 
 \subsection{Method}
 The proof of \cite{LWW} evaluates $\sum_p\mu(p+2)W(p+2)$, where $W$ is a positive weight supported on integers having a prime
 factor in each of $K$ bands, and then removes $W$ by a mean-square argument over several independent families of bands. We do not
 expect the error of that last step to be smaller than about $(\lt)^{-1/2}$, which is the proportion of integers with a given value
-of $\omega$, so it cannot isolate a single $k$. We replace it by an identity. Take
+of $\omega$, so it cannot isolate a single $k$. Lichtman \cite{Li} replaced that step by an exact decomposition into typical and
+exceptional integers (Remark~\ref{rem:hlww}(c)). We use an identity of the same kind, arranged for a fixed number of bands. Take
 $N\ge K$ bands. For each $K$-element subset $T$ of the bands there is a function $\gamma_T$, bounded by $1$, such that the
 functions $\sum_{a\mid u,\,a\in\cA_T}\gamma_T(u/a)$ add up \emph{exactly} to $\one_{\omega(u)=k}$ on the integers $u$ having prime
 factors in at least $K$ of the $N$ bands (Lemma~\ref{lem:partition}). Hypothesis~H applies to each $T$ separately. The remaining integers, those with
@@ -332,6 +353,10 @@ replacing the range $(x+2,2x+2]$ by $(x,2x]$ changes the right-hand side by $O(L
 \end{proof}
 
 \section{An exact partition over subsets of bands}
+
+The lemma of this section is a variant of the decomposition of \cite[Section~4 and Lemma~6.1]{Li}: there the typical integers
+are partitioned according to their first $3k$ successful intervals, here all $K$-element subsets of the bands that are hit are
+used with equal weight.
 
 Fix integers $N\ge K\ge1$ and a configuration $(a_1,\dots,a_N)$ of length $N$ with bands $\cP_1,\dots,\cP_N$. We call the primes of
 $\bigcup_i\cP_i$ \emph{marked}. For $n\in\N$ let $\omega_i(n)=\#\{p\in\cP_i:p\mid n\}$ and $\hits(n)=\{i\le N:\omega_i(n)\ge1\}$. We say that
@@ -803,10 +828,13 @@ by a specialist.
 \bibitem{And} J.~Andreevski, \emph{A joint local limit theorem for prime divisor counting functions}, preprint, arXiv:2610.28328 (2026).
 \bibitem{CM} B.~Chang and G.~Martin, \emph{The smallest invariant factor of the multiplicative group}, Int. J. Number Theory \textbf{16} (2020), no.~6, 1377--1405.
 \bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, second edition, revised by H.~L.~Montgomery, Grad. Texts in Math. \textbf{74}, Springer, New York, 1980.
+\bibitem{Fan} S.~Fan, \emph{The Hardy--Ramanujan inequality for sifted sets and its applications}, preprint, arXiv:2508.06005 (2025).
 \bibitem{For} K.~Ford, \emph{A Hardy--Ramanujan-type inequality for shifted primes and sifted sets}, Lith. Math. J. \textbf{61} (2021), no.~3, 323--329.
+\bibitem{For2} K.~Ford, \emph{Poisson approximation of prime divisors of shifted primes}, preprint, arXiv:2408.03803 (2024).
 \bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
 \bibitem{HLWW} G.~Hu, G.~L\"u, Z.~Wang and J.~Wu, \emph{On the higher-order Titchmarsh divisor problem}, preprint, arXiv:2611.12756 (2026).
 \bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc., Providence, RI, 2004.
+\bibitem{Li} J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, preprint, arXiv:2611.28392 (2026).
 \bibitem{LWW} G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, preprint, arXiv:2610.20242v2 (2026).
 \bibitem{Mot} Y.~Motohashi, \emph{An induction principle for the generalization of Bombieri's prime number theorem}, Proc. Japan Acad. \textbf{52} (1976), no.~6.
 \bibitem{OAI} OpenAI, \emph{The Poisson--Dirichlet law for prime predecessors}, manuscript (2026), cited as reference [17] in \cite{LWW}.

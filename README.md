@@ -18,6 +18,7 @@
 | Lean による形式化 | 代数・組合せの補題 3 本のみ（`lean/`）。解析的な部分は未着手 |
 | 双子素数予想 | 未解決（2026-11-30 に公開成果を調べ直して確認）。この方法では届かない理由を `docs/04-findings-and-strategy.md`、残る距離の言い直しを `docs/15-literature-survey-2026-11.md` §3 に整理 |
 | 外部の成果の確認 | 2026-11-30 に初めて系統的に調査。それ以前の docs/01〜14 は 2026 年 6 月より後の成果を踏まえていない箇所がある |
+| 条件つきの定理（`docs/40`、`43`、`45`、`paper/`。2026-12-05〜06） | Lü–Wang–Wu の命題 4.2・5.3（査読前）が正しければ、$\omega(p+2)=k$ と $\Omega(p+2)=k$ となる素数の個数の漸近式などが出る。主張そのものは 2026-12-06 の検索では他に見つかっていない。**証明の道具は既存の原稿（Lichtman、OpenAI、Hu–Lü–Wang–Wu、Ford）の組み合わせで、新しい方法ではない**（`docs/46`）。専門家の確認は受けていない。双子素数予想（$k=1$）には届かない |
 
 P₂ は双子素数予想ではありません。P₂ で得られる p+2 は、小さい素数を含む多数の素因数を持ちます。
 
@@ -102,7 +103,8 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/43-local-law-for-shifted-primes.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le C\log_2x$ について $\#\{p\le x:\omega(p+2)=k\}\sim\lambda_2(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$（Sathe–Selberg の公式のずらした素数での対応物。$\lambda_2(0)=2C_2$）。新しい道具は「$K$ 個組についての分割」と、余因子の関数についての Bombieri–Vinogradov 型の評価。覆われていない数は Ford 2021 の無条件の上界で抑える。帯の指数についての一様性は不要。同じ分割から、$(\omega(p+2),\Omega(p+2))$ の同時分布と模型の全変動距離が 0 に収束すること（定理 D）と、docs/41 の定理 B の依存の少ない別証明も出る |
 | `docs/44-lww-verification-second-pass.md` | Lü–Wang–Wu の命題 4.2・5.3 の検証の 2 回目：命題 4.5 の証明、4.7 節、4.8 節、5 節（主要弧）、命題 2.2、付録 A を読んだ記録。誤りは見つからず。パラメータの大小関係の表、残っている部分の表。7 節に 3 回目（4.1〜4.3 節前半、4.6 節）、8 節に 4 回目（4.7 節前半の等式、Hu–Lü–Wang–Wu の補題 4.1）の記録 |
 | `docs/45-local-law-for-Omega.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le(3-\delta)\log_2x$ について $\#\{p\le x:\Omega(p+2)=k\}\sim\lambda_2^\Omega(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$。新しい部品は、覆われていない数についての $\Omega$ を固定した無条件の上界（Ford 2021 の定理 1 を平方因子の部分ごとに使う）。系として $\sum_{p\le x}z^{\omega(p+2)}$（$z>0$）と $\sum_{p\le x}z^{\Omega(p+2)}$（$0<z<3$）の漸近式。Hu–Lü–Wang–Wu（2026）の $\tau_k(p+h)$ の結果との関係と定数の照合 |
-| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、16 ページ）。docs/40、43、45 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md` |
+| `docs/46-novelty-search-2026-12-06.md` | 「まだ誰も公表していないか」の検索の記録（arXiv の math.NT の新着 1807 本、Lü–Wang–Wu の引用元、OpenAI の公開資料、ウェブ検索）と、新しさについての訂正。docs/40・43・45 の**主張**を述べた文書は見つからず。ただし証明の道具（$K$ 個組についての分割）は Lichtman（arXiv:2611.28392）の分割の変形で、新しくない。docs/43 と原稿の「新しい道具」という記述を訂正 |
+| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、17 ページ）。docs/40、43、45 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md`。2026-12-06 に Lichtman、Ford（2024）、Fan への言及を加え、分割を「新しい道具」とする記述を訂正 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
