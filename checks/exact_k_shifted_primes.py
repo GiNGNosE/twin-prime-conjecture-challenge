@@ -121,6 +121,18 @@ def part_b(x):
             b = [float(su[arr[u] % m == r].sum()) / totm for r in range(m)]
             print(f"  {label} mod {m}: primes " + " ".join(f"{v:.4f}" for v in a)
                   + "   model " + " ".join(f"{v:.4f}" for v in b))
+    # total variation distance between the laws of (omega, Omega)(p+2) and of the model (docs/43, Theorem D)
+    kb, ub = bo[p + 2].astype(np.int64), bo[u].astype(np.int64)
+    ha = np.bincount(kp.astype(np.int64) * 64 + kb, weights=lp, minlength=4096) / tot
+    hb = np.bincount(ku.astype(np.int64) * 64 + ub, weights=su, minlength=4096) / totm
+    noise = 0.5 * float(np.sqrt(2 * hb * (1 - hb) / (np.pi * len(p))).sum())
+    print(f"  total variation distance, joint law of (omega, Omega): {0.5 * float(np.abs(ha - hb).sum()):.5f}"
+          f"   (sampling noise alone would give about {noise:.5f}; {int((hb > 0).sum())} cells, {len(p)} primes)")
+    ha1 = np.bincount(kp.astype(np.int64), weights=lp, minlength=64) / tot
+    hb1 = np.bincount(ku.astype(np.int64), weights=su, minlength=64) / totm
+    noise1 = 0.5 * float(np.sqrt(2 * hb1 * (1 - hb1) / (np.pi * len(p))).sum())
+    print(f"  total variation distance, law of omega: {0.5 * float(np.abs(ha1 - hb1).sum()):.5f}"
+          f"   (sampling noise about {noise1:.5f})")
 
 
 def part_a(x):
