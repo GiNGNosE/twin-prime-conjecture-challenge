@@ -136,6 +136,16 @@ def part_b(x):
         b = (su * z ** ku.astype(np.float64)).sum()
         print(f"  z = {name:>6}: primes {a.real / x:+.5f}{a.imag / x:+.5f}i   "
               f"model {b.real / x:+.5f}{b.imag / x:+.5f}i   (divided by x)")
+    # positive z (docs/45, corollary on the mean of z^omega and z^Omega): ratio of the two sides
+    for z in (0.25, 0.5, 2.0, 3.0, 5.0):
+        a = float((lp * z ** kp.astype(np.float64)).sum())
+        b = float((su * z ** ku.astype(np.float64)).sum())
+        line = f"  z = {z:>4}: omega: primes/model = {a / b:.4f}  (model/(x log^(z-1)(1.5x)) = {b / (x * math.log(1.5 * x) ** (z - 1)):.4f})"
+        if z < 3:
+            aO = float((lp * z ** kpO.astype(np.float64)).sum())
+            bO = float((su * z ** kuO.astype(np.float64)).sum())
+            line += f";  Omega: primes/model = {aO / bO:.4f}"
+        print(line)
     # residues of omega(p+2) and Omega(p+2) modulo m (docs/41)
     tot, totm = float(lp.sum()), float(su.sum())
     for label, arr in (("omega", om), ("Omega", bo)):
