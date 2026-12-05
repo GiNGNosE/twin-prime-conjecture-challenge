@@ -147,7 +147,8 @@ $o(\pi(x))$. In particular $\omega(p+2)$ and $\Omega(p+2)$ are equidistributed m
 \end{enumerate}
 \end{corollary}
 
-For $z=2$, part~(i) reads $\sum_{p\le x}2^{\omega(p+2)}\sim x/2$, which is classical. For integers $k\ge2$, the analogous
+For $z=2$, part~(i) reads $\sum_{p\le x}2^{\omega(p+2)}\sim x/2$. This case should be within reach of the classical methods for the
+Titchmarsh divisor problem, since $2^{\omega(n)}=\sum_{d^{2}e=n}\mu(d)\tau(e)$; we have not looked for a reference. For integers $k\ge2$, the analogous
 asymptotic formula for $\sum_{p\le x}\tau_k(p+h)$ has been announced by Hu, L\"u, Wang and Wu \cite{HLWW}; see
 Remark~\ref{rem:hlww}.
 
@@ -374,18 +375,76 @@ Let $w_0=\exp(L^{0.3})$; every marked prime is smaller than $w_0$. Call a prime 
 Let $\Psi:\N\to\C$ with $|\Psi|\le1$ and $F_\Psi(u)=\sum_{\ell\mid u,\ \ell\ \mathrm{large}}\Psi(u/\ell)$. Then $F_\Psi$ satisfies $\mathrm{BV}$,
 with implied constants independent of $\Psi$.
 \end{lemma}
+
+This is an instance of the Bombieri--Vinogradov theorem for convolutions (Motohashi \cite{Mot}; see also
+\cite[Theorem~17.4]{IK}). We give the short proof, because one of the two variables is only assumed to exceed a power of
+$\log x$, and because we need the maximum over the end points $y_1,y_2$. The inputs are the Bombieri--Vinogradov theorem for
+primes, the Siegel--Walfisz theorem and the large sieve inequality for primitive characters
+\cite[Chapters~28, 22 and~27]{Dav}: for complex numbers $a_n$ supported on an interval of length $N_0\ge1$ and $R_1\ge1$,
+\begin{equation}\label{eq:ls}
+\sum_{r\le R_1}\frac{r}{\varphi(r)}\ \sideset{}{^*}\sum_{\psi\ (\mathrm{mod}\ r)}\Bigl|\sum_na_n\psi(n)\Bigr|^{2}\ \ll\ (N_0+R_1^{2})\sum_n|a_n|^{2},
+\end{equation}
+where $\sum^{*}$ denotes a sum over primitive characters.
+
 \begin{proof}
-Write $u=h\ell$ with $\ell$ large. Fix $A$, and let $D_1=A+3$ and $D_2=2D_1+2A+6$. If $u\equiv c\pmod m$ with $(c,m)=1$ then
-$(h,m)=1$. The terms with $h\le L^{D_2}$ are handled, for each $h$ separately, by the Bombieri--Vinogradov theorem for primes
-$\ell$ in the range $(y_1/h,y_2/h]$; the total error is $\ll xL^{-A}\log L$. For $h>L^{D_2}$ we divide the ranges of $h$ and $\ell$ into
-intervals $(H,(1+L^{-D_1})H]$ and $(\Lambda_0,(1+L^{-D_1})\Lambda_0]$. Boxes meeting a boundary $h\ell=y_j$ contain only integers $u$ in an
-interval of length $O(xL^{-D_1})$ around $y_j$ and are estimated trivially, using $|F_\Psi|\le L$. To each of the remaining
-$O(L^{2D_1+1})$ boxes we apply the bilinear form of the Bombieri--Vinogradov theorem (\cite[Theorem~17.4]{IK}; see also its proof) with
-the sequences $\Psi(h)$ and $\one_{\ell\ \mathrm{prime}}$. The second sequence satisfies the Siegel--Walfisz condition with a saving of an
-arbitrary power of $L$, because $\log\Lambda_0\ge L^{0.3}$; both variables exceed $L^{D_2}$; and the moduli are at most
-$x^{0.41}$. The resulting bound for a box is
-$\ll x^{1/2}L^{-D_1}\bigl(x^{1/2}L^{-A'}+H^{1/2}+\Lambda_0^{1/2}+x^{0.41}\bigr)L^{2}$ for any $A'$, and summing over the boxes gives
-$\ll xL^{-A}$ by the choice of $D_2$.
+Fix $A>0$ and put $Q=x^{0.41}$, $D_1=A+4$, $D_2=2D_1+2A+8$, $H_0=L^{D_2}$, $R=L^{A+4}$ and $\theta=1+L^{-D_1}$. For $m\le Q$,
+$(c,m)=1$ and $x<y_1<y_2\le3x$, the quantity inside the absolute value in \eqref{eq:BV} is
+\[
+\Delta(m,c;y_1,y_2)=\sum_{h}\Psi(h)\sum_{\substack{\ell\ \mathrm{large}\\ y_1<h\ell\le y_2}}\Bigl(\one_{h\ell\equiv c\,(\mathrm{mod}\ m)}-\frac{\one_{(h\ell,m)=1}}{\varphi(m)}\Bigr).
+\]
+
+\emph{Small $h$.} Let $h\le H_0$. Then $\ell>x/H_0$ is automatically large, and only $h$ coprime to $m$ contribute. For such $h$
+the inner sum equals $\pi(y_2/h;m,c\bar h)-\pi(y_1/h;m,c\bar h)-\varphi(m)^{-1}\bigl(\pi(y_2/h)-\pi(y_1/h)\bigr)+O(\omega(m)/\varphi(m))$, where
+$h\bar h\equiv1\pmod m$. By the Bombieri--Vinogradov theorem at the scale $3x/h\ge x^{0.99}$, with the maximum over the end points,
+these $h$ contribute $\ll\sum_{h\le H_0}(x/h)L^{-A-1}+H_0L^{2}\ll xL^{-A}$ to \eqref{eq:BV}.
+
+\emph{Boxes.} For $h>H_0$ we cover the ranges of $h$ and $\ell$ by the intervals $I_i=(\theta^{i}H_0,\theta^{i+1}H_0]$ and
+$J_j=(\theta^{j}w_0,\theta^{j+1}w_0]$. Only pairs $(i,j)$ with $\theta^{i+j}H_0w_0\in(x\theta^{-2},3x]$ matter; there are
+$O(L^{2D_1+1})$ of them. If the box $I_i\times J_j$ contains both a point with $h\ell\le y_r$ and a point with $h\ell>y_r$ for some
+$r\in\{1,2\}$, then all its products lie in $(\theta^{-2}y_r,\theta^{2}y_r]$. Since $|F_\Psi|\le L$, such boxes contribute to
+\eqref{eq:BV} at most
+\[
+\sum_{m\le Q}\ \sum_{r=1,2}\Bigl(\frac{L\cdot 6x(\theta^{2}-\theta^{-2})}{m}+L+\frac{L\cdot 6x(\theta^{2}-\theta^{-2})}{\varphi(m)}\Bigr)\ll xL^{2-D_1}+QL\ll xL^{-A}.
+\]
+Every other box lies entirely inside or entirely outside $y_1<h\ell\le y_2$. Put $\alpha_h=\Psi(h)$,
+$\beta_\ell=\one_{\ell\ \mathrm{prime}}$ and
+\[
+\Delta_{ij}(m,c)=\sum_{h\in I_i}\sum_{\ell\in J_j}\alpha_h\beta_\ell\Bigl(\one_{h\ell\equiv c\,(\mathrm{mod}\ m)}-\frac{\one_{(h\ell,m)=1}}{\varphi(m)}\Bigr).
+\]
+It suffices to show that
+\begin{equation}\label{eq:box}
+\sum_{(i,j)}\ \sum_{m\le Q}\ \max_{(c,m)=1}\ \bigl|\Delta_{ij}(m,c)\bigr|\ll xL^{-A}.
+\end{equation}
+
+\emph{One box.} Fix $(i,j)$, write $H=\theta^{i}H_0$, $\Lambda_0=\theta^{j}w_0$, so that $H\Lambda_0\asymp x$, and put $a=(\theta-1)H\ge1$,
+$b=(\theta-1)\Lambda_0\ge1$. By orthogonality,
+$\Delta_{ij}(m,c)=\varphi(m)^{-1}\sum_{\chi\ne\chi_0}\bar\chi(c)\bigl(\sum_h\alpha_h\chi(h)\bigr)\bigl(\sum_\ell\beta_\ell\chi(\ell)\bigr)$, the sum being over
+the non-principal characters modulo $m$. Each such $\chi$ is induced by a primitive character $\psi$ modulo some $r\mid m$, $r>1$,
+and $\chi(n)=\psi(n)\one_{(n,s)=1}$ with $s=m/r$. Since $\varphi(rs)\ge\varphi(r)\varphi(s)$,
+\[
+\sum_{m\le Q}\max_{(c,m)=1}|\Delta_{ij}(m,c)|\le\sum_{s\le Q}\frac1{\varphi(s)}\sum_{1<r\le Q}\frac1{\varphi(r)}\ \sideset{}{^*}\sum_{\psi\ (\mathrm{mod}\ r)}|A_s(\psi)|\,|B_s(\psi)|,
+\]
+where $A_s(\psi)=\sum_{h\in I_i,\ (h,s)=1}\alpha_h\psi(h)$ and $B_s(\psi)=\sum_{\ell\in J_j,\ (\ell,s)=1}\beta_\ell\psi(\ell)$.
+
+For $R_1<r\le2R_1$ with $R_1\ge R$ we use $1/\varphi(r)\le R_1^{-1}\,r/\varphi(r)$, the Cauchy--Schwarz inequality and \eqref{eq:ls}; the two
+sequences have at most $2a$ and $2b$ non-zero terms, each of modulus at most $1$. This block contributes
+\[
+\ll\frac{\sqrt{ab}}{R_1}\,(a+R_1^{2})^{1/2}(b+R_1^{2})^{1/2}\ \le\ \frac{ab}{R_1}+\sqrt{ab}\,\bigl(\sqrt a+\sqrt b\bigr)+\sqrt{ab}\,R_1.
+\]
+Summing over $R_1=2^{\nu}R\le Q$ and over $s$ (with $\sum_{s\le Q}1/\varphi(s)\ll L$), the moduli $r>R$ contribute
+\[
+\ll L\Bigl(\frac{ab}{R}+L\sqrt{ab}\,\bigl(\sqrt a+\sqrt b\bigr)+\sqrt{ab}\,Q\Bigr).
+\]
+For $1<r\le R$ we bound $|A_s(\psi)|\le2a$ trivially. Since $r\le L^{A+4}\le(\log\Lambda_0)^{(A+4)/0.3}$, the Siegel--Walfisz theorem
+gives $\sum_{\ell\in J_j}\psi(\ell)\ll\Lambda_0\exp(-c\sqrt{\log\Lambda_0})\le\Lambda_0\exp(-cL^{0.15})$, and removing the at most $L$ large primes
+dividing $s$ changes this by at most $L$. Hence the moduli $r\le R$ contribute $\ll LRa\bigl(\Lambda_0\exp(-cL^{0.15})+L\bigr)$.
+
+\emph{Summation over the boxes.} We have $ab\asymp xL^{-2D_1}$, $H\ge H_0=L^{D_2}$, $\Lambda_0\ge w_0$ and $H\ll x/w_0$. Summing the
+bounds above over the $O(L^{2D_1+1})$ boxes gives
+\[
+\ll\frac{xL^{2}}{R}+xL^{D_1/2+3}\bigl(H_0^{-1/2}+w_0^{-1/2}\bigr)+x^{0.91}L^{D_1+2}+xL^{2D_1+2}R\bigl(\exp(-cL^{0.15})+Lw_0^{-1}\bigr)\ll xL^{-A},
+\]
+by the choice of $R$ and $D_2$. This proves \eqref{eq:box}.
 \end{proof}
 
 \begin{lemma}\label{lem:bvG}
@@ -480,10 +539,48 @@ last fraction is at most $\vartheta^{\Omega(s_0)}(E(x)+c_0)^{k-1}/(k-1)!$, and
 \sum_{s_0\ \mathrm{odd,\ powerful}}\frac{\vartheta^{\Omega(s_0)}}{\varphi(s_0)}=\prod_{q>2}\Bigl(1+\frac{q}{q-1}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1,
 \]
 the product converging precisely because $\vartheta<3$. Finally, primes $p\le x$ with $s(p+2)>T_0$ number
-$\ll\sum_{s_0>T_0}(x/s_0+1)\ll xT_0^{-1/2}+x^{1/2}$, the sum being over powerful $s_0\le x+2$. This proves the first bound. The second
-is proved in the same way, starting from $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$ as in Lemma~\ref{lem:model}, with $s=s(u)\prod_{q\mid e,\ q\nmid s(u)}q$ in
-place of $s_0$ and Lemma~\ref{lem:ford} in place of \cite[Theorem~1]{For}; the local factors are $\vartheta/(q(q-2))$ and
-$\tfrac{q-1}{q-2}(\vartheta/q)^{j}$, and the resulting product again converges for $\vartheta<3$.
+$\ll\sum_{s_0>T_0}(x/s_0+1)\ll xT_0^{-1/2}+x^{1/2}$, the sum being over powerful $s_0\le x+2$. This proves the first bound.
+
+For the second bound write $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$ as in Lemma~\ref{lem:model}. Given $u$ and $e\mid u$, let $s_0=s(u)$,
+$e_1=\prod_{q\mid e,\ q\nmid s_0}q$ and $e_2=e/e_1$, and put $t=s_0e_1$, $n=u/t$. Then $e_2$ divides the radical of $s_0$, and $n$ is
+squarefree, coprime to $t$, belongs to $Q(E)$ and satisfies $\omega(n)=k-\Omega(t)$, where $\Omega(t)=\Omega(s_0)+\omega(e_1)$; the pair
+$(u,e)$ is determined by $(s_0,e_1,e_2,n)$. Since $\sum_{e_2\mid\mathrm{rad}(s_0)}\theta(e_2)=\prod_{q\mid s_0}\tfrac{q-1}{q-2}$, the sum to be bounded
+is at most
+\[
+2C_2\sum_{s_0}\ \prod_{q\mid s_0}\frac{q-1}{q-2}\ \sum_{e_1}\theta(e_1)\ \#\bigl\{n\le x/(s_0e_1):\ n\in Q(E),\ \omega(n)=k-\Omega(s_0)-\omega(e_1)\bigr\},
+\]
+where $s_0$ runs over odd powerful numbers and $e_1$ over odd squarefree numbers coprime to $s_0$. For $t=s_0e_1\le x^{1/2}$ and
+$k>\Omega(t)$, Lemma~\ref{lem:ford} bounds the number of $n$ by
+\[
+\ll\frac{x}{t\log x}\cdot\frac{(E(x)+c_0)^{k-1-\Omega(t)}}{(k-1-\Omega(t))!}\ \le\ \frac{x}{t\log x}\,\vartheta^{\Omega(t)}\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!},
+\]
+and the sum over $(s_0,e_1)$ of $\vartheta^{\Omega(t)}\theta(e_1)t^{-1}\prod_{q\mid s_0}\tfrac{q-1}{q-2}$ is at most
+\[
+\prod_{q>2}\Bigl(1+\frac{\vartheta}{q(q-2)}+\frac{q-1}{q-2}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1.
+\]
+The terms with $k=\Omega(t)$ have $n=1$ and contribute $\ll\sum_{s_0e_1\le x}2^{\omega(s_0)}\theta(e_1)\ll x^{1/2+\eps}$. Finally, the terms with
+$t>x^{1/2}$ contribute at most
+\[
+x\sum_{s_0e_1>x^{1/2}}\frac{2^{\omega(s_0)}\theta(e_1)}{s_0e_1}\ \le\ x^{7/8}\sum_{s_0,e_1}\frac{2^{\omega(s_0)}\theta(e_1)}{(s_0e_1)^{3/4}}\ \ll\ x^{7/8}.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+For every fixed real $y\in(0,3)$, $\displaystyle\sum_{p\le x}y^{\Omega(p+2)}\ll_y x(\log x)^{y-2}$.
+\end{lemma}
+\begin{proof}
+Fix $\sigma\in(\tfrac12,1)$ with $3^{\sigma}>y$; then
+$\sum_{s_0}y^{\Omega(s_0)}s_0^{-\sigma}=\prod_{q>2}\bigl(1+\sum_{j\ge2}(y/q^{\sigma})^{j}\bigr)<\infty$, the sum being over odd powerful $s_0$. Let
+$T_0=\exp(\sqrt{\log x})$. In the proof of Lemma~\ref{lem:U}, take $E$ to be the set of all primes: for powerful $s_0\le T_0$ and all
+$k>\Omega(s_0)$,
+\[
+\#\{p\le x:\ s(p+2)=s_0,\ \Omega(p+2)=k\}\ll\frac{x}{\varphi(s_0)\log^2x}\cdot\frac{(\lt+c_0)^{k-1-\Omega(s_0)}}{(k-1-\Omega(s_0))!}.
+\]
+Multiplying by $y^{k}$ and summing over $k$ and $s_0\le T_0$ gives $\ll x(\log x)^{y-2}\sum_{s_0}y^{\Omega(s_0)}/\varphi(s_0)\ll x(\log x)^{y-2}$.
+The primes with $p+2=s_0$ powerful contribute at most $\sum_{s_0\le x+2}y^{\Omega(s_0)}\ll x^{\sigma}$. If $s(p+2)=s_0>T_0$, write
+$p+2=s_0m$; then $y^{\Omega(p+2)}=y^{\Omega(s_0)}y^{\omega(m)}$, and since $\sum_{m\le v}\max(1,y)^{\omega(m)}\ll v(\log 3v)^{2}$, these primes
+contribute
+$\ll x(\log x)^{2}\sum_{s_0>T_0}y^{\Omega(s_0)}/s_0\ll x(\log x)^{2}\,T_0^{-(1-\sigma)}$.
 \end{proof}
 
 \section{Proofs of Theorems \ref{thm:omega}--\ref{thm:tv} and of Corollary \ref{cor:means}}
@@ -506,24 +603,84 @@ and define $P^{\Omega}_k$, $M^{\Omega}_k$ in the same way with $\Omega$ in place
 \sum_{u\ \mathrm{odd}}\frac{z^{\omega(u)}\fS(u)}{u^{s}}&=2C_2\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr),\\
 \sum_{u\ \mathrm{odd}}\frac{z^{\Omega(u)}\fS(u)}{u^{s}}&=2C_2\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr),
 \end{align*}
-the second for $|z|<3$. Each is $\zeta(s)^{z}$ times a function that is holomorphic near $s=1$ and takes there the value
-$\Gamma(1+z)\lambda(z)$, respectively $\Gamma(1+z)\lambda_\Omega(z)$. The Selberg--Delange method, exactly as in the proof of the
-Sathe--Selberg theorem \cite[Chapters~II.5 and~II.6]{Ten}, gives for fixed $C>0$ and $\delta>0$, uniformly for $1\le k\le C\lt$,
-respectively $1\le k\le(3-\delta)\lt$,
+the second for $|z|<3$. We use the Selberg--Delange theorem in the following form, in which $s=\sigma+i\tau$.
+
+\begin{lemma}[Selberg--Delange]\label{lem:SD}
+Let $A\ge1$, $0<c_0\le\tfrac2{11}$, $0<\delta_0\le1$ and $M>0$. Let $F(s)=\sum_{n\ge1}a_nn^{-s}$ and let $z,w\in\C$ with $|z|,|w|\le A$.
+Suppose that $G(s;z)=F(s)\zeta(s)^{-z}$ has a holomorphic continuation to the region $\sigma\ge1-c_0/(1+\log^{+}|\tau|)$ and satisfies
+$|G(s;z)|\le M(1+|\tau|)^{1-\delta_0}$ there, and that $|a_n|\le b_n$ for a sequence $(b_n)$ whose Dirichlet series has the same
+property with $w$ in place of $z$. Then for $x\ge x_0(A,c_0,\delta_0)$,
+\[
+\sum_{n\le x}a_n=x(\log x)^{z-1}\Bigl\{\frac{G(1;z)}{\Gamma(z)}+O_{A,c_0,\delta_0}\Bigl(\frac{M}{\log x}\Bigr)\Bigr\}.
+\]
+\end{lemma}
+\noindent This is \cite[Theorem~II.5.2]{Ten} with one term; the statement with this uniformity is also recorded in
+\cite[Theorem~A.13]{CM}.
+
+\begin{lemma}\label{lem:extract}
+Let $A\ge1$. For each $n$ let $a_z(n)=\sum_{k\ge0}c_k(n)z^{k}$ be a polynomial in $z$. Suppose that the hypotheses of Lemma~\ref{lem:SD}
+hold for $F(s;z)=\sum_na_z(n)n^{-s}$ for every $|z|\le A$, with $w$, $c_0$, $\delta_0$, $M$ independent of $z$, and that
+$h(z)=G(1;z)/\Gamma(1+z)$ is holomorphic in a neighbourhood of the disc $|z|\le A$. Then, uniformly for $x\ge x_0$ and
+$1\le k\le A\lt$,
+\[
+\sum_{n\le x}c_k(n)=\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\Bigl\{h\Bigl(\frac{k-1}{\lt}\Bigr)+O\Bigl(\frac{k}{(\lt)^{2}}\Bigr)\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+This is the argument of Selberg, as in \cite[Chapter~II.6]{Ten}. Write $X=\lt$ and note that $G(1;z)/\Gamma(z)=zh(z)$ and
+$(\log x)^{z}=e^{zX}$. By Cauchy's formula and Lemma~\ref{lem:SD}, for $0<r\le A$,
+\begin{equation}\label{eq:cauchy}
+\sum_{n\le x}c_k(n)=\frac1{2\pi i}\oint_{|z|=r}\Bigl(\sum_{n\le x}a_z(n)\Bigr)\frac{dz}{z^{k+1}}
+=\frac{x}{\log x}\Bigl\{\frac1{2\pi i}\oint_{|z|=r}h(z)e^{zX}\frac{dz}{z^{k}}+O\Bigl(\frac{M\,e^{rX}}{r^{k}\log x}\Bigr)\Bigr\}.
+\end{equation}
+For $k=1$ the integral equals $h(0)$, and $r=1/X$ gives the claim. Let $k\ge2$ and $r=(k-1)/X$. Write
+$h(z)=h(r)+h'(r)(z-r)+(z-r)^{2}\rho(z)$, where $|\rho(z)|\le\tfrac12\sup_{|\zeta|\le A}|h''(\zeta)|$ on $|z|=r$. Since
+$\tfrac1{2\pi i}\oint e^{zX}z^{-k}dz=X^{k-1}/(k-1)!$ and
+\[
+\frac1{2\pi i}\oint_{|z|=r}(z-r)e^{zX}\frac{dz}{z^{k}}=\frac{X^{k-2}}{(k-2)!}-r\,\frac{X^{k-1}}{(k-1)!}=0,
+\]
+the integral in \eqref{eq:cauchy} equals $h(r)X^{k-1}/(k-1)!$ plus a remainder which, using $|re^{i\phi}-r|^{2}=2r^{2}(1-\cos\phi)$ and
+$1-\cos\phi\ge2\phi^{2}/\pi^{2}$ for $|\phi|\le\pi$, is
+\[
+\ll r^{3-k}e^{rX}\int_{-\pi}^{\pi}\phi^{2}e^{-2rX\phi^{2}/\pi^{2}}\,d\phi\ll r^{3-k}e^{k-1}(k-1)^{-3/2}\ll\frac{X^{k-1}}{(k-1)!}\cdot\frac{k-1}{X^{2}},
+\]
+by Stirling's formula in the form $e^{k-1}\ll(k-1)^{k-1/2}/(k-1)!$. In the same way the error term in \eqref{eq:cauchy} is
+$\ll MX^{k}(k-1)^{-1/2}/((k-1)!\log x)$, which is smaller than the remainder.
+\end{proof}
+
+\begin{lemma}\label{lem:model-asymp}
+Let $C>0$ and $0<\delta<1$ be fixed. Uniformly for $1\le k\le C\lt$,
 \begin{equation}\label{eq:SD}
 \sum_{\substack{u\le x,\ u\ \mathrm{odd}\\ \omega(u)=k}}\fS(u)=\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\Bigl\{\lambda\Bigl(\frac{k-1}{\lt}\Bigr)+O\Bigl(\frac{k}{(\lt)^2}\Bigr)\Bigr\},
 \end{equation}
-and the same with $(\Omega,\lambda_\Omega)$ in place of $(\omega,\lambda)$. Since $\lambda$ and $\lambda_\Omega$ are positive and continuous, it
-follows that
+and the same holds with $(\Omega,\lambda_\Omega)$ in place of $(\omega,\lambda)$, uniformly for $1\le k\le(3-\delta)\lt$. Consequently
 \begin{equation}\label{eq:Mlower}
 M_k(x)\asymp_C\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(1\le k\le C\lt),
 \end{equation}
-and the same for $M^{\Omega}_k(x)$ when $1\le k\le(3-\delta)\lt$;
-both are $\gg xL^{-A_1}$ for some $A_1=A_1(C)$. Moreover, for fixed complex $z$ (with $|z|<3$ in the case of $\Omega$),
+and the same for $M^{\Omega}_k(x)$ when $1\le k\le(3-\delta)\lt$; both are $\gg xL^{-A_1}$ for some $A_1=A_1(C)$. Moreover, for fixed
+complex $z$ (with $|z|<3$ in the case of $\Omega$),
 \begin{equation}\label{eq:SDz}
 \sum_{\substack{u\le x\\ u\ \mathrm{odd}}}z^{\omega(u)}\fS(u)=\bigl(z\lambda(z)+o(1)\bigr)\,x(\log x)^{z-1},
 \end{equation}
-and likewise for $\Omega$ and $\lambda_\Omega$. For $z=1$ this is consistent with $\sum_{u\le x,\ u\ \mathrm{odd}}\fS(u)\sim x$.
+and likewise for $\Omega$ and $\lambda_\Omega$.
+\end{lemma}
+\begin{proof}
+For $\omega$ take $A=\max(C,1)$ and $a_z(n)=z^{\omega(n)}\fS(n)\one_{2\nmid n}$. Then
+\[
+G(s;z)=2C_2\,(1-2^{-s})^{z}\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr)(1-p^{-s})^{z}.
+\]
+For $\sigma\ge\tfrac34$ and $|z|\le A$ the factor at $p$ is $1+O_A(p^{-3/2})$, so the product converges uniformly; $G$ is holomorphic in
+$(s,z)$ and bounded there. The sequence $b_n=A^{\omega(n)}\fS(n)\one_{2\nmid n}$ is a majorant of the same type with $w=A$. Hence
+the hypotheses of Lemma~\ref{lem:extract} hold with $c_0=\tfrac2{11}$, $\delta_0=1$, and $h(z)=G(1;z)/\Gamma(1+z)=\lambda(z)$ is entire. For
+$\Omega$ take $A=3-\delta$, $a_z(n)=z^{\Omega(n)}\fS(n)\one_{2\nmid n}$ and $c_0\in(0,\tfrac2{11}]$ so small that $3^{1-c_0}\ge3-\delta/2$. Then
+$|zp^{-s}|\le(3-\delta)/(3-\delta/2)<1$ for all $p\ge3$, $|z|\le A$ and $\sigma\ge1-c_0$, and the same argument applies to
+\[
+G(s;z)=2C_2\,(1-2^{-s})^{z}\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr)(1-p^{-s})^{z},
+\]
+with majorant $b_n=A^{\Omega(n)}\fS(n)\one_{2\nmid n}$ and $h=\lambda_\Omega$, which is holomorphic for $|z|<3$. This gives \eqref{eq:SD}.
+The estimate \eqref{eq:Mlower} follows by subtracting \eqref{eq:SD} at $x$ from the same formula at $2x$, because $\lambda$ and $\lambda_\Omega$ are
+positive and continuous on $[0,C]$ and $[0,3-\delta]$. Finally \eqref{eq:SDz} is Lemma~\ref{lem:SD} for a single $z$.
+\end{proof}
 
 \subsection{Proof of Theorem \ref{thm:tv}}
 Let $A=2$, $K=K_0(14)$ and $|g|\le1$. Apply Lemma~\ref{lem:partition} with $\Phi(u)=g(\omega(u),\Omega(u))$. By Lemma~\ref{lem:bvG} and
@@ -585,10 +742,15 @@ small. By Proposition~\ref{prop:local} and positivity, $\sum_kz^kP_k(x)$ and $\s
 asymptotically equal. By Lemma~\ref{lem:ford} and the bound $\fS(u)\ll\lt$, both $P_k(x)$ and $M_k(x)$ are $\ll x(\lt)(\lt+c_0)^{k-1}/((k-1)!\log x)$ for all $k$.
 Hence the terms with $k>C\lt$ contribute $\ll xL^{-C+o(1)}$, and those with $k<\eps\lt$ contribute $\ll xL^{-1+\eps\log(ez/\eps)+o(1)}$, to be
 compared with the total $\asymp xL^{z-1}$. Letting $\eps\to0$ and using \eqref{eq:SDz}, we obtain
-$\sum_{x<p\le2x}\log p\,z^{\omega(p+2)}\sim z\lambda(z)x(\log x)^{z-1}$, and (i) follows by partial summation. For (ii) one argues in the same way
-for $k\le(3-\delta)\lt$. For the remaining range, fix $z<c<3-\delta$ and decompose according to the powerful part $s_0$ as in the proof
-of Lemma~\ref{lem:U}: the terms with $k-\Omega(s_0)>c\lt$ form the tail of a Poisson-type sum with parameter $z\lt$, and the terms with
-$\Omega(s_0)>(3-\delta-c)\lt$ are small by Rankin's method, since $\sum_{s_0}(zw)^{\Omega(s_0)}/\varphi(s_0)<\infty$ for $1<w<3/z$.
+$\sum_{x<p\le2x}\log p\,z^{\omega(p+2)}\sim z\lambda(z)x(\log x)^{z-1}$, and (i) follows by partial summation. For (ii), let $0<z<3$ and fix $\delta\in(0,3-z)$ and $w>1$ with $zw<3$ and $z(w-1)<(3-\delta)\log w$; this is possible because
+$\log w/(w-1)\to1$ as $w\to1^{+}$. On the range $\eps\lt\le k\le(3-\delta)\lt$ we use Proposition~\ref{prop:local} as before. For $k<\eps\lt$,
+Lemma~\ref{lem:U} with $E$ the set of all primes gives the same bounds for $P^{\Omega}_k$ and $M^{\Omega}_k$ as in the case of $\omega$. For
+$k>K_1:=(3-\delta)\lt$ we have, by Lemma~\ref{lem:moment} and \eqref{eq:SDz},
+\[
+\sum_{k>K_1}z^{k}P^{\Omega}_k(x)\le w^{-K_1}\sum_{x<p\le2x}\log p\ (zw)^{\Omega(p+2)}\ll w^{-K_1}x(\log x)^{zw-1}=x(\log x)^{zw-1-(3-\delta)\log w},
+\]
+and the same bound for $\sum_{k>K_1}z^{k}M^{\Omega}_k(x)$; by the choice of $w$ this is $o(x(\log x)^{z-1})$. The conclusion follows as in
+case (i).
 \end{proof}
 
 \section{Proof of Theorem \ref{thm:fixed}}
@@ -639,11 +801,14 @@ by a specialist.
 
 \begin{thebibliography}{99}
 \bibitem{And} J.~Andreevski, \emph{A joint local limit theorem for prime divisor counting functions}, preprint, arXiv:2610.28328 (2026).
+\bibitem{CM} B.~Chang and G.~Martin, \emph{The smallest invariant factor of the multiplicative group}, Int. J. Number Theory \textbf{16} (2020), no.~6, 1377--1405.
+\bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, second edition, revised by H.~L.~Montgomery, Grad. Texts in Math. \textbf{74}, Springer, New York, 1980.
 \bibitem{For} K.~Ford, \emph{A Hardy--Ramanujan-type inequality for shifted primes and sifted sets}, Lith. Math. J. \textbf{61} (2021), no.~3, 323--329.
 \bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
 \bibitem{HLWW} G.~Hu, G.~L\"u, Z.~Wang and J.~Wu, \emph{On the higher-order Titchmarsh divisor problem}, preprint, arXiv:2611.12756 (2026).
 \bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc., Providence, RI, 2004.
 \bibitem{LWW} G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, preprint, arXiv:2610.20242v2 (2026).
+\bibitem{Mot} Y.~Motohashi, \emph{An induction principle for the generalization of Bombieri's prime number theorem}, Proc. Japan Acad. \textbf{52} (1976), no.~6.
 \bibitem{OAI} OpenAI, \emph{The Poisson--Dirichlet law for prime predecessors}, manuscript (2026), cited as reference [17] in \cite{LWW}.
 \bibitem{Ten} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, third edition, Grad. Stud. Math. \textbf{163}, Amer. Math. Soc., Providence, RI, 2015.
 \bibitem{Tim} N.~M.~Timofeev, \emph{The Hardy--Ramanujan and Hal\'asz inequalities for shifted primes}, Math. Notes \textbf{57} (1995), 522--535.

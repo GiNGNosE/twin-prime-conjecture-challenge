@@ -102,7 +102,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/43-local-law-for-shifted-primes.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le C\log_2x$ について $\#\{p\le x:\omega(p+2)=k\}\sim\lambda_2(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$（Sathe–Selberg の公式のずらした素数での対応物。$\lambda_2(0)=2C_2$）。新しい道具は「$K$ 個組についての分割」と、余因子の関数についての Bombieri–Vinogradov 型の評価。覆われていない数は Ford 2021 の無条件の上界で抑える。帯の指数についての一様性は不要。同じ分割から、$(\omega(p+2),\Omega(p+2))$ の同時分布と模型の全変動距離が 0 に収束すること（定理 D）と、docs/41 の定理 B の依存の少ない別証明も出る |
 | `docs/44-lww-verification-second-pass.md` | Lü–Wang–Wu の命題 4.2・5.3 の検証の 2 回目：命題 4.5 の証明、4.7 節、4.8 節、5 節（主要弧）、命題 2.2、付録 A を読んだ記録。誤りは見つからず。パラメータの大小関係の表、残っている部分の表。7 節に 3 回目（4.1〜4.3 節前半、4.6 節）、8 節に 4 回目（4.7 節前半の等式、Hu–Lü–Wang–Wu の補題 4.1）の記録 |
 | `docs/45-local-law-for-Omega.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le(3-\delta)\log_2x$ について $\#\{p\le x:\Omega(p+2)=k\}\sim\lambda_2^\Omega(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$。新しい部品は、覆われていない数についての $\Omega$ を固定した無条件の上界（Ford 2021 の定理 1 を平方因子の部分ごとに使う）。系として $\sum_{p\le x}z^{\omega(p+2)}$（$z>0$）と $\sum_{p\le x}z^{\Omega(p+2)}$（$0<z<3$）の漸近式。Hu–Lü–Wang–Wu（2026）の $\tau_k(p+h)$ の結果との関係と定数の照合 |
-| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、13 ページ）。docs/40、43、45 の条件つきの定理をまとめたもの。公開前に確かめるべき箇所は `paper/README.md` |
+| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、16 ページ）。docs/40、43、45 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md` |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
