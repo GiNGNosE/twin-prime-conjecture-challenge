@@ -64,6 +64,15 @@ def omega_and_s(n):
     return om, bo, sg
 
 
+def lambda2(z, pmax=10 ** 6):
+    """lambda_2(z) = 2*C2 / Gamma(1+z) * 2^(-z) * prod_{p>2} (1 + z/(p-2)) (1 - 1/p)^z  (docs/43)."""
+    import math
+    is_p = prime_table(pmax)
+    ps = np.nonzero(is_p)[0][1:].astype(np.float64)
+    return 2 * C2 / math.gamma(1 + z) * 2.0 ** (-z) * float(
+        np.exp(np.sum(np.log1p(z / (ps - 2)) + z * np.log1p(-1 / ps))))
+
+
 def part_b(x):
     n = 2 * x + 2
     om, bo, sg = omega_and_s(n)
@@ -88,12 +97,16 @@ def part_b(x):
     ku = om[u]
     su = 2 * C2 * sg[u]
     print(f"Part B: x = {x};  sum log p = {lp.sum():.1f},  sum S(u) = {su.sum():.1f}")
-    print(f"{'k':>3} {'P_k':>12} {'M_k':>12} {'P_k/M_k':>8}")
+    # closed form of docs/43 (Selberg-Delange leading term), evaluated at 1.5*x
+    import math
+    ll = math.log(math.log(1.5 * x))
+    print(f"{'k':>3} {'P_k':>12} {'M_k':>12} {'P_k/M_k':>8} {'leading term':>13} {'M_k/leading':>11}")
     for k in range(1, 9):
         a = float(lp[kp == k].sum())
         b = float(su[ku == k].sum())
         if b > 0:
-            print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f}")
+            lead = x / math.log(1.5 * x) * ll ** (k - 1) / math.factorial(k - 1) * lambda2((k - 1) / ll)
+            print(f"{k:>3} {a:>12.1f} {b:>12.1f} {a / b:>8.4f} {lead:>13.1f} {b / lead:>11.4f}")
     for name, z in [("-1", -1.0), ("e(1/3)", np.exp(2j * np.pi / 3)),
                     ("i", 1j), ("1/2", 0.5)]:
         a = (lp * z ** kp.astype(np.float64)).sum()

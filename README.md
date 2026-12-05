@@ -99,6 +99,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/40-exact-k-lower-bound.md` | 条件つきの定理：Lü–Wang–Wu（arXiv:2610.20242）の命題 4.2・5.3 が正しければ、$\omega(p+2)=k$ となる素数 $p\le x$ の個数は $\varepsilon\log_2x\le k\le C\log_2x$ で $\asymp\pi(x)(\log_2x)^{k-1}/((k-1)!\log x)$（上界は Ford 2021 の無条件の定理）。固定した $k\ge K_0+1$ でも無限個。新しく書いたのは第 1 種の和の主項の計算と数え上げ。命題 4.2 の証明は未検証。docs/39 の順位の訂正（ずれ $N$ の場合は近くない） |
 | `docs/41-equidistribution-mod-m.md` | 条件つきの定理：同じ 2 つの命題の下で、$|z|\le1$、$z\ne1$ について $\sum_{p\le x}z^{\Omega(p+2)}=o(\pi(x))$（$\omega$ も同じ）。系として $\Omega(p+2)$、$\omega(p+2)$ は各 $m$ を法として均等に分布する。重み $W$ つきの和には主項つきの等式。新しく書いたのは、重みと一般の $f$ を入れた第 1 種の和の計算と、主項が $o(x)$ であること。命題 4.2 の証明は未検証 |
 | `docs/42-lww-proposition-42-reading.md` | docs/40・41 が依存する Lü–Wang–Wu の命題 4.2 の検証（第 1 回）。証明の地図、偶奇の壁を越える仕組み（箱の上の行列式の行列のノルム）、確かめた部分（命題 4.3、4.4、4.6 節の中心の評価、付録 A の主張）と確かめていない部分（4.5、4.7、4.8 節、5 節）。帯の個数 $K$ は 4800 より大きい。指数についての一様性は未確認 |
+| `docs/43-local-law-for-shifted-primes.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le C\log_2x$ について $\#\{p\le x:\omega(p+2)=k\}\sim\lambda_2(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$（Sathe–Selberg の公式のずらした素数での対応物。$\lambda_2(0)=2C_2$）。新しい道具は「$K$ 個組についての分割」と、余因子の関数についての Bombieri–Vinogradov 型の評価。覆われていない数は Ford 2021 の無条件の上界で抑える。帯の指数についての一様性は不要 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
