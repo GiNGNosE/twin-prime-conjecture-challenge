@@ -15,7 +15,7 @@
 | P₂ | **このリポジトリの成果ではない**。2026-10-14 に Lü–Wang–Wu（arXiv:2610.20242、未査読）が、より強い主張 $\sum_{p\le x}\mu(p+2)=o(\pi(x))$ の証明を公開済みで、P₂ はその系。ここでの導出は、同じ公開資料の別の原稿の方法を、それを知らずに遅れてたどったもの（`docs/15-literature-survey-2026-11.md`） |
 | 原稿の定理の検証 | 中心の定理を原文で通読し、誤りは見つかっていない。査読の代わりにはならない |
 | p+2 版への書き換え | 変更点を特定済み（`docs/02-p2-adaptation.md`）。全文の書き下しは未了 |
-| Lean による形式化 | 代数・組合せの補題 3 本のみ（`lean/`）。解析的な部分は未着手 |
+| Lean による形式化 | 代数・組合せの補題 4 本のみ（`lean/`。4 本目は分割の等式の組合せの部分、`docs/50`）。解析的な部分は未着手 |
 | 双子素数予想 | 未解決（2026-11-30 に公開成果を調べ直して確認）。この方法では届かない理由を `docs/04-findings-and-strategy.md`、残る距離の言い直しを `docs/15-literature-survey-2026-11.md` §3 に整理 |
 | 外部の成果の確認 | 2026-11-30 に初めて系統的に調査。それ以前の docs/01〜14 は 2026 年 6 月より後の成果を踏まえていない箇所がある |
 | 条件つきの定理（`docs/40`、`43`、`45`、`48`、`49`、`paper/`。2026-12-05〜06） | Lü–Wang–Wu の命題 4.2・5.3（査読前）が正しければ、$\omega(p+2)=k$ と $\Omega(p+2)=k$ となる素数の個数の漸近式、$p+2$ が「素数 × 余因子 $m\le\exp((\log x)^{\theta})$」となる素数の個数の漸近式（$\theta>0.1$）などが出る。主張そのものは 2026-12-06 の検索では他に見つかっていない。**証明の道具は既存の原稿（Lichtman、OpenAI、Hu–Lü–Wang–Wu、Ford）の組み合わせで、新しい方法ではない**（`docs/46`）。専門家の確認は受けていない。双子素数予想（$k=1$）には届かない |
@@ -107,6 +107,7 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/47-next-candidates.md` | 次に出せそうな成果の候補（2026-12-06）。第 1 候補：$p+2=mq$（$q$ 素数、余因子 $m\le\exp((\log x)^\theta)$）となる素数 $p$ の個数の漸近式（条件つき、**未証明の見通し**）。ほかに一般の転送定理、量的な形、$p-1$ への拡張、大きな偏差、補題 P の形式化。模型の側の検算は `checks/almost_twin_cofactor.py` |
 | `docs/48-small-cofactor.md` | 条件つきの定理 E：同じ 2 つの命題の下で、$p+2=mq$（$q$ 素数）の余因子が $m\le D$ である素数 $x<p\le2x$ の個数は $(1+o(1))\frac xL\log\frac{L}{L-\log D}$（$\exp(L^{\theta})\le D\le x^{1/3}$、$\theta>0.1$、$L=\log x$）。双子素数（$m=1$）には届かない。部品：任意の $\gamma$ についての Bombieri–Vinogradov 型の評価（補題 BV′）、印の素数が見えない関数についての転送（命題 G）。道具は既存 |
 | `docs/49-large-deviations.md` | 条件つきの系：$\#\{p\le x:\omega(p+2)\ge\kappa\log_2x\}$（$\kappa>1$）と $\le\kappa\log_2x$（$0<\kappa<1$）の漸近式。$\Omega$ は上側が $\kappa<3$ まで。局所的な漸近式を $k$ について足したもの |
+| `docs/50-lean-partition.md` | 分割の等式（補題 P）の組合せの部分を Lean 4 で検証した記録。`lean/TwinPrimeChallenge/LocalLaw/Partition.lean`（`sorry` なし、標準の公理のみ）。整数と「帯ごとの印の素因数の集合」の対応は形式化していない |
 | `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、21 ページ）。docs/40、43、45、48、49 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md`。2026-12-06 に Lichtman、Ford（2024）、Fan への言及を加え、分割を「新しい道具」とする記述を訂正 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
@@ -125,5 +126,5 @@ Working notes toward the twin prime conjecture. **Nothing here is a proof.** The
 statement P₂ (infinitely many primes p with λ(p+2) = −1). **P₂ is not a result of this repository**: a
 stronger statement (Σ_{p≤x} μ(p+2) = o(π(x))) was posted by Lü, Wang and Wu on 2026-10-14 (arXiv:2610.20242,
 unrefereed), adapting a manuscript from the same OpenAI collection. This repository records a later walk
-through a similar adaptation made without knowledge of that paper, what was checked (reading, numerical checks, three lemmas formalised in Lean 4), a survey
+through a similar adaptation made without knowledge of that paper, what was checked (reading, numerical checks, four lemmas formalised in Lean 4), a survey
 of results published since June 2026 (`docs/15`), and what remains open.
