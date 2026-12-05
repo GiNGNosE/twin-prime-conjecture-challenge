@@ -70,6 +70,20 @@ Lichtman の証明の骨組み（2 節、4 節、6 節、7 節）：
 
 読み方について：Ford 2024 と Andreevski の論文は取得ツールによる全文の要約で読んでおり、本文そのものではありません。そこから引いた式や範囲を使う前に、原文で確かめてください。
 
+## 5. 追記：再検索（2026-12-06、別の環境から）
+
+結論：**新しく見つかったものはありません。ただし arXiv の 12 月 4 日以降の投稿分は、今回もまだ確認できていません**（API が返す最新が 12-03 投稿分のまま）。次に作業するときにもう一度検索が必要です。
+
+| 範囲 | 方法 | 結果 |
+| --- | --- | --- |
+| arXiv、著者名（Lichtman、Zhiwei Wang、Jie Wu、Guangshi Lü、Kevin Ford、Yuchen Ding） | API、新着順、11-15 以降の投稿・改訂を見る | 既知の 2 本（arXiv:2611.28392v1、arXiv:2610.20242v2）のほかに該当なし [文献：題名] |
+| arXiv、語（shifted prime(s)、Chowla、largest prime factor、Sathe / Selberg–Delange、Hardy–Littlewood–Chowla、twin prime(s)、Titchmarsh divisor、Erdős–Kac + shifted） | 同上 | 該当なし。出てきたのは §1 に既にある Yang、Sehrawat など [文献：題名] |
+| arXiv の math.NT、12-02〜12-03 投稿分（66 本） | 題名と要旨を語で絞る | 該当なし [文献：題名と要旨] |
+| OpenAI の公開資料 | 更新履歴 | 12-04 付の更新は 4 次元球面の原稿 6 本の追加（履歴の説明文による）。数論の追加は説明文からは読み取れない。目次そのものは見直していない [文献] |
+| ウェブ検索 2 回（$\omega(p+2)$ の局所的な法則、Sathe–Selberg とずらした素数） | 標準の検索 | 該当なし。出てきたのは Ford（arXiv:2101.03440、arXiv:2408.03803）、Ding–Wang など既に引いているもの |
+
+限界は §3 と同じです。著者名での検索は arXiv に載っている名前の綴りに依存します。Hu–Lü–Wang–Wu の 4 人目（G. Hu）は名前だけでは絞れず、語との組み合わせでしか探していません。
+
 ## 文献
 
 - J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*：<https://arxiv.org/abs/2611.28392>
