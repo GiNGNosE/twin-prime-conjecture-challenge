@@ -96,7 +96,12 @@ $$T_1(F)-T_2(F)=\sum_{\substack{x-1<u\le2x-1\\ u\ 偶数}}G(u)\,\mathfrak S(u)+O
 
 **(4) 帯に当たらない数（5 節）。**
 
-- Ford の上界（補題 5.1）：$p+a$ の $a$ を $-1$ にする。原稿は「系 3 の $a=2$ の場合」として引いており、一般の $a\ne0$ で述べられているという理解ですが、今回 Ford の論文の文面は見直していません [記憶]。**要確認。**
+- Ford の上界（補題 5.1）：**形が少し変わります** [原典：Ford の系 3 と定理 1 の文面、系 3 の証明を読んだ。2026-12-06]。系 3 は $a\ne0$ について、$a$ が偶数なら $s=1$、奇数なら $s=2$ として
+  $$\#\{-a<p\le x:\ \tfrac{p+a}{s}\in Q(E),\ \omega(\tfrac{p+a}{s})=k\}\ll\frac{|a|}{\varphi(|a|)}\,\pi(x)\frac{(E(x)+O(1))^{k-1}}{(k-1)!\log x}$$
+  です。$a=2$ では $s=1$ で、原稿の補題 5.1 のとおり。$a=-1$ では $s=2$ で、数えているのは $\omega(\frac{p-1}2)=k$ です。$\omega(p-1)$ は、$4\mid p-1$ なら $\omega(\frac{p-1}2)$、そうでなければ $\omega(\frac{p-1}2)+1$ なので、$2\in E$ のとき
+  $$\#\{p\le x:\ p-1\in Q(E),\ \omega(p-1)=k\}\ll\frac{\pi(x)}{\log x}\Bigl[\frac{(E(x)+c_0)^{k-1}}{(k-1)!}+\frac{(E(x)+c_0)^{k-2}}{(k-2)!}\Bigr].$$
+  第 2 項は第 1 項の $\frac{k-1}{E(x)+c_0}$ 倍で、$k\le C\ell$、$E(x)\ge\frac12\ell$ なら $\ll_C1$ 倍です。したがって帯に当たらない数の評価（原稿の 6 節「The weighted local laws」の命題の証明）は定数が変わるだけで通ります。例：$p=13$ は $p-1=12$、$\frac{p-1}2=6$ で $\omega$ はどちらも $2$。$p=7$ は $p-1=6$、$\frac{p-1}2=3$ で $\omega$ は $2$ と $1$。
+  $\Omega$ の上界（補題 5.3）は Ford の定理 1 を $s=s_0$（平方因子の部分）で直接使うので、$s$ の取り方はこちらで決められます。篩の上界は系 3 の証明と同じ形（$q$ と $qrs-a$ がともに素数、係数 $\frac{|a|rs}{\varphi(|a|rs)}$）です。
 - 模型の上界（補題 5.2）：$\mathfrak S(u)=2C_2\sum_{e\mid u}\theta(e)$ の展開は偶数 $u$ でも同じ（$e$ は奇数の約数）。
 - $\Omega$ の上界（補題 5.3、5.4）：平方因子の部分 $s_0$ に $2$ のべきが入ります。$\sum_{s_0}\vartheta^{\Omega(s_0)}/\varphi(s_0)=\prod_q\bigl(1+\frac q{q-1}\sum_{j\ge2}(\vartheta/q)^j\bigr)$ の $q=2$ の因子が収束するのは $\vartheta<2$ のときだけです。これが範囲 $(2-\delta)\ell$ の出どころです。篩の上界は「$q'$ と $q'rs_0+1$ がともに素数」の形（$rs_0$ は偶数）で使います。補題 5.4 は $0<y<2$ で $\sum_{p\le x}y^{\Omega(p-1)}\ll x(\log x)^{y-2}$。
 
@@ -131,10 +136,16 @@ $$\sum_{u\ 偶数}\frac{z^{\omega(u)}\mathfrak S(u)}{u^s}=2C_2\cdot\frac{z\,2^{-
 **確かめていないこと**
 
 1. 仮定 (H$_{-1}$) の土台（2 節の (a)、(b)）。係数への依存は確かめたが、OpenAI の原稿の証明の正しさは確かめていない。
-2. Ford の論文の系 3 が $a=-1$ を含む形で述べられていること（3 節 (4)）。
-3. 証明の全文の書き下し。3 節は変更点の一覧で、`paper/` の原稿に $p-1$ 版を書き込んではいません。
-4. 専門家の確認。証明も読み直しも Claude によるものです。
-5. **新しさ**。2026-12-06 の再検索（docs/46 の 5 節。arXiv は 12-03 投稿分まで）の範囲では、$\omega(p-1)=k$ の個数の漸近式を述べた文書は見ていません。ただし今回は $p-1$ に絞った検索はしていません。OpenAI の原稿（ポアソン–ディリクレ則）と Lichtman の論文は $p-1$ を直接扱っており、そこに同じ主張があるかどうかは、docs/46・47 の語による検索（$p+2$ の定理について）で見つからなかったという以上のことは言えません。Hu–Lü–Wang–Wu は $\tau_k(p+h)$ を一般の $h\ne0$ で扱っています。同じ著者たちが書く可能性は $p+2$ の場合と同じです [見立て]。
+2. 証明の全文の書き下し。3 節は変更点の一覧で、`paper/` の原稿に $p-1$ 版を書き込んではいません。
+3. 専門家の確認。証明も読み直しも Claude によるものです。
+4. **新しさ**（2026-12-06、$p-1$ に絞った検索）。$\omega(p-1)=k$ または $\Omega(p-1)=k$ の個数の漸近式を述べた文書は、次の範囲では見つかっていません。
+   - OpenAI の原稿 3 本（ポアソン–ディリクレ則の序文と 8 節、「偶数個の素因数」の序文、「重みつき膨張グラフ」の序文と準備の節）を語で検索：該当なし [原典：TeX の原文の検索]。ポアソン–ディリクレ則の主定理は、大きい方から固定した個数の素因数の対数の同時分布についてで、個数の法則ではありません。
+   - 公開資料の目次（2026-12-04 版）を「$p-1$」「shifted prime」「number of prime factors」「Erdős–Kac」「Sathe」「local limit」「Titchmarsh」で検索：第 11 群の 3 本だけ [文献]。
+   - Lichtman（arXiv:2611.28392）の本文を「Sathe」「Erdős–Kac」「local limit」「number of prime factors」で検索：該当なし。定理は 1.1〜1.3 の 3 つ [原典：HTML 版の検索]。
+   - arXiv（API、新着順、2026-06 以降を見る）：「prime predecessor(s)」、要旨に「p-1」と「number of prime factors / prime divisors」、「shifted primes」と「local limit / Sathe / Selberg–Delange / Erdős–Kac」、「shifted primes」と「prime factors / distinct prime」、「Poisson–Dirichlet」と「shifted / p-1」、「Hardy–Ramanujan」と「shifted」：該当なし [文献：題名]。
+   - ウェブ検索 2 回：該当なし。Ford の論文の序文は、$\omega(p+a)=k$ の下界が知られていないと述べています（検索結果の要約による）[文献]。
+   - **未確認の 1 本**：Gorodetsky–Grimmelt, *On an Erdős–Kac-type conjecture of Elliott*（arXiv:2307.13585）。検索結果の要約では、ずらした素数についての Elliott の確率的な予想を Bombieri–Vinogradov から導く論文で、ポアソン–ディリクレ分布に関係する結果を含みます。題からは中心極限定理の型で、個数の漸近式ではないと見ますが [見立て]、要旨を取得できず（arXiv の API が応答しなかった）、確かめていません。
+   - 限界は docs/46 の 3 節と同じです。arXiv の 12-04 以降の投稿分は未確認。OpenAI の原稿と Lichtman の論文は $p-1$ を直接扱うので、著者たちがこの系を書く可能性は $p+2$ の場合より高いと見ます [見立て]。
 
 ## 5. 一般のずれ $h$ について [導出：模型のみ。証明の点検はしていない]
 
@@ -145,4 +156,6 @@ $$\sum_{u\ 偶数}\frac{z^{\omega(u)}\mathfrak S(u)}{u^s}=2C_2\cdot\frac{z\,2^{-
 - OpenAI, *The Poisson–Dirichlet law for prime predecessors*（2026-09-24）：<https://github.com/openai/math>（定理 3.1、命題 4.1、命題 5.1、補題 5.2 を TeX の原文で読んだ。4 節は部分的）
 - G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*：<https://arxiv.org/abs/2610.20242>（v2。命題 2.2、4.2、5.3 の文面を HTML 版で読んだ）
 - G. Hu, G. Lü, Z. Wang, J. Wu, *On the higher-order Titchmarsh divisor problem*：<https://arxiv.org/abs/2611.12756>（補題 4.1、命題 4.2、5 節の冒頭を HTML 版で読んだ）
-- K. Ford, *A Hardy–Ramanujan type inequality for shifted primes and sifted sets*：<https://arxiv.org/abs/2101.03440>（今回は見直していない）
+- K. Ford, *A Hardy–Ramanujan type inequality for shifted primes and sifted sets*：<https://arxiv.org/abs/2101.03440>（系 3、定理 1、系 3 の証明を ar5iv の HTML 版で読んだ）
+- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*：<https://arxiv.org/abs/2611.28392>（HTML 版を語で検索）
+- O. Gorodetsky, L. Grimmelt, *On an Erdős–Kac-type conjecture of Elliott*：<https://arxiv.org/abs/2307.13585>（未読。著者名は検索結果による）
