@@ -8,7 +8,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{hypH}{Hypothesis H}
-\newtheorem*{hypHm}{Hypothesis H$_{-}$}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -24,28 +23,30 @@
 
 \begin{document}
 
-\title[Local laws for the number of prime factors of $p+2$]{Local laws for the number of prime factors of $p+2$}
+\title[Local laws for the number of prime factors of shifted primes]{Local laws for the number of prime factors of shifted primes}
 
 % DRAFT. Author name and affiliation to be filled in by the author.
 \author{[Author]}
 \date{Draft of December 6, 2026}
 
 \begin{abstract}
-L\"u, Wang and Wu recently proved that $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. Their Type~II estimate rests on two propositions
-which do not involve the function evaluated at $p+2$. Taking these two propositions as a hypothesis, we prove that the number of
-primes $p\le x$ for which $p+2$ has exactly $k$ distinct prime factors is asymptotic to
-$\lambda\bigl(\tfrac{k-1}{\log\log x}\bigr)\,\tfrac{x}{\log^2x}\,\tfrac{(\log\log x)^{k-1}}{(k-1)!}$, uniformly for
-$\eps\log\log x\le k\le C\log\log x$, where $\lambda$ is an explicit function with $\lambda(0)$ equal to the twin prime constant
-$2C_2$. We prove the analogous formula for prime factors counted with multiplicity when $k\le(3-\eps)\log\log x$, show that the joint
-law of $(\omega(p+2),\Omega(p+2))$ converges in total variation to its natural model, obtain the asymptotic behaviour of
-$\sum_{p\le x}z^{\omega(p+2)}$ for every fixed $z>0$, and show that for every fixed sufficiently large $k$ there are infinitely many
-primes $p$ such that $p+2$ is squarefree with exactly $k$ prime factors. Under the same hypothesis we count the primes
-$p\in(x,2x]$ for which $p+2$ is a prime times a cofactor not exceeding $D$, uniformly for $\exp((\log x)^{\theta})\le D\le x^{1/3}$
-with any fixed $\theta>\tfrac1{10}$; twin primes correspond to the cofactor $1$, which is not reached. The auxiliary weight of L\"u, Wang and Wu is removed by
+Let $b$ be a fixed non-zero integer. L\"u, Wang and Wu recently proved that $\sum_{p\le x}\mu(p+2)=o(\pi(x))$, building on a
+manuscript of OpenAI on the shift $-1$; an extension of the underlying Type~II estimate to all shifts has been described by Hu,
+L\"u, Wang and Wu. These estimates do not involve the function evaluated at the shifted prime. Taking the Type~II estimate for
+the shift $b$ as a hypothesis, we prove that the number of
+primes $p\le x$ for which $p+b$ has exactly $k$ distinct prime factors is asymptotic to
+$\lambda_b\bigl(\tfrac{k-1}{\log\log x}\bigr)\,\tfrac{x}{\log^2x}\,\tfrac{(\log\log x)^{k-1}}{(k-1)!}$, uniformly for
+$\eps\log\log x\le k\le C\log\log x$, where $\lambda_b$ is an explicit function; for even $b$, $\lambda_b(0)$ is the Hardy--Littlewood
+constant for the pair $(p,p+b)$. We prove the analogous formula for prime factors counted with multiplicity when
+$k\le(q_0-\eps)\log\log x$, where $q_0$ is the least prime not dividing $b$, show that the joint
+law of $(\omega(p+b),\Omega(p+b))$ converges in total variation to its natural model, obtain the asymptotic behaviour of
+$\sum_{p\le x}z^{\omega(p+b)}$ for every fixed $z>0$, and show that for every fixed sufficiently large $k$ there are infinitely many
+primes $p$ such that $p+b$ is squarefree with exactly $k$ prime factors. Under the same hypothesis we count the primes
+$p\in(x,2x]$ for which $p+b$ is a prime times a cofactor not exceeding $D$, uniformly for $\exp((\log x)^{\theta})\le D\le x^{1/3}$
+with any fixed $\theta>\tfrac1{10}$; for $b=2$, twin primes correspond to the cofactor $1$, which is not reached. The auxiliary weight of L\"u, Wang and Wu is removed by
 an exact decomposition according to the prime bands that contain a prime factor, a device introduced by Lichtman in his
 quantitative version of their theorem; the integers with prime factors in few bands are controlled by Ford's inequality of
-Hardy--Ramanujan type. A final section records the corresponding statements for $p-1$, under the analogous hypothesis for the
-shift $-1$.
+Hardy--Ramanujan type. The hypothesis is best supported for $b=2$ and $b=-1$.
 \end{abstract}
 
 \maketitle
@@ -69,20 +70,22 @@ prime factors of $p+a$ that do not exceed $y$, Ford \cite{For2} constructed a mo
 variation distance from the truth; that estimate is effective when $\log y=o(\log x)$ and does not determine the law of
 $\omega(p+a)$ itself.
 
-L\"u, Wang and Wu \cite{LWW} have now proved that $\sum_{p\le x}\mu(p+2)=o(\pi(x))$, building on a manuscript released by
-OpenAI \cite{OAI} and on the graph-theoretic high moment method of Helfgott--Radziwi\l\l{} and Pilatte (see the references in
-\cite{LWW}). Their proof passes through a bilinear (Type~II) estimate in which, after one application of the Cauchy--Schwarz
-inequality, the function evaluated at $p+2$ no longer appears; the same feature is explicit in \cite[Theorem~3.1]{OAI} and in
-\cite[Lemma~4.1]{HLWW}, where that function is an arbitrary bounded function invariant under multiplication by the marked primes.
+A manuscript released by OpenAI \cite{OAI} proves that the largest prime factors of $p-1$ follow the Poisson--Dirichlet law. Its
+central estimate \cite[Theorem~3.1]{OAI} is a bilinear (Type~II) estimate for the shift $-1$ in which, after one application of the
+Cauchy--Schwarz inequality, the function evaluated at $p-1$ no longer appears: that function is an arbitrary bounded function
+invariant under multiplication by the marked primes. Building on this manuscript and on the graph-theoretic high moment method of
+Helfgott--Radziwi\l\l{} and Pilatte (see the references in \cite{LWW}), L\"u, Wang and Wu \cite{LWW} proved that
+$\sum_{p\le x}\mu(p+2)=o(\pi(x))$; Hu, L\"u, Wang and Wu \cite{HLWW} described the changes needed for an arbitrary fixed shift
+\cite[Lemma~4.1]{HLWW} and obtained the asymptotic formula for $\sum_{p\le x}\tau_k(p+h)$.
 Lichtman \cite{Li} sharpened the theorem of \cite{LWW} to
 $\sum_{p\le x}\mu(p+2)\ll_\eps\pi(x)(\log x)^{-1/2+\eps}$ by replacing the averaged weights of \cite{LWW} with an exact
 decomposition of the integers into typical and exceptional ones. The purpose of this note is to record what these estimates give
-for the distribution of $\omega(p+2)$ and $\Omega(p+2)$. We have not found the statements below in the literature
-(search of December~6, 2026), but they lie close to \cite{LWW,HLWW,Li}, and the ingredients of the proofs are taken from those papers
+for the distribution of $\omega(p+b)$ and $\Omega(p+b)$, for a fixed non-zero integer $b$. We have not found the statements below in the literature
+(search of December~6, 2026), but they lie close to \cite{OAI,LWW,HLWW,Li}, and the ingredients of the proofs are taken from those papers
 and from \cite{For}.
 
 \subsection{The hypothesis}
-Throughout, $x$ is large, $L=\log x$, $Z=\exp(L^{0.24})$, and $R_Z$ is the indicator function of the integers all of whose prime
+Throughout, $b$ is a fixed non-zero integer, and all implied constants and all thresholds for $x$ may depend on $b$. Further, $x$ is large, $L=\log x$, $Z=\exp(L^{0.24})$, and $R_Z$ is the indicator function of the integers all of whose prime
 factors exceed $Z$ (so $R_Z(1)=1$). For $a\in(\tfrac1{10},\tfrac15)$ let
 \[
 \cP(a)=\{p\ \text{prime}:\ \exp(L^{a})<p\le\exp(2L^{a})\},
@@ -95,75 +98,117 @@ $\cP_i=\cP(a_i)$ are pairwise disjoint for large $x$, and we put
 \]
 Let $\eta$ be a fixed smooth function supported in $[1,4]$ with $\sum_{j\in\mathbb Z}\eta(t/2^{j})=1$ for $t>0$.
 
-\begin{hypH}
+\begin{hypH}[for the shift $b$]
 For every $A>0$ there is an integer $K_0(A)$ with the following property. Let $K\ge K_0(A)$ and let $\mathbf a$ be a configuration of
 length $K$. Then for all sufficiently large $x$, all $M,N\ge x^{1/6}$ with $x/4\le MN\le4x$, all $Y\ge1$, all real $v$ with $|v|\le x$,
 and all complex sequences $(\beta_n)$ with $|\beta_n|\le L^{2}R_Z(n)$,
 \[
-\sum_{h\ge1}\Bigl|\sum_{a\in\cA}\eta\Bigl(\frac aY\Bigr)\sum_{\substack{M<m\le2M,\ N<n\le2N\\ mn+2=ah}}\mu(m)R_Z(m)m^{iv}\,\beta_n\Bigr|^{2}
+\sum_{h\ge1}\Bigl|\sum_{a\in\cA}\eta\Bigl(\frac aY\Bigr)\sum_{\substack{M<m\le2M,\ N<n\le2N\\ mn+b=ah}}\mu(m)R_Z(m)m^{iv}\,\beta_n\Bigr|^{2}
 \ \ll_{A,\mathbf a}\ x\,Y\,L^{-A}.
 \]
 \end{hypH}
 
-Hypothesis~H is the conjunction of Propositions~4.2 and~5.3 of \cite{LWW}: the first bounds the difference between the left-hand
-side and a major arc model for arbitrary coefficients supported on $Z$-sifted integers, and the second bounds the major arc
-model when one of the sequences is $\mu(m)R_Z(m)m^{iv}$. Both are proved in \cite{LWW}, which at the time of writing is a preprint;
-we state them as a hypothesis in order to make the dependence explicit. The proof in \cite{LWW} gives a value of $K_0(A)$ that
-grows linearly in $A$ and is of the order of several thousand already for $A$ of moderate size.
+When we assume Hypothesis~H below, it is always for the shift $b$ under consideration. In the proofs the frequencies satisfy $|v|\le L^{O(1)}$.
+
+\begin{remark}[Status of the hypothesis]\label{rem:status}
+The left-hand side is the expanded square that arises from a Type~II sum after the Cauchy--Schwarz inequality. In each of the
+sources below the bound is obtained in two steps: the difference between the expanded square and a major arc model is bounded for
+arbitrary coefficients supported on $Z$-sifted integers, and the major arc model is bounded when one of the two sequences is
+suitably equidistributed.
+
+(a) For $b=2$, Hypothesis~H is the conjunction of Propositions~4.2 and~5.3 of \cite{LWW}, which is a preprint. The proof there
+gives a value of $K_0(A)$ that grows linearly in $A$ and is of the order of several thousand already for $A$ of moderate size.
+
+(b) For $b=-1$, the estimate of \cite[Theorem~3.1]{OAI} is the statement in which $\mu(m)R_Z(m)m^{iv}$ is replaced by
+$m^{iv}\bigl(\one_{m\ \mathrm{prime}}-\one_{R_Z(m)=1}/(V(Z)\log m)\bigr)$, where $V(Z)=\prod_{p\le Z}(1-1/p)$. The first step is
+\cite[Proposition~4.1]{OAI}. It rests on a moment bound for an operator whose definition does not involve the coefficients; the
+coefficients enter through the norms and the suprema of two end point vectors, through divisor moments, and through the fact that
+they are supported on $Z$-sifted integers. As written, that argument therefore applies to arbitrary coefficients of modulus at most a fixed
+power of $L$ supported on $Z$-sifted integers of the two dyadic ranges, which is the generality of \cite[Proposition~4.2]{LWW}. The second
+step is \cite[Proposition~5.1]{OAI}; it uses the first coefficient sequence only through its size and support and through the bound
+of \cite[Lemma~5.2]{OAI} for its twists by characters of modulus at most a power of $L$ and by $m^{it}$. For $\mu(m)R_Z(m)$ that
+bound is \cite[Proposition~2.2]{LWW}, which does not involve the shift and is uniform for frequencies up to a power of $x$; the
+factor $m^{iv}$ is immaterial in the first step, where the coefficients are arbitrary. Thus Hypothesis~H for $b=-1$ follows from the proofs in
+\cite{OAI} combined with \cite[Proposition~2.2]{LWW}; we have not found it stated in this form. The manuscript \cite{OAI} is
+unrefereed.
+
+(c) For general $b$, the proof of \cite[Lemma~4.1]{HLWW} lists the modifications of the argument of \cite{OAI} required for the
+shift $b$ (the determinant equation, a cut-off function, the phases in one admissibility condition and the major arc phases change). The coefficients enter as in (b), so the same replacement of \cite[Lemma~5.2]{OAI} by
+\cite[Proposition~2.2]{LWW} applies. This case is the least well documented: the proof in \cite{HLWW} is a list of changes to
+\cite{OAI}, not a self-contained argument.
+
+We have read the relevant parts of \cite{OAI,LWW,HLWW} in order to check how the coefficients and the shift enter. We have not
+verified the proofs themselves.
+\end{remark}
 
 \subsection{Results}
-Let $C_2=\prod_{p>2}\bigl(1-\tfrac1{(p-1)^2}\bigr)=0.66016\ldots$ and, for odd $u$,
+For a prime $p$ put
 \[
-\fS(u)=2C_2\prod_{\substack{p\mid u\\ p>2}}\frac{p-1}{p-2},
+\kappa_p=\Bigl(1-\frac1{p-1}\Bigr)\Bigl(1-\frac1p\Bigr)^{-1}=\frac{p(p-2)}{(p-1)^2},\qquad \iota_p=\Bigl(1-\frac1p\Bigr)^{-1}=\frac{p}{p-1},
 \]
-so that $\fS(u)/\log u$ is the Hardy--Littlewood prediction for the probability that $u-2$ is prime. Define
+so that $\kappa_2=0$ and $\kappa_p=1-(p-1)^{-2}$. For a positive integer $u$ let
+\[
+\fS_b(u)=\one_{(u,b)=1}\ \prod_{p\mid b}\iota_p\ \prod_{p\mid u}\iota_p\prod_{p\nmid bu}\kappa_p .
+\]
+Thus $\fS_b(u)$ vanishes unless $(u,b)=1$ and $ub$ is even, in which case
+$\fS_b(u)=2C_2\prod_{p\mid ub,\ p>2}\tfrac{p-1}{p-2}$ with $C_2=\prod_{p>2}\bigl(1-\tfrac1{(p-1)^2}\bigr)=0.66016\ldots$; and
+$\fS_b(u)/\log u$ is the Hardy--Littlewood prediction for the probability that $u-b$ is prime. Let $q_0=q_0(b)$ be the least prime
+that does not divide $b$, and define
 \begin{align*}
-\lambda(z)&=\frac{2C_2}{\Gamma(1+z)}\,2^{-z}\prod_{p>2}\Bigl(1+\frac{z}{p-2}\Bigr)\Bigl(1-\frac1p\Bigr)^{z},\\
-\lambda_\Omega(z)&=\frac{2C_2}{\Gamma(1+z)}\,2^{-z}\prod_{p>2}\frac{p(p-2)+z}{(p-2)(p-z)}\Bigl(1-\frac1p\Bigr)^{z},
+\lambda_b(z)&=\frac{1}{\Gamma(1+z)}\prod_{p\mid b}\Bigl(1-\frac1p\Bigr)^{z-1}\prod_{p\nmid b}\frac{p\,(p-2+z)}{(p-1)^2}\Bigl(1-\frac1p\Bigr)^{z},\\
+\lambda_{b,\Omega}(z)&=\frac{1}{\Gamma(1+z)}\prod_{p\mid b}\Bigl(1-\frac1p\Bigr)^{z-1}\prod_{p\nmid b}\frac{p\,\bigl(p(p-2)+z\bigr)}{(p-1)^2(p-z)}\Bigl(1-\frac1p\Bigr)^{z},
 \end{align*}
-the second for $0\le z<3$. One has $\lambda(0)=\lambda_\Omega(0)=2C_2$ and $\lambda(1)=\lambda_\Omega(1)=1$.
+the second for $0\le z<q_0$. One has $\lambda_b(1)=\lambda_{b,\Omega}(1)=1$ and $\lambda_b(0)=\lambda_{b,\Omega}(0)=\fS_b(1)$, which is positive if $b$ is even and
+zero if $b$ is odd. For $b=2$ these are the functions
+$\lambda_2(z)=\tfrac{2C_2}{\Gamma(1+z)}2^{-z}\prod_{p>2}(1+\tfrac z{p-2})(1-\tfrac1p)^{z}$ and
+$\lambda_{2,\Omega}(z)=\tfrac{2C_2}{\Gamma(1+z)}2^{-z}\prod_{p>2}\tfrac{p(p-2)+z}{(p-2)(p-z)}(1-\tfrac1p)^{z}$, and in general
+\[
+\lambda_b(z)=\lambda_2(z)\,z^{\one_{2\nmid b}}\prod_{\substack{p\mid b\\ p>2}}\frac{p-1}{p-2+z},\qquad
+\lambda_{b,\Omega}(z)=\lambda_{2,\Omega}(z)\Bigl(\frac{z}{2-z}\Bigr)^{\one_{2\nmid b}}\prod_{\substack{p\mid b\\ p>2}}\frac{(p-1)(p-z)}{p(p-2)+z}.
+\]
 
 \begin{theorem}\label{thm:omega}
 Assume Hypothesis~H and let $0<\eps<C$ be fixed. Uniformly for integers $k$ with $\eps\lt\le k\le C\lt$,
 \[
-\#\{p\le x:\ \omega(p+2)=k\}=(1+o(1))\,\lambda\Bigl(\frac{k-1}{\lt}\Bigr)\frac{x}{\log^2x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(x\to\infty).
+\#\{p\le x:\ \omega(p+b)=k\}=(1+o(1))\,\lambda_b\Bigl(\frac{k-1}{\lt}\Bigr)\frac{x}{\log^2x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(x\to\infty).
 \]
 \end{theorem}
 
 \begin{theorem}\label{thm:Omega}
-Assume Hypothesis~H and let $0<\eps<1$ be fixed. Uniformly for integers $k$ with $\eps\lt\le k\le(3-\eps)\lt$,
+Assume Hypothesis~H and let $0<\eps<1$ be fixed. Uniformly for integers $k$ with $\eps\lt\le k\le(q_0-\eps)\lt$,
 \[
-\#\{p\le x:\ \Omega(p+2)=k\}=(1+o(1))\,\lambda_\Omega\Bigl(\frac{k-1}{\lt}\Bigr)\frac{x}{\log^2x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(x\to\infty).
+\#\{p\le x:\ \Omega(p+b)=k\}=(1+o(1))\,\lambda_{b,\Omega}\Bigl(\frac{k-1}{\lt}\Bigr)\frac{x}{\log^2x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(x\to\infty).
 \]
 \end{theorem}
 
-The upper limit $3\lt$ in Theorem~\ref{thm:Omega} is natural: $p+2$ is odd, and beyond this point integers divisible by a high power of $3$
-dominate.
+The upper limit $q_0\lt$ in Theorem~\ref{thm:Omega} is natural: $p+b$ is coprime to $b$ for $p\nmid b$, and beyond this point integers
+divisible by a high power of $q_0$ dominate. For $b=2$ the limit is $3\lt$; for odd $b$ it is $2\lt$, as for the integers; for $b=6$ it is $5\lt$.
 
 \begin{theorem}\label{thm:tv}
 Assume Hypothesis~H. As $x\to\infty$,
 \[
-\sup_{g}\ \Bigl|\sum_{x<p\le2x}\!\log p\ g\bigl(\omega(p+2),\Omega(p+2)\bigr)-\!\!\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}\!g\bigl(\omega(u),\Omega(u)\bigr)\fS(u)\Bigr|=o(x),
+\sup_{g}\ \Bigl|\sum_{x<p\le2x}\!\log p\ g\bigl(\omega(p+b),\Omega(p+b)\bigr)-\!\!\sum_{\substack{x<u\le2x}}\!g\bigl(\omega(u),\Omega(u)\bigr)\fS_b(u)\Bigr|=o(x),
 \]
 where the supremum is over all functions $g:\N^2\to\C$ with $|g|\le1$.
 \end{theorem}
 
-In other words, the joint law of $(\omega(p+2),\Omega(p+2))$ for a random prime $p\in(x,2x]$ and the joint law of
-$(\omega(u),\Omega(u))$ for an odd integer $u\in(x,2x]$ chosen with probability proportional to $\fS(u)$ are asymptotically equal
-in total variation. Taking $g(a,b)=(-1)^{a}\one_{a=b}$ recovers the theorem of \cite{LWW}.
+In other words, the joint law of $(\omega(p+b),\Omega(p+b))$ for a random prime $p\in(x,2x]$ and the joint law of
+$(\omega(u),\Omega(u))$ for an integer $u\in(x,2x]$ chosen with probability proportional to $\fS_b(u)$ are asymptotically equal
+in total variation. For $b=2$, taking $g(i,j)=(-1)^{i}\one_{i=j}$ recovers the theorem of \cite{LWW}.
 
 \begin{corollary}\label{cor:means}
 Assume Hypothesis~H.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
-\item For every fixed real $z>0$, $\displaystyle\sum_{p\le x}z^{\omega(p+2)}\sim z\lambda(z)\,x(\log x)^{z-2}$.
-\item For every fixed real $z\in(0,3)$, $\displaystyle\sum_{p\le x}z^{\Omega(p+2)}\sim z\lambda_\Omega(z)\,x(\log x)^{z-2}$.
-\item For every fixed complex $z$ with $|z|\le1$, $z\ne1$, both $\sum_{p\le x}z^{\omega(p+2)}$ and $\sum_{p\le x}z^{\Omega(p+2)}$ are
-$o(\pi(x))$. In particular $\omega(p+2)$ and $\Omega(p+2)$ are equidistributed modulo $m$ for every $m\ge2$.
+\item For every fixed real $z>0$, $\displaystyle\sum_{p\le x}z^{\omega(p+b)}\sim z\lambda_b(z)\,x(\log x)^{z-2}$.
+\item For every fixed real $z\in(0,q_0)$, $\displaystyle\sum_{p\le x}z^{\Omega(p+b)}\sim z\lambda_{b,\Omega}(z)\,x(\log x)^{z-2}$.
+\item For every fixed complex $z$ with $|z|\le1$, $z\ne1$, both $\sum_{p\le x}z^{\omega(p+b)}$ and $\sum_{p\le x}z^{\Omega(p+b)}$ are
+$o(\pi(x))$. In particular $\omega(p+b)$ and $\Omega(p+b)$ are equidistributed modulo $m$ for every $m\ge2$.
 \end{enumerate}
 \end{corollary}
 
-For $z=2$, part~(i) reads $\sum_{p\le x}2^{\omega(p+2)}\sim x/2$. This case should be within reach of the classical methods for the
-Titchmarsh divisor problem, since $2^{\omega(n)}=\sum_{d^{2}e=n}\mu(d)\tau(e)$; we have not looked for a reference. For integers $k\ge2$, the analogous
+For $z=2$ one computes $2\lambda_b(2)=\varphi(|b|)/|b|$, so part~(i) reads $\sum_{p\le x}2^{\omega(p+b)}\sim\tfrac{\varphi(|b|)}{|b|}\,x$. This is the
+value one obtains from $2^{\omega(n)}=\sum_{d\mid n}\mu(d)^{2}$ and $\sum_{d\le y,\,(d,b)=1}\mu(d)^{2}/\varphi(d)\sim\tfrac{\varphi(|b|)}{|b|}\log y$, and this case should be within
+reach of the classical methods for the Titchmarsh divisor problem; we have not looked for a reference. For integers $k\ge2$, the analogous
 asymptotic formula for $\sum_{p\le x}\tau_k(p+h)$ has been announced by Hu, L\"u, Wang and Wu \cite{HLWW}; see
 Remark~\ref{rem:hlww}.
 
@@ -174,13 +219,13 @@ Assume Hypothesis~H and put $X=x/\log^{2}x$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
 \item For fixed $\kappa>1$ and $k_0=\lceil\kappa\lt\rceil$,
 \[
-\#\{p\le x:\ \omega(p+2)\ge\kappa\lt\}\sim\frac{\kappa}{\kappa-1}\,\lambda(\kappa)\,X\,\frac{(\lt)^{k_0-1}}{(k_0-1)!}.
+\#\{p\le x:\ \omega(p+b)\ge\kappa\lt\}\sim\frac{\kappa}{\kappa-1}\,\lambda_b(\kappa)\,X\,\frac{(\lt)^{k_0-1}}{(k_0-1)!}.
 \]
 \item For fixed $0<\kappa<1$ and $k_0=\lfloor\kappa\lt\rfloor$,
 \[
-\#\{p\le x:\ \omega(p+2)\le\kappa\lt\}\sim\frac{1}{1-\kappa}\,\lambda(\kappa)\,X\,\frac{(\lt)^{k_0-1}}{(k_0-1)!}.
+\#\{p\le x:\ \omega(p+b)\le\kappa\lt\}\sim\frac{1}{1-\kappa}\,\lambda_b(\kappa)\,X\,\frac{(\lt)^{k_0-1}}{(k_0-1)!}.
 \]
-\item The same formulas hold for $\Omega(p+2)$ with $\lambda_\Omega$ in place of $\lambda$, in \textup{(i)} for $1<\kappa<3$ and in
+\item The same formulas hold for $\Omega(p+b)$ with $\lambda_{b,\Omega}$ in place of $\lambda_b$, in \textup{(i)} for $1<\kappa<q_0$ and in
 \textup{(ii)} for $0<\kappa<1$.
 \end{enumerate}
 \end{corollary}
@@ -190,61 +235,58 @@ By Stirling's formula both counts are $x(\log x)^{-2+\kappa-\kappa\log\kappa+o(1
 Theorems~\ref{thm:omega} and~\ref{thm:Omega} do not reach bounded $k$. For those we have only a lower bound, and only for large $k$.
 
 \begin{theorem}\label{thm:fixed}
-Assume Hypothesis~H. There is an integer $K_*$ such that for every fixed $k\ge K_*+1$,
+Assume Hypothesis~H. Let $e_b=1$ if $b$ is even and $e_b=2$ if $b$ is odd. There is an integer $K_*$ such that for every fixed $k\ge K_*+e_b$,
 \[
-\#\{p\le x:\ p+2\ \text{is squarefree and}\ \omega(p+2)=k\}\ \gg_k\ \frac{x\,(\lt)^{k-K_*-1}}{\log^2x}.
+\#\{p\le x:\ p+b\ \text{is squarefree and}\ \omega(p+b)=k\}\ \gg_k\ \frac{x\,(\lt)^{k-K_*-e_b}}{\log^2x}.
 \]
 One may take $K_*=K_0(14)$.
 \end{theorem}
 
-The last result concerns the largest prime factor $P^+(p+2)$. For a prime $p$ write $p+2=mq$ with $q=P^+(p+2)$; we call $m$ the
-\emph{cofactor}. Twin primes are the case $m=1$.
+The last result concerns the largest prime factor $P^+(p+b)$. For a prime $p$ write $p+b=mq$ with $q=P^+(p+b)$; we call $m$ the
+\emph{cofactor}. For $b=2$, twin primes are the case $m=1$; for $b=-1$ the smallest cofactor is $m=2$, which corresponds to the primes $p=2q+1$.
 
 \begin{theorem}\label{thm:cofactor}
 Assume Hypothesis~H and let $\tfrac1{10}<\theta<1$ be fixed. As $x\to\infty$, uniformly for $\exp(L^{\theta})\le D\le x^{1/3}$,
 \begin{align*}
-\sum_{x<p\le2x}\log p\ \one_{P^+(p+2)\ge x/D}&=(1+o(1))\,x\log\frac{L}{L-\log D},\\
-\#\{x<p\le2x:\ p+2=mq\ \text{with}\ q\ \text{prime and}\ m\le D\}&=(1+o(1))\,\frac{x}{L}\log\frac{L}{L-\log D}.
+\sum_{x<p\le2x}\log p\ \one_{P^+(p+b)\ge x/D}&=(1+o(1))\,x\log\frac{L}{L-\log D},\\
+\#\{x<p\le2x:\ p+b=mq\ \text{with}\ q\ \text{prime and}\ m\le D\}&=(1+o(1))\,\frac{x}{L}\log\frac{L}{L-\log D}.
 \end{align*}
 \end{theorem}
 
 For $D=\exp(L^{\theta})$ the second right-hand side is $\sim x(\log x)^{\theta-2}$, and for $D=x^{\delta}$ with $0<\delta\le\tfrac13$ fixed it is
-$\sim\log\tfrac1{1-\delta}\cdot x/\log x$. It is the leading part of the sum over odd $m\le D$ of the Hardy--Littlewood predictions
-$\fS(m)\,x/(m\log x\,\log(x/m))$ for the number of primes $q\in(x/m,2x/m]$ with $mq-2$ prime (Lemma~\ref{lem:Smean}). The theorem
+$\sim\log\tfrac1{1-\delta}\cdot x/\log x$. It is the leading part of the sum over $m\le D$ of the Hardy--Littlewood predictions
+$\fS_b(m)\,x/(m\log x\,\log(x/m))$ for the number of primes $q\in(x/m,2x/m]$ with $mq-b$ prime (Lemma~\ref{lem:Smean}). The theorem
 concerns this sum over $m$ only: it says nothing about an individual $m$, and the proof needs the cofactor to have prime factors in at
 least $K$ bands.
 
-For $x<p\le2x$ the integer $p+2$ has at most one prime factor $q\ge x/D$, so the theorem can also be stated as
+For $x<p\le2x$ the integer $p+b$ has at most one prime factor $q\ge x/D$, so the theorem can also be stated as
 \[
-\sum_{q\ge x/D}\bigl(\pi(2x;q,-2)-\pi(x;q,-2)\bigr)=(1+o(1))\sum_{x/D\le q\le2x}\frac{\pi(2x)-\pi(x)}{q-1},
+\sum_{q\ge x/D}\bigl(\pi(2x;q,-b)-\pi(x;q,-b)\bigr)=(1+o(1))\sum_{x/D\le q\le2x}\frac{\pi(2x)-\pi(x)}{q-1},
 \]
-where $q$ runs over primes: on average over the prime moduli $q\ge x/D$, the residue class $-2$ contains the expected number of
+where $q$ runs over primes: on average over the prime moduli $q\ge x/D$, the residue class $-b$ contains the expected number of
 primes to leading order. The convergence is slow, since the model sum itself exceeds the main term by a relative amount of order
 $1/\log D$ (Lemma~\ref{lem:Smean} and Section~\ref{sec:num}).
 
-The corresponding statements for $p-1$ are given in Section~\ref{sec:minus} (Theorem~\ref{thm:minus}). They rest on the analogue of
-Hypothesis~H for the shift $-1$, whose status is discussed in Remark~\ref{rem:Hminus}.
-
 \subsection{Remarks}
-\begin{remark}[Twin primes]
-$\Omega(p+2)=1$ means that $p+2$ is prime, and $\lambda_\Omega(0)=2C_2$. Thus the formula of Theorem~\ref{thm:Omega}, continued formally to
-$k=1$, is the Hardy--Littlewood twin prime conjecture. The theorems above say nothing in that range: the method needs $p+2$ to have
+\begin{remark}[Prime pairs]
+$\Omega(p+b)=1$ means that $p+b$ is prime, and $\lambda_{b,\Omega}(0)=\fS_b(1)$. Thus the formula of Theorem~\ref{thm:Omega}, continued formally to
+$k=1$, is the Hardy--Littlewood conjecture for the prime pairs $(p,p+b)$; for $b=2$ it is the twin prime conjecture. The theorems above say nothing in that range: the method needs $p+b$ to have
 prime factors in at least $K$ of the bands.
 \end{remark}
 
-\begin{remark}[Constants]
+\begin{remark}[Constants and uniformity]
 Since $K_0(A)$ is in the thousands, the results are asymptotic statements; we make no claim about the size of $x$ from which the
-$o(1)$ terms are small.
+$o(1)$ terms are small. The shift $b$ is fixed: nothing is claimed uniformly in $b$, and in particular shifts growing with $x$ are not covered.
 \end{remark}
 
 \begin{remark}[Related work]\label{rem:hlww}
 (a) For integers, a joint local limit theorem for $(\omega(n),\omega(n+1))$ along a set of scales of full logarithmic density was
 recently obtained by Andreevski \cite{And}. (b) Hu, L\"u, Wang and Wu \cite{HLWW} prove
 $\sum_{x<n\le2x}\Lambda(n)\tau_k(n+h)\sim C_{k,h}\,x(\log x)^{k-1}$ for fixed integers $k\ge2$, $h\ne0$, by an extension of the
-Type~II estimate of \cite{OAI} to general shifts. The model of Theorem~\ref{thm:tv} predicts the constant
-$\tfrac1{(k-1)!}\,2^{-(k-1)}\prod_{p>2}\tfrac{p}{p-1}\bigl[1-\tfrac1p(1-\tfrac1p)^{k-1}\bigr]$ for $h=2$, which agrees with $C_{k,2}$.
-Their Type~II estimate allows an arbitrary shift $h\neq0$, and we expect the results of this note to extend to $p+h$ accordingly.
-The case $h=-1$ is carried out in Section~\ref{sec:minus}, in the form adapted to the Vaughan identity used here; we have not carried out the general case. (c) Lichtman \cite{Li} splits $[\exp(L^{\alpha}),\exp(L^{\beta})]$, $0<\alpha<\beta<\tfrac12$, into
+Type~II estimate of \cite{OAI} to general shifts (Remark~\ref{rem:status}(c)). The model of Theorem~\ref{thm:tv} predicts the constant
+$\tfrac1{(k-1)!}\,2^{-(k-1)}\prod_{p>2}\tfrac{p}{p-1}\bigl[1-\tfrac1p(1-\tfrac1p)^{k-1}\bigr]$ for $h=2$, which agrees with $C_{k,2}$; we have not
+compared the constants for other shifts. Their proof decomposes the primes differently from ours and uses, besides the Type~II estimate, a second correlation estimate
+\cite[Proposition~4.2]{HLWW}; here the Vaughan identity of \cite{LWW} makes the Type~II estimate with the coefficients $\mu(m)R_Z(m)$ sufficient. (c) Lichtman \cite{Li} splits $[\exp(L^{\alpha}),\exp(L^{\beta})]$, $0<\alpha<\beta<\tfrac12$, into
 about $(\beta-\alpha)\log L/\log 2$ intervals $(y,y^{2}]$, calls an integer typical if at least $3k$ of these intervals contain one of
 its prime factors, writes the indicator function of the typical integers as a sum of disjoint pattern indicators
 \cite[(4.3)]{Li}, and extracts one prime from each active interval by Ramar\'e's identity \cite[Lemma~6.1]{Li}.
@@ -252,10 +294,10 @@ Lemma~\ref{lem:partition} below is a variant of this decomposition for a bounded
 are not stated there. In \cite{Li} the number of intervals grows with $x$ and the exceptional integers have density
 $(\log x)^{-(\beta-\alpha)+o(1)}$, so we expect the method of \cite{Li} to give Theorems~\ref{thm:omega}--\ref{thm:tv} with
 an error term saving a power of $\log x$; we have not carried this out. (d) Theorem~\ref{thm:tv} concerns all prime factors of
-$p+2$. For the prime factors up to $y$ with $\log y=o(\log x)$, a total variation estimate was proved earlier by Ford
+$p+b$. For the prime factors up to $y$ with $\log y=o(\log x)$, a total variation estimate was proved earlier by Ford
 \cite{For2}. (e) For the shift $-1$ and fixed $u\ge1$, the formula $\#\{p\le x:P^+(p-1)\le x^{1/u}\}\sim\rho(u)\pi(x)$, with $\rho$ the
 Dickman function, is part of the Poisson--Dirichlet law of \cite{OAI}, and \cite{Li} gives a rate; both keep $u$ fixed.
-Theorem~\ref{thm:cofactor} with $D=x^{\delta}$ is the statement of this type for $p+2$ and $u=1/(1-\delta)$, since $1-\rho(u)=\log u$ for
+Theorem~\ref{thm:cofactor} with $D=x^{\delta}$ is the statement of this type for $p+b$ and $u=1/(1-\delta)$, since $1-\rho(u)=\log u$ for
 $1\le u\le2$; for $D=\exp(L^{\theta})$ the threshold $x/D$ is $x^{1-o(1)}$. Unconditionally, Erd\H{o}s \cite{Erd} showed that the upper
 density of the primes $p$ with $P^+(p-1)\ge p^{c}$ tends to $0$ as $c\to1$, and upper bounds of the expected order $\log(1/c)$ were
 obtained by Ding \cite{Di}, Bharadwaj and Rodgers \cite{BR} and Ding and Wang \cite{DW}; positive lower bounds for the lower density are
@@ -283,7 +325,7 @@ form of the Bombieri--Vinogradov theorem after removing one large prime factor (
 For Theorem~\ref{thm:cofactor} the same identity is used with $\Phi=\one_{P^+(\cdot)\ge x/D}$, a function that does not change when a
 marked prime is inserted or removed (Proposition~\ref{prop:covered}). The set counted has relative density about $\log D/\log x$ among
 the primes, so it matters that the transfer saves an arbitrary power of $\log x$ and that the integers with prime factors in few
-bands are bounded relative to the main term; the latter is done with the upper bound sieve for the pairs $(q,mq-2)$, uniformly in
+bands are bounded relative to the main term; the latter is done with the upper bound sieve for the pairs $(q,mq-b)$, uniformly in
 $m$. The Bombieri--Vinogradov estimate is now needed for the convolution of $\one_{\cA}$ with an arbitrary bounded function
 (Lemma~\ref{lem:bvA}).
 
@@ -295,16 +337,20 @@ $G:\N\to\C$ satisfies $\mathrm{BV}$ if, for every $A>0$,
 \sum_{m\le x^{0.41}}\ \max_{(c,m)=1}\ \max_{x<y_1<y_2\le3x}\Bigl|\sum_{\substack{y_1<u\le y_2\\ u\equiv c\,(\mathrm{mod}\ m)}}G(u)-\frac1{\varphi(m)}\sum_{\substack{y_1<u\le y_2\\ (u,m)=1}}G(u)\Bigr|\ll_A xL^{-A}.
 \end{equation}
 
+For $G:\N\to\C$ we write $\widetilde G(u)=G(u)\one_{(u,b)=1}$.
+
 \begin{proposition}[Transfer]\label{prop:transfer}
 Assume Hypothesis~H. Let $A>0$, let $K\ge K_0(2A+10)$, let $\mathbf a$ be a configuration of length $K$ and let $\gamma:\N\to\C$ satisfy
-$|\gamma|\le1$. Put $G(u)=\sum_{a\in\cA,\ a\mid u}\gamma(u/a)$. If $G$ satisfies $\mathrm{BV}$, then
+$|\gamma|\le1$. Put $G(u)=\sum_{a\in\cA,\ a\mid u}\gamma(u/a)$. If $\widetilde G$ satisfies $\mathrm{BV}$, then
 \[
-\sum_{x<p\le2x}\log p\ G(p+2)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}G(u)\,\fS(u)+O_{A,\mathbf a}\bigl(xL^{-A}\bigr).
+\sum_{x<p\le2x}\log p\ G(p+b)=\sum_{\substack{x<u\le2x}}G(u)\,\fS_b(u)+O_{A,\mathbf a}\bigl(xL^{-A}\bigr).
 \]
 The implied constant does not depend on $\gamma$, apart from the constants in \eqref{eq:BV}.
 \end{proposition}
 
-Note that $|G(u)|\le\prod_i\omega_i(u)\le L^{K}$ for $u\le3x$, where $\omega_i(u)$ is the number of primes of $\cP_i$ dividing $u$.
+Note that $|G(u)|\le\prod_i\omega_i(u)\le L^{K}$ for $u\le3x$, where $\omega_i(u)$ is the number of primes of $\cP_i$ dividing $u$. Since the
+elements of $\cA$ are coprime to $b$ for large $x$, we have $\widetilde G(u)=\sum_{a\in\cA,\ a\mid u}\widetilde\gamma(u/a)$ with
+$\widetilde\gamma(h)=\gamma(h)\one_{(h,b)=1}$.
 
 \subsection{Vaughan's identity} By \cite[Proposition~2.1]{LWW}, for $F$ bounded on $(x,2x]$,
 \begin{equation}\label{eq:vaughan}
@@ -315,7 +361,7 @@ T_1(F)&=\sum_{d\le U}\mu(d)R_Z(d)\sum_{x<dk\le2x}R_Z(k)(\log k)F(dk),\\
 T_2(F)&=\sum_{d\le U,\ \ell\le V}\mu(d)\Lambda(\ell)R_Z(d\ell)\sum_{x<d\ell k\le2x}R_Z(k)F(d\ell k),\\
 T_3(F)&=\sum_{\substack{d>U,\ r>V\\ x<dr\le2x}}\mu(d)R_Z(d)\,c_V(r)R_Z(r)\,F(dr).
 \end{align*}
-We apply this with $F(n)=G(n+2)$.
+We apply this with $F(n)=G(n+b)$.
 
 \subsection{The Type II sum}
 \begin{lemma}\label{lem:typeII}
@@ -327,12 +373,12 @@ $\psi^{(j)}\ll_jL^{Bj}$ and separating the variables by Mellin inversion costs $
 $\sum_{k\in I}\tau(k)\ll|I|L+x^{1/2}$ for intervals $I\subset[x/2,3x]$. After a dyadic decomposition we are left with
 $O(L)$ sums
 \[
-T(M,N)=\sum_{\substack{M<m\le2M\\ N<n\le2N}}\alpha_m\beta_n\,G(mn+2)=\sum_{a\in\cA}\ \sum_{\substack{m,n,h\\ mn+2=ah}}\alpha_m\beta_n\gamma(h),
+T(M,N)=\sum_{\substack{M<m\le2M\\ N<n\le2N}}\alpha_m\beta_n\,G(mn+b)=\sum_{a\in\cA}\ \sum_{\substack{m,n,h\\ mn+b=ah}}\alpha_m\beta_n\gamma(h),
 \]
 where $\alpha_m=\mu(m)R_Z(m)m^{iv}$ and $\beta_n=c_V(n)R_Z(n)n^{iv}$,
 with $M,N\ge x^{1/5}/2$, $MN\asymp x$ and $|v|\le L^{2B}$, integrated against a weight of total mass $O(\log L)$. Inserting
-$\sum_Y\eta(a/Y)=1$ over $Y=2^{j}$ and applying the Cauchy--Schwarz inequality to the sum over $h\le(4MN+2)/Y$, using only
-$|\gamma(h)|\le1$, we obtain $|T_Y(M,N)|^2\le\tfrac{4MN+2}{Y}\,Q_Y$, where $Q_Y$ is the left-hand side of Hypothesis~H. Hence
+$\sum_Y\eta(a/Y)=1$ over $Y=2^{j}$ and applying the Cauchy--Schwarz inequality to the sum over $h\le(4MN+|b|)/Y$, using only
+$|\gamma(h)|\le1$, we obtain $|T_Y(M,N)|^2\le\tfrac{4MN+|b|}{Y}\,Q_Y$, where $Q_Y$ is the left-hand side of Hypothesis~H. Hence
 $T_Y(M,N)\ll xL^{-A-5}$. There are $O(L)$ relevant values of $Y$, and the lemma follows.
 \end{proof}
 
@@ -340,15 +386,18 @@ The function $\gamma$ is arbitrary here; this is the only place where Hypothesis
 
 \subsection{The Type I sums}
 \begin{proposition}\label{prop:typeI}
-Let $D\ge0$ and let $G:\N\to\C$ satisfy $|G(u)|\le L^{D}$ for $u\le3x$ and $\mathrm{BV}$. Then for $F(n)=G(n+2)$ and every $A>0$,
+Let $D\ge0$ and let $G:\N\to\C$ satisfy $|G(u)|\le L^{D}$ for $u\le3x$, and suppose that $\widetilde G$ satisfies $\mathrm{BV}$. Then for
+$F(n)=G(n+b)$ and every $A>0$,
 \[
-T_1(F)-T_2(F)=\sum_{\substack{x+2<u\le2x+2\\ u\ \mathrm{odd}}}G(u)\,\fS(u)+O_{A,D}\bigl(xL^{-A}\bigr).
+T_1(F)-T_2(F)=\sum_{\substack{x+b<u\le2x+b}}G(u)\,\fS_b(u)+O_{A,D}\bigl(xL^{-A}\bigr).
 \]
 \end{proposition}
 \begin{proof}
-Let $R_0=\lceil B_0\log L\rceil$ with $B_0=B_0(A,D)$ large, and $P_Z=\prod_{2<p\le Z}p$.
+Let $x$ be so large that every prime factor of $b$ is at most $Z$; then every $Z$-sifted integer is coprime to $b$. Let
+$R_0=\lceil B_0\log L\rceil$ with $B_0=B_0(A,D)$ large, and $P_Z=\prod_{p\le Z,\ p\nmid b}p$. If $b<0$, the at most $|b|$ integers $n\le x-b$
+contribute $O(x^{\eps})$ to $T_1(F)$ and $T_2(F)$ and are removed, so that $u=n+b>x$ throughout.
 
-\emph{Step 1: truncating the sieve.} For odd $k$ we have $R_Z(k)=\sum_{r\mid(k,P_Z)}\mu(r)$, and by the Bonferroni inequalities the
+\emph{Step 1: truncating the sieve.} For every integer $k$ we have $R_Z(k)=\one_{(k,b)=1}\sum_{r\mid(k,P_Z)}\mu(r)$, and by the Bonferroni inequalities the
 error made by restricting to $\omega(r)\le R_0$ is at most $\#\{r\mid(k,P_Z):\omega(r)=R_0+1\}$. In $T_2$ write $q=d\ell\le x^{2/5}$; the
 error is
 \[
@@ -356,35 +405,37 @@ error is
 \]
 because $\sum_{p\le Z}1/p\le0.24\log L+O(1)$. The same bound holds for $T_1$.
 
-\emph{Step 2: arithmetic progressions.} Let $q$ be $Z$-sifted and $r\mid P_Z$ with $\omega(r)\le R_0$, so that $r\le Z^{R_0}=x^{o(1)}$.
-Writing $k=rj$ with $j$ odd and $u=qrj+2$, the conditions on $j$ are equivalent to $u\equiv qr+2\pmod{2qr}$, and
-$(qr+2,2qr)=1$. The modulus $2qr\le x^{0.41}$ determines the pair $(q,r)$, and $\varphi(2qr)=\varphi(q)\varphi(r)$. For $T_1$ the weight
-$\log k=\log((u-2)/d)$ is removed by partial summation. Since each $q$ arises from at most $\log q$ pairs $(d,\ell)$ counted with weight
-$\Lambda(\ell)$, \eqref{eq:BV} gives
+\emph{Step 2: arithmetic progressions.} Let $q$ be $Z$-sifted and $r\mid P_Z$ with $\omega(r)\le R_0$, so that $r\le Z^{R_0}=x^{o(1)}$, and let
+$u=qk+b$. Since $(q,b)=1$, a prime $p\mid b$ divides $k$ if and only if it divides $u$; thus $(k,b)=1$ is equivalent to $(u,b)=1$.
+Writing $k=rj$, the remaining condition is $u\equiv b\pmod{qr}$, and $(b,qr)=1$. The modulus $qr\le x^{0.41}$ determines the pair
+$(q,r)$, and $\varphi(qr)=\varphi(q)\varphi(r)$. For $T_1$ the weight
+$\log k=\log((u-b)/d)$ is removed by partial summation. Since each $q$ arises from at most $\log q$ pairs $(d,\ell)$ counted with weight
+$\Lambda(\ell)$, \eqref{eq:BV} for $\widetilde G$ gives
 \[
-T_i(F)=\sum_{\substack{x+2<u\le2x+2\\ u\ \mathrm{odd}}}G(u)\,A_i(u)\,v(u)+O(xL^{-A})\qquad(i=1,2),
+T_i(F)=\sum_{\substack{x+b<u\le2x+b}}\widetilde G(u)\,A_i(u)\,v(u)+O(xL^{-A})\qquad(i=1,2),
 \]
 \begin{gather*}
 v(u)=\sum_{\substack{r\mid P_Z,\ \omega(r)\le R_0\\ (r,u)=1}}\frac{\mu(r)}{\varphi(r)},\qquad
-A_1(u)=\sum_{\substack{d\le U,\ R_Z(d)=1\\ (d,u)=1}}\frac{\mu(d)}{\varphi(d)}\log\frac{u-2}{d},\\
+A_1(u)=\sum_{\substack{d\le U,\ R_Z(d)=1\\ (d,u)=1}}\frac{\mu(d)}{\varphi(d)}\log\frac{u-b}{d},\\
 A_2(u)=\sum_{\substack{d\le U,\ \ell\le V\\ R_Z(d\ell)=1,\ (d\ell,u)=1}}\frac{\mu(d)\Lambda(\ell)}{\varphi(d\ell)}.
 \end{gather*}
 
-\emph{Step 3.} As in Step~1, $v(u)=v_\infty(u)+O(L^{-A-D-3})$ with $v_\infty(u)=\prod_{2<p\le Z,\ p\nmid u}\bigl(1-\tfrac1{p-1}\bigr)$,
-and trivially $A_1(u),A_2(u)\ll L^2$.
+\emph{Step 3.} As in Step~1, $v(u)=v_\infty(u)+O(L^{-A-D-3})$ with $v_\infty(u)=\prod_{p\le Z,\ p\nmid bu}\bigl(1-\tfrac1{p-1}\bigr)$,
+and trivially $A_1(u),A_2(u)\ll L^2$. Note that $v_\infty(u)=0$ when $b$ and $u$ are both odd.
 
 \emph{Step 4.} By Lemma~\ref{lem:E} below, $A_1(u)-A_2(u)=C(u)+O(\exp(-c\sqrt L))$ with
 \[
 C(u)=\prod_{p\le Z\ \text{or}\ p\mid u}\Bigl(1-\frac1p\Bigr)^{-1}\prod_{p>Z,\ p\nmid u}\Bigl(1-\frac1{p-1}\Bigr)\Bigl(1-\frac1p\Bigr)^{-1}\ \ll L^{0.24}.
 \]
 
-\emph{Step 5.} We claim $v_\infty(u)\,C(u)=\fS(u)$ for odd $u$. The prime $2$ contributes $2$. A prime $p>2$ with $p\nmid u$ contributes
-$(1-\tfrac1{p-1})(1-\tfrac1p)^{-1}=1-\tfrac1{(p-1)^2}$, whether or not $p\le Z$. A prime $p>2$ with $p\mid u$ contributes
-$(1-\tfrac1p)^{-1}=\bigl(1-\tfrac1{(p-1)^2}\bigr)\tfrac{p-1}{p-2}$. Combining Steps 1--5 proves the proposition.
+\emph{Step 5.} We claim $\one_{(u,b)=1}\,v_\infty(u)\,C(u)=\fS_b(u)$. Let $(u,b)=1$. A prime $p\mid b$ contributes the factor
+$(1-\tfrac1p)^{-1}=\iota_p$ of $C(u)$ and nothing to $v_\infty(u)$. A prime $p\mid u$ contributes $\iota_p$ in the same way. A prime
+$p\nmid bu$ contributes $(1-\tfrac1{p-1})(1-\tfrac1p)^{-1}=\kappa_p$, whether or not $p\le Z$. This is the definition of $\fS_b(u)$.
+Combining Steps 1--5 proves the proposition.
 \end{proof}
 
 \begin{lemma}\label{lem:E}
-Uniformly for odd $u\le3x$, $A_1(u)-A_2(u)=C(u)+O(\exp(-c\sqrt L))$ for some absolute $c>0$.
+Uniformly for $u\le3x$, $A_1(u)-A_2(u)=C(u)+O(\exp(-c\sqrt L))$ for some absolute $c>0$.
 \end{lemma}
 \begin{proof}
 Let $h_u(d)=\mu(d)/\varphi(d)$ if $R_Z(d)=1$ and $(d,u)=1$, and $h_u(d)=0$ otherwise. Then
@@ -407,7 +458,7 @@ $\ll L\,t^{-1/8}$. For $g>t^{1/2}$ write $g=g_1g_2$ with $P^+(g_1)\le Z$ and $g_
 $g_2>1$ contribute $\ll L\cdot\omega(u)/Z$, and those with $g_2=1$, $g_1>t^{1/2}$ contribute, by Rankin's method,
 $\ll L^{O(1)}\exp(-\log t/(2\log Z))$. Hence $S_0(t)\ll\exp(-c\sqrt L)$. The same decomposition gives
 $S_1:=\sum_{d\le U}h_u(d)\log d=-C(u)+O(\exp(-c\sqrt L))$, and therefore
-$A_1(u)=\log(u-2)\,S_0(U)-S_1=C(u)+O(\exp(-c\sqrt L))$.
+$A_1(u)=\log(u-b)\,S_0(U)-S_1=C(u)+O(\exp(-c\sqrt L))$.
 
 For $A_2$, let $\ell=p^j$. If $p\nmid d$ then $\varphi(d\ell)=\varphi(d)\varphi(\ell)$, and if $p\mid d$ then $\varphi(d\ell)=\varphi(d)\ell$. Thus
 \[
@@ -418,7 +469,7 @@ A_2(u)=\sum_{\substack{\ell\le V,\ R_Z(\ell)=1\\ (\ell,u)=1}}\Lambda(\ell)\Bigl[
 
 \begin{proof}[Proof of Proposition~\ref{prop:transfer}]
 Combine \eqref{eq:vaughan}, Lemma~\ref{lem:typeII} and Proposition~\ref{prop:typeI} with $D=K$. Prime powers contribute $O(x^{1/2}L^{K+1})$ to the left-hand side, and
-replacing the range $(x+2,2x+2]$ by $(x,2x]$ changes the right-hand side by $O(L^{K+1})$.
+replacing the range $(x+b,2x+b]$ by $(x,2x]$ changes the right-hand side by $O(L^{K+1})$.
 \end{proof}
 
 \section{An exact partition over subsets of bands}
@@ -463,7 +514,10 @@ If $|g|\le1$ then $|\gamma_T|\le1$.
 
 \section{A Bombieri--Vinogradov estimate}
 
-Let $w_0=\exp(L^{0.3})$; every marked prime is smaller than $w_0$. Call a prime \emph{large} if it exceeds $w_0$.
+Let $w_0=\exp(L^{0.3})$; every marked prime is smaller than $w_0$. Call a prime \emph{large} if it exceeds $w_0$. The three lemmas of
+this section do not involve the shift. They are applied to functions of the form $\widetilde G$: for large $x$ the large primes and
+the marked primes do not divide $b$, so that multiplying a function $F_\Psi$, $G^{\flat}$ or $\one_{\cA}*\gamma$ considered below by
+$\one_{(u,b)=1}$ amounts to multiplying $\Psi$ or $\gamma$ by $\one_{(h,b)=1}$, and the result is a function of the same form.
 
 \begin{lemma}\label{lem:bv}
 Let $\Psi:\N\to\C$ with $|\Psi|\le1$ and $F_\Psi(u)=\sum_{\ell\mid u,\ \ell\ \mathrm{large}}\Psi(u/\ell)$. Then $F_\Psi$ satisfies $\mathrm{BV}$,
@@ -510,10 +564,12 @@ It suffices to show that
 \sum_{(i,j)}\ \sum_{m\le Q}\ \max_{(c,m)=1}\ \bigl|\Delta_{ij}(m,c)\bigr|\ll xL^{-A}.
 \end{equation}
 
-\emph{One box.} Fix $(i,j)$, write $H=\theta^{i}H_0$, $\Lambda_0=\theta^{j}w_0$, so that $H\Lambda_0\asymp x$, and put $a=(\theta-1)H\ge1$,
-$b=(\theta-1)\Lambda_0\ge1$. By orthogonality,
-$\Delta_{ij}(m,c)=\varphi(m)^{-1}\sum_{\chi\ne\chi_0}\bar\chi(c)\bigl(\sum_h\alpha_h\chi(h)\bigr)\bigl(\sum_\ell\beta_\ell\chi(\ell)\bigr)$, the sum being over
-the non-principal characters modulo $m$. Each such $\chi$ is induced by a primitive character $\psi$ modulo some $r\mid m$, $r>1$,
+\emph{One box.} Fix $(i,j)$, write $H=\theta^{i}H_0$, $\Lambda_0=\theta^{j}w_0$, so that $H\Lambda_0\asymp x$, and put $a_0=(\theta-1)H\ge1$,
+$b_0=(\theta-1)\Lambda_0\ge1$. By orthogonality,
+\[
+\Delta_{ij}(m,c)=\frac1{\varphi(m)}\sum_{\chi\ne\chi_0}\bar\chi(c)\Bigl(\sum_h\alpha_h\chi(h)\Bigr)\Bigl(\sum_\ell\beta_\ell\chi(\ell)\Bigr),
+\]
+the sum being over the non-principal characters modulo $m$. Each such $\chi$ is induced by a primitive character $\psi$ modulo some $r\mid m$, $r>1$,
 and $\chi(n)=\psi(n)\one_{(n,s)=1}$ with $s=m/r$. Since $\varphi(rs)\ge\varphi(r)\varphi(s)$,
 \[
 \sum_{m\le Q}\max_{(c,m)=1}|\Delta_{ij}(m,c)|\le\sum_{s\le Q}\frac1{\varphi(s)}\sum_{1<r\le Q}\frac1{\varphi(r)}\ \sideset{}{^*}\sum_{\psi\ (\mathrm{mod}\ r)}|A_s(\psi)|\,|B_s(\psi)|,
@@ -521,19 +577,19 @@ and $\chi(n)=\psi(n)\one_{(n,s)=1}$ with $s=m/r$. Since $\varphi(rs)\ge\varphi(r
 where $A_s(\psi)=\sum_{h\in I_i,\ (h,s)=1}\alpha_h\psi(h)$ and $B_s(\psi)=\sum_{\ell\in J_j,\ (\ell,s)=1}\beta_\ell\psi(\ell)$.
 
 For $R_1<r\le2R_1$ with $R_1\ge R$ we use $1/\varphi(r)\le R_1^{-1}\,r/\varphi(r)$, the Cauchy--Schwarz inequality and \eqref{eq:ls}; the two
-sequences have at most $2a$ and $2b$ non-zero terms, each of modulus at most $1$. This block contributes
+sequences have at most $2a_0$ and $2b_0$ non-zero terms, each of modulus at most $1$. This block contributes
 \[
-\ll\frac{\sqrt{ab}}{R_1}\,(a+R_1^{2})^{1/2}(b+R_1^{2})^{1/2}\ \le\ \frac{ab}{R_1}+\sqrt{ab}\,\bigl(\sqrt a+\sqrt b\bigr)+\sqrt{ab}\,R_1.
+\ll\frac{\sqrt{a_0b_0}}{R_1}\,(a_0+R_1^{2})^{1/2}(b_0+R_1^{2})^{1/2}\ \le\ \frac{a_0b_0}{R_1}+\sqrt{a_0b_0}\,\bigl(\sqrt{a_0}+\sqrt{b_0}\bigr)+\sqrt{a_0b_0}\,R_1.
 \]
 Summing over $R_1=2^{\nu}R\le Q$ and over $s$ (with $\sum_{s\le Q}1/\varphi(s)\ll L$), the moduli $r>R$ contribute
 \[
-\ll L\Bigl(\frac{ab}{R}+L\sqrt{ab}\,\bigl(\sqrt a+\sqrt b\bigr)+\sqrt{ab}\,Q\Bigr).
+\ll L\Bigl(\frac{a_0b_0}{R}+L\sqrt{a_0b_0}\,\bigl(\sqrt{a_0}+\sqrt{b_0}\bigr)+\sqrt{a_0b_0}\,Q\Bigr).
 \]
-For $1<r\le R$ we bound $|A_s(\psi)|\le2a$ trivially. Since $r\le L^{A+4}\le(\log\Lambda_0)^{(A+4)/0.3}$, the Siegel--Walfisz theorem
+For $1<r\le R$ we bound $|A_s(\psi)|\le2a_0$ trivially. Since $r\le L^{A+4}\le(\log\Lambda_0)^{(A+4)/0.3}$, the Siegel--Walfisz theorem
 gives $\sum_{\ell\in J_j}\psi(\ell)\ll\Lambda_0\exp(-c\sqrt{\log\Lambda_0})\le\Lambda_0\exp(-cL^{0.15})$, and removing the at most $L$ large primes
-dividing $s$ changes this by at most $L$. Hence the moduli $r\le R$ contribute $\ll LRa\bigl(\Lambda_0\exp(-cL^{0.15})+L\bigr)$.
+dividing $s$ changes this by at most $L$. Hence the moduli $r\le R$ contribute $\ll LRa_0\bigl(\Lambda_0\exp(-cL^{0.15})+L\bigr)$.
 
-\emph{Summation over the boxes.} We have $ab\asymp xL^{-2D_1}$, $H\ge H_0=L^{D_2}$, $\Lambda_0\ge w_0$ and $H\ll x/w_0$. Summing the
+\emph{Summation over the boxes.} We have $a_0b_0\asymp xL^{-2D_1}$, $H\ge H_0=L^{D_2}$, $\Lambda_0\ge w_0$ and $H\ll x/w_0$. Summing the
 bounds above over the $O(L^{2D_1+1})$ boxes gives
 \[
 \ll\frac{xL^{2}}{R}+xL^{D_1/2+3}\bigl(H_0^{-1/2}+w_0^{-1/2}\bigr)+x^{0.91}L^{D_1+2}+xL^{2D_1+2}R\bigl(\exp(-cL^{0.15})+Lw_0^{-1}\bigr)\ll xL^{-A},
@@ -547,7 +603,8 @@ Let $g:\N^{N+2}\to\C$ with $|g|\le1$. The function
 G^{\flat}(u)=g\bigl(\omega(u),\Omega(u),\omega_1(u),\dots,\omega_N(u)\bigr)\,\one_{u\ \mathrm{clean}}
 \]
 satisfies $\mathrm{BV}$, uniformly in $g$.
-Consequently, in the situation of Lemma~\ref{lem:partition} with $\Phi(u)=g_0(\omega(u),\Omega(u))$, $|g_0|\le1$, each $G_T$ satisfies $\mathrm{BV}$.
+Consequently, in the situation of Lemma~\ref{lem:partition} with $\Phi(u)=g_0(\omega(u),\Omega(u))$, $|g_0|\le1$, each $G_T$ and each
+$\widetilde{G_T}$ satisfies $\mathrm{BV}$.
 \end{lemma}
 \begin{proof}
 Let $\omega_{\rm L}(n)$ be the number of large primes dividing $n$ and put
@@ -559,7 +616,8 @@ factor and is not divisible by the square of a large prime, then removing any la
 $\omega_{\rm L}$ by one and changes nothing else, so $F_\Psi(u)=G^{\flat}(u)$. The remaining integers $u\le3x$ are either divisible by
 $\ell^2$ for some $\ell>w_0$, or are $w_0$-smooth; counted in arithmetic progressions to moduli $m\le x^{0.41}$, both sets contribute
 $\ll xL^{-A}$ to \eqref{eq:BV} (for the second, factor $u=u_1u_2$ with $u_1\in[x^{0.45},x^{0.45}w_0]$ and use Rankin's method).
-Lemma~\ref{lem:bv} gives the first assertion. For the second, $G_T$ coincides on clean integers with a function of the form $G^{\flat}$ by
+Lemma~\ref{lem:bv} gives the first assertion, and the same argument with $\Psi(h)\one_{(h,b)=1}$ in place of $\Psi(h)$ shows that
+$\widetilde{G^{\flat}}$ satisfies $\mathrm{BV}$. For the second, $G_T$ coincides on clean integers with a function of the form $G^{\flat}$ by
 Lemma~\ref{lem:partition}, while $|G_T|\le L^{K}$, and the integers $u\le3x$ that are not clean and lie in a reduced residue class modulo $m$
 number at most $\sum_{p\ \mathrm{marked}}(3x/(mp^2)+1)$.
 \end{proof}
@@ -603,17 +661,17 @@ For $u\in\N$ let $u^{\flat}$ denote the largest divisor of $u$ that is coprime t
 Assume Hypothesis~H. Let $A>0$, $K\ge K_0(2A+10)$ and $N\ge K$, and fix a configuration of length $N$. Let
 $F:\N\times\mathbb Z_{\ge0}^{N}\to\C$ with $|F|\le1$, and put $\Phi(u)=F\bigl(u^{\flat};\omega_1(u),\dots,\omega_N(u)\bigr)$. Then
 \[
-\sum_{x<p\le2x}\log p\ \Phi(p+2)\,\one_{p+2\ \mathrm{covered}}=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}\Phi(u)\,\one_{u\ \mathrm{covered}}\,\fS(u)+O\bigl(xL^{-A}\bigr),
+\sum_{x<p\le2x}\log p\ \Phi(p+b)\,\one_{p+b\ \mathrm{covered}}=\sum_{\substack{x<u\le2x}}\Phi(u)\,\one_{u\ \mathrm{covered}}\,\fS_b(u)+O\bigl(xL^{-A}\bigr),
 \]
-where the implied constant depends on $A$, $N$ and the configuration, but not on $F$.
+where the implied constant depends on $A$, $N$, $b$ and the configuration, but not on $F$.
 \end{proposition}
 \begin{proof}
 For a $K$-element set $T$ put $\Phi_T(h)=F\bigl(h^{\flat};(\omega_i(h)+\one_{i\in T})_{i\le N}\bigr)$. If $a\in\cA_T$ and $(a,h)=1$, then
 $(ah)^{\flat}=h^{\flat}$ and $\omega_i(ah)=\omega_i(h)+\one_{i\in T}$, so $\Phi(ah)=\Phi_T(h)$ and Lemma~\ref{lem:partition} applies. The
-functions $\gamma_T$ are bounded by $1$, so each $G_T$ satisfies $\mathrm{BV}$ by Lemma~\ref{lem:bvA}, and
+functions $\gamma_T$ are bounded by $1$, so each $\widetilde{G_T}=\one_{\cA_T}*\widetilde{\gamma_T}$ satisfies $\mathrm{BV}$ by Lemma~\ref{lem:bvA}, and
 Proposition~\ref{prop:transfer} gives
 \[
-\sum_{x<p\le2x}\log p\ G_T(p+2)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}G_T(u)\,\fS(u)+O\bigl(xL^{-A}\bigr)
+\sum_{x<p\le2x}\log p\ G_T(p+b)=\sum_{\substack{x<u\le2x}}G_T(u)\,\fS_b(u)+O\bigl(xL^{-A}\bigr)
 \]
 uniformly in $F$. We sum over the $\binom NK$ sets $T$ and use Lemma~\ref{lem:partition}. The integers $u\le3x$ that are not clean
 number $O(x\exp(-L^{0.1}))$ and contribute $O\bigl(\binom NKxL^{K+1}\exp(-L^{0.1})\bigr)$ to either side.
@@ -632,25 +690,42 @@ $E(x)=\sum_{p\le x,\ p\in E}1/p$.
 There is an absolute constant $c_0$ such that, uniformly for all sets $E$ of primes, all $x\ge3$ and all $k\ge1$,
 \begin{align*}
 \#\{n\le x:\ n\in Q(E),\ \omega(n)=k\}&\ll x\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x},\\
-\#\{p\le x:\ p+2\in Q(E),\ \omega(p+2)=k\}&\ll \pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}.
+\#\{p\le x:\ p+b\in Q(E),\ \omega(p+b)=k\}&\ll \pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}\Bigl(1+\frac{k-1}{E(x)+c_0}\Bigr).
 \end{align*}
 \end{lemma}
-\noindent These are Corollaries~2 and~3 of \cite{For} (the second with $a=2$). Both follow from \cite[Theorem~1]{For}, which we use
-again below.
+\begin{proof}
+The first bound is \cite[Corollary~2]{For}. By \cite[Corollary~3]{For}, with $s=1$ if $b$ is even and $s=2$ if $b$ is odd,
+\[
+\#\Bigl\{-b<p\le x:\ \tfrac{p+b}{s}\in Q(E),\ \omega\bigl(\tfrac{p+b}{s}\bigr)=k\Bigr\}\ll\frac{|b|}{\varphi(|b|)}\,\pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}.
+\]
+For even $b$ this is the second bound without the last factor. Let $b$ be odd and $p>2$, so that $p+b$ is even. If $2\notin E$ there
+is nothing to prove. If $2\in E$, then $p+b\in Q(E)$ exactly when $\tfrac{p+b}2\in Q(E)$, and $\omega(p+b)$ equals
+$\omega(\tfrac{p+b}2)$ if $4\mid p+b$ and $\omega(\tfrac{p+b}2)+1$ otherwise. Hence the count is at most the sum of the bounds for $k$ and for
+$k-1$, and the bound for $k-1$ is $(k-1)/(E(x)+c_0)$ times the bound for $k$.
+\end{proof}
+
+The last factor in the second bound is at most $1+C$ when $k-1\le C(E(x)+c_0)$, and it is at most $k$ in all cases. Both bounds
+follow from \cite[Theorem~1]{For}, which we use again below.
+
+In the next two lemmas we use that, for every $u$,
+\begin{equation}\label{eq:Sexp}
+\fS_b(u)\le c_b\sum_{e\mid u}\theta(e),\qquad c_b=2C_2\prod_{\substack{p\mid b\\ p>2}}\frac{p-1}{p-2},
+\end{equation}
+where $e$ runs over the odd squarefree divisors of $u$ and $\theta(e)=\prod_{q\mid e}(q-2)^{-1}$; there is equality when $\fS_b(u)\ne0$.
 
 \begin{lemma}\label{lem:model}
 Let $C\ge1$. Uniformly for all sets $E$ of primes, $x\ge3$ and $1\le k\le C(E(x)+c_0)+1$,
 \[
-\sum_{\substack{u\le x,\ u\ \mathrm{odd}\\ u\in Q(E),\ \omega(u)=k}}\fS(u)\ll_C x\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x^{7/8}.
+\sum_{\substack{u\le x\\ u\in Q(E),\ \omega(u)=k}}\fS_b(u)\ll_C x\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x^{7/8}.
 \]
 Moreover, uniformly in $E$ and $x\ge3$,
 \[
-\sum_{\substack{u\le x,\ u\ \mathrm{odd}\\ u\in Q(E)}}\fS(u)\ll x\,\frac{e^{E(x)}}{\log x}+x^{7/8},\qquad
-\#\{p\le x:\ p+2\in Q(E)\}\ll\pi(x)\,\frac{e^{E(x)}}{\log x}.
+\sum_{\substack{u\le x\\ u\in Q(E)}}\fS_b(u)\ll x\,\frac{e^{E(x)}}{\log x}+x^{7/8},\qquad
+\#\{p\le x:\ p+b\in Q(E)\}\ll\pi(x)\,\frac{e^{E(x)}}{\log x}.
 \]
 \end{lemma}
 \begin{proof}
-Write $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$, where $e$ runs over odd squarefree divisors and $\theta(e)=\prod_{q\mid e}(q-2)^{-1}$. Given
+We use \eqref{eq:Sexp}. Given
 $e\mid u$, let $e^*$ be the largest divisor of $u$ composed of primes dividing $e$, and $m=u/e^*$; then $m\in Q(E)$, $(m,e)=1$ and
 $\omega(m)=k-\omega(e)$. For $e^*\le x^{1/2}$ the number of admissible $m\le x/e^*$ is, by Lemma~\ref{lem:ford} and
 $(k-1)!/(k-1-j)!\le(C(E(x)+c_0))^{j}$,
@@ -660,56 +735,57 @@ $(k-1)!/(k-1-j)!\le(C(E(x)+c_0))^{j}$,
 (the terms with $\omega(e)=k$, where $m=1$, contribute $O(x^{\eps})$ in total). Summing over $e$ and $e^*$ gives the factor
 $\prod_{q>2}\bigl(1+\tfrac{C}{(q-2)(q-1)}\bigr)\ll_C1$. The terms with $e^*>x^{1/2}$ contribute
 $\ll x\sum_{e^*>x^{1/2}}\theta(\mathrm{rad}(e^*))/e^*\ll x^{7/8}$. For the second assertion, sum the bounds of Lemma~\ref{lem:ford} over all
-$k\ge1$, using $\sum_{k\ge1}y^{k-1}/(k-1)!=e^{y}$; for the sum weighted by $\fS$, argue as above without the restriction on $\omega$.
+$k\ge1$, using $\sum_{k\ge1}\tfrac{y^{k-1}}{(k-1)!}\bigl(1+\tfrac{k-1}{y}\bigr)=2e^{y}$; for the sum weighted by $\fS_b$, argue as above without the restriction on $\omega$.
 \end{proof}
 
-For $\Omega$ we need the following variant. For odd $n$ let $s(n)=\prod_{q^{j}\,\|\,n,\ j\ge2}q^{j}$ be its powerful part, so that
-$n=s(n)m$ with $m$ squarefree, $(m,s(n))=1$ and $\Omega(n)=\Omega(s(n))+\omega(m)$.
+For $\Omega$ we need the following variant. For a positive integer $n$ let $s(n)=\prod_{q^{j}\,\|\,n,\ j\ge2}q^{j}$ be its powerful part, so that
+$n=s(n)m$ with $m$ squarefree, $(m,s(n))=1$ and $\Omega(n)=\Omega(s(n))+\omega(m)$. Recall that $q_0$ is the least prime not dividing $b$.
 
 \begin{lemma}\label{lem:U}
-Let $\delta>0$. Uniformly for all sets $E$ of primes, $x\ge3$ and $k\ge1$ with $k-1\le(3-\delta)(E(x)+c_0)$,
+Let $\delta>0$. Uniformly for all sets $E$ of primes, $x\ge3$ and $k\ge1$ with $k-1\le(q_0-\delta)(E(x)+c_0)$,
 \begin{align*}
-\#\{p\le x:\ p+2\in Q(E),\ \Omega(p+2)=k\}&\ll_\delta\pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x\exp\bigl(-\tfrac12\sqrt{\log x}\bigr),\\
-\sum_{\substack{u\le x,\ u\ \mathrm{odd}\\ u\in Q(E),\ \Omega(u)=k}}\fS(u)&\ll_\delta x\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x^{7/8}.
+\#\{p\le x:\ p+b\in Q(E),\ \Omega(p+b)=k\}&\ll_\delta\pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x\exp\bigl(-\tfrac12\sqrt{\log x}\bigr),\\
+\sum_{\substack{u\le x\\ u\in Q(E),\ \Omega(u)=k}}\fS_b(u)&\ll_\delta x\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}+x^{7/8}.
 \end{align*}
 \end{lemma}
 \begin{proof}
-Let $T_0=\exp(\sqrt{\log x})$. Fix an odd powerful number $s_0\le T_0$ and apply \cite[Theorem~1]{For} to the set
-$S=\{p+2:\ s_0\mid p+2,\ (p+2)/s_0\in Q(E)\}$, with $s=s_0$, $\lambda=2$ and $g(r)=\one_{r\in Q(E)}/\varphi(r)$. For $r\in Q(E)$, the number of
-primes $q\le x/(rs_0)$ with $qrs_0\in S$ is at most the number of $q\le x/(rs_0)$ for which $q$ and $qrs_0-2$ are both prime, which by the
+We may restrict to primes $p\nmid b$, for which $(p+b,b)=1$. Let $T_0=\exp(\sqrt{\log x})$. Fix a powerful number $s_0\le T_0$ coprime to $b$ and apply \cite[Theorem~1]{For} to the set
+$S=\{p+b:\ s_0\mid p+b,\ (p+b)/s_0\in Q(E)\}$, with $s=s_0$, $\lambda=2$ and $g(r)=\one_{r\in Q(E)}/\varphi(r)$. For $r\in Q(E)$, the number of
+primes $q\le x/(rs_0)$ with $qrs_0\in S$ is at most the number of $q\le x/(rs_0)$ for which $q$ and $qrs_0-b$ are both prime, which by the
 upper bound sieve \cite[Corollary~2.4.1]{HR} is
 \[
-\ll\frac{rs_0}{\varphi(rs_0)}\cdot\frac{x}{rs_0\log^2(2x/(rs_0))}\le\frac{x}{\varphi(s_0)\,\varphi(r)\,\log^2(2x/(rs_0))}.
+\ll\frac{|b|rs_0}{\varphi(|b|rs_0)}\cdot\frac{x}{rs_0\log^2(2x/(rs_0))}\ll\frac{x}{\varphi(s_0)\,\varphi(r)\,\log^2(2x/(rs_0))}.
 \]
-So the hypothesis of that theorem holds with $B\asymp1/\varphi(s_0)\ge1/T_0$. Since $s(p+2)=s_0$ and $\Omega(p+2)=k$ imply
-$\omega((p+2)/s_0)=k-\Omega(s_0)$, we get
+So the hypothesis of that theorem holds with $B\asymp1/\varphi(s_0)\ge1/T_0$. Since $s(p+b)=s_0$ and $\Omega(p+b)=k$ imply
+$\omega((p+b)/s_0)=k-\Omega(s_0)$, we get
 \[
-\#\{p\le x:\ s(p+2)=s_0,\ p+2\in Q(E),\ \Omega(p+2)=k\}\ll\frac{x}{\varphi(s_0)\log^2x}\cdot\frac{(E(x)+c_0)^{k-1-\Omega(s_0)}}{(k-1-\Omega(s_0))!}
+\#\{p\le x:\ s(p+b)=s_0,\ p+b\in Q(E),\ \Omega(p+b)=k\}\ll\frac{x}{\varphi(s_0)\log^2x}\cdot\frac{(E(x)+c_0)^{k-1-\Omega(s_0)}}{(k-1-\Omega(s_0))!}
 \]
-when $k>\Omega(s_0)$; the case $k=\Omega(s_0)$ contributes at most one prime for each $s_0$. With $\vartheta=(k-1)/(E(x)+c_0)\le3-\delta$, the
+when $k>\Omega(s_0)$; the case $k=\Omega(s_0)$ contributes at most one prime for each $s_0$. With $\vartheta=(k-1)/(E(x)+c_0)\le q_0-\delta$, the
 last fraction is at most $\vartheta^{\Omega(s_0)}(E(x)+c_0)^{k-1}/(k-1)!$, and
 \[
-\sum_{s_0\ \mathrm{odd,\ powerful}}\frac{\vartheta^{\Omega(s_0)}}{\varphi(s_0)}=\prod_{q>2}\Bigl(1+\frac{q}{q-1}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1,
+\sum_{\substack{s_0\ \mathrm{powerful}\\ (s_0,b)=1}}\frac{\vartheta^{\Omega(s_0)}}{\varphi(s_0)}=\prod_{q\nmid b}\Bigl(1+\frac{q}{q-1}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1,
 \]
-the product converging precisely because $\vartheta<3$. Finally, primes $p\le x$ with $s(p+2)>T_0$ number
-$\ll\sum_{s_0>T_0}(x/s_0+1)\ll xT_0^{-1/2}+x^{1/2}$, the sum being over powerful $s_0\le x+2$. This proves the first bound.
+the product converging precisely because $\vartheta<q_0$. Finally, primes $p\le x$ with $s(p+b)>T_0$ number
+$\ll\sum_{s_0>T_0}(x/s_0+1)\ll xT_0^{-1/2}+x^{1/2}$, the sum being over powerful $s_0\le x+|b|$. This proves the first bound.
 
-For the second bound write $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$ as in Lemma~\ref{lem:model}. Given $u$ and $e\mid u$, let $s_0=s(u)$,
+For the second bound we use \eqref{eq:Sexp}; only $u$ coprime to $b$ occur. Given such $u$ and an odd squarefree $e\mid u$, let $s_0=s(u)$,
 $e_1=\prod_{q\mid e,\ q\nmid s_0}q$ and $e_2=e/e_1$, and put $t=s_0e_1$, $n=u/t$. Then $e_2$ divides the radical of $s_0$, and $n$ is
 squarefree, coprime to $t$, belongs to $Q(E)$ and satisfies $\omega(n)=k-\Omega(t)$, where $\Omega(t)=\Omega(s_0)+\omega(e_1)$; the pair
-$(u,e)$ is determined by $(s_0,e_1,e_2,n)$. Since $\sum_{e_2\mid\mathrm{rad}(s_0)}\theta(e_2)=\prod_{q\mid s_0}\tfrac{q-1}{q-2}$, the sum to be bounded
+$(u,e)$ is determined by $(s_0,e_1,e_2,n)$. Since the sum of $\theta(e_2)$ over the odd $e_2\mid\mathrm{rad}(s_0)$ is
+$\varrho(s_0):=\prod_{q\mid s_0,\ q>2}\tfrac{q-1}{q-2}\le2^{\omega(s_0)}$, the sum to be bounded
 is at most
 \[
-2C_2\sum_{s_0}\ \prod_{q\mid s_0}\frac{q-1}{q-2}\ \sum_{e_1}\theta(e_1)\ \#\bigl\{n\le x/(s_0e_1):\ n\in Q(E),\ \omega(n)=k-\Omega(s_0)-\omega(e_1)\bigr\},
+c_b\sum_{s_0}\ \varrho(s_0)\ \sum_{e_1}\theta(e_1)\ \#\bigl\{n\le x/(s_0e_1):\ n\in Q(E),\ \omega(n)=k-\Omega(s_0)-\omega(e_1)\bigr\},
 \]
-where $s_0$ runs over odd powerful numbers and $e_1$ over odd squarefree numbers coprime to $s_0$. For $t=s_0e_1\le x^{1/2}$ and
+where $s_0$ runs over the powerful numbers coprime to $b$ and $e_1$ over odd squarefree numbers coprime to $s_0$. For $t=s_0e_1\le x^{1/2}$ and
 $k>\Omega(t)$, Lemma~\ref{lem:ford} bounds the number of $n$ by
 \[
 \ll\frac{x}{t\log x}\cdot\frac{(E(x)+c_0)^{k-1-\Omega(t)}}{(k-1-\Omega(t))!}\ \le\ \frac{x}{t\log x}\,\vartheta^{\Omega(t)}\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!},
 \]
-and the sum over $(s_0,e_1)$ of $\vartheta^{\Omega(t)}\theta(e_1)t^{-1}\prod_{q\mid s_0}\tfrac{q-1}{q-2}$ is at most
+and the sum over $(s_0,e_1)$ of $\vartheta^{\Omega(t)}\theta(e_1)t^{-1}\varrho(s_0)$ is at most
 \[
-\prod_{q>2}\Bigl(1+\frac{\vartheta}{q(q-2)}+\frac{q-1}{q-2}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1.
+\prod_{q>2}\Bigl(1+\frac{\vartheta}{q(q-2)}\Bigr)\ \prod_{q\nmid b}\Bigl(1+2\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr)\ll_\delta1.
 \]
 The terms with $k=\Omega(t)$ have $n=1$ and contribute $\ll\sum_{s_0e_1\le x}2^{\omega(s_0)}\theta(e_1)\ll x^{1/2+\eps}$. Finally, the terms with
 $t>x^{1/2}$ contribute at most
@@ -719,21 +795,21 @@ x\sum_{s_0e_1>x^{1/2}}\frac{2^{\omega(s_0)}\theta(e_1)}{s_0e_1}\ \le\ x^{7/8}\su
 \end{proof}
 
 \begin{lemma}\label{lem:moment}
-For every fixed real $y\in(0,3)$, $\displaystyle\sum_{p\le x}y^{\Omega(p+2)}\ll_y x(\log x)^{y-2}$.
+For every fixed real $y\in(0,q_0)$, $\displaystyle\sum_{p\le x}y^{\Omega(p+b)}\ll_y x(\log x)^{y-2}$.
 \end{lemma}
 \begin{proof}
-Fix $\sigma\in(\tfrac12,1)$ with $3^{\sigma}>y$; then
-$\sum_{s_0}y^{\Omega(s_0)}s_0^{-\sigma}=\prod_{q>2}\bigl(1+\sum_{j\ge2}(y/q^{\sigma})^{j}\bigr)<\infty$, the sum being over odd powerful $s_0$. Let
-$T_0=\exp(\sqrt{\log x})$. In the proof of Lemma~\ref{lem:U}, take $E$ to be the set of all primes: for powerful $s_0\le T_0$ and all
+Fix $\sigma\in(\tfrac12,1)$ with $q_0^{\sigma}>y$; then
+$\sum_{s_0}y^{\Omega(s_0)}s_0^{-\sigma}=\prod_{q\nmid b}\bigl(1+\sum_{j\ge2}(y/q^{\sigma})^{j}\bigr)<\infty$, the sum being over the powerful $s_0$ coprime to $b$. Let
+$T_0=\exp(\sqrt{\log x})$. In the proof of Lemma~\ref{lem:U}, take $E$ to be the set of all primes: for powerful $s_0\le T_0$ coprime to $b$ and all
 $k>\Omega(s_0)$,
 \[
-\#\{p\le x:\ s(p+2)=s_0,\ \Omega(p+2)=k\}\ll\frac{x}{\varphi(s_0)\log^2x}\cdot\frac{(\lt+c_0)^{k-1-\Omega(s_0)}}{(k-1-\Omega(s_0))!}.
+\#\{p\le x:\ s(p+b)=s_0,\ \Omega(p+b)=k\}\ll\frac{x}{\varphi(s_0)\log^2x}\cdot\frac{(\lt+c_0)^{k-1-\Omega(s_0)}}{(k-1-\Omega(s_0))!}.
 \]
 Multiplying by $y^{k}$ and summing over $k$ and $s_0\le T_0$ gives $\ll x(\log x)^{y-2}\sum_{s_0}y^{\Omega(s_0)}/\varphi(s_0)\ll x(\log x)^{y-2}$.
-The primes with $p+2=s_0$ powerful contribute at most $\sum_{s_0\le x+2}y^{\Omega(s_0)}\ll x^{\sigma}$. If $s(p+2)=s_0>T_0$, write
-$p+2=s_0m$; then $y^{\Omega(p+2)}=y^{\Omega(s_0)}y^{\omega(m)}$, and since $\sum_{m\le v}\max(1,y)^{\omega(m)}\ll v(\log 3v)^{2}$, these primes
+The primes with $p+b=s_0$ powerful contribute at most $\sum_{s_0\le x+|b|}y^{\Omega(s_0)}\ll x^{\sigma}$. If $s(p+b)=s_0>T_0$, write
+$p+b=s_0m$; then $y^{\Omega(p+b)}=y^{\Omega(s_0)}y^{\omega(m)}$, and since $\sum_{m\le v}\max(1,y)^{\omega(m)}\ll v(\log 3v)^{q_0}$, these primes
 contribute
-$\ll x(\log x)^{2}\sum_{s_0>T_0}y^{\Omega(s_0)}/s_0\ll x(\log x)^{2}\,T_0^{-(1-\sigma)}$.
+$\ll x(\log x)^{q_0}\sum_{s_0>T_0}y^{\Omega(s_0)}/s_0\ll x(\log x)^{q_0}\,T_0^{-(1-\sigma)}$.
 \end{proof}
 
 \section{Proofs of Theorems \ref{thm:omega}--\ref{thm:tv} and of Corollary \ref{cor:means}}
@@ -749,14 +825,15 @@ that are not clean number $O(x\exp(-L^{0.1}))$.
 \subsection{The model}
 For $k\ge1$ put
 \[
-P_k(x)=\sum_{x<p\le2x}\log p\ \one_{\omega(p+2)=k},\qquad M_k(x)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}\one_{\omega(u)=k}\,\fS(u),
+P_k(x)=\sum_{x<p\le2x}\log p\ \one_{\omega(p+b)=k},\qquad M_k(x)=\sum_{\substack{x<u\le2x}}\one_{\omega(u)=k}\,\fS_b(u),
 \]
-and define $P^{\Omega}_k$, $M^{\Omega}_k$ in the same way with $\Omega$ in place of $\omega$. We have
+and define $P^{\Omega}_k$, $M^{\Omega}_k$ in the same way with $\Omega$ in place of $\omega$. By the definition of $\fS_b$,
 \begin{align*}
-\sum_{u\ \mathrm{odd}}\frac{z^{\omega(u)}\fS(u)}{u^{s}}&=2C_2\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr),\\
-\sum_{u\ \mathrm{odd}}\frac{z^{\Omega(u)}\fS(u)}{u^{s}}&=2C_2\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr),
+\sum_{u\ge1}\frac{z^{\omega(u)}\fS_b(u)}{u^{s}}&=\prod_{p\mid b}\iota_p\ \prod_{p\nmid b}\Bigl(\kappa_p+\iota_p\,\frac{z\,p^{-s}}{1-p^{-s}}\Bigr),\\
+\sum_{u\ge1}\frac{z^{\Omega(u)}\fS_b(u)}{u^{s}}&=\prod_{p\mid b}\iota_p\ \prod_{p\nmid b}\Bigl(\kappa_p+\iota_p\,\frac{z\,p^{-s}}{1-z\,p^{-s}}\Bigr),
 \end{align*}
-the second for $|z|<3$. We use the Selberg--Delange theorem in the following form, in which $s=\sigma+i\tau$.
+the second for $|z|<q_0$. At $s=1$ the factor at a prime $p\nmid b$ equals $\tfrac{p(p-2+z)}{(p-1)^2}$ in the first product and
+$\tfrac{p(p(p-2)+z)}{(p-1)^2(p-z)}$ in the second. We use the Selberg--Delange theorem in the following form, in which $s=\sigma+i\tau$.
 
 \begin{lemma}[Selberg--Delange]\label{lem:SD}
 Let $A\ge1$, $0<c_0\le\tfrac2{11}$, $0<\delta_0\le1$ and $M>0$. Let $F(s)=\sum_{n\ge1}a_nn^{-s}$ and let $z,w\in\C$ with $|z|,|w|\le A$.
@@ -802,69 +879,70 @@ $\ll MX^{k}(k-1)^{-1/2}/((k-1)!\log x)$, which is smaller than the remainder.
 \end{proof}
 
 \begin{lemma}\label{lem:model-asymp}
-Let $C>0$ and $0<\delta<1$ be fixed. Uniformly for $1\le k\le C\lt$,
+Let $0<\eps<C$ and $0<\delta<1$ be fixed. Uniformly for $1\le k\le C\lt$,
 \begin{equation}\label{eq:SD}
-\sum_{\substack{u\le x,\ u\ \mathrm{odd}\\ \omega(u)=k}}\fS(u)=\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\Bigl\{\lambda\Bigl(\frac{k-1}{\lt}\Bigr)+O\Bigl(\frac{k}{(\lt)^2}\Bigr)\Bigr\},
+\sum_{\substack{u\le x\\ \omega(u)=k}}\fS_b(u)=\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\Bigl\{\lambda_b\Bigl(\frac{k-1}{\lt}\Bigr)+O\Bigl(\frac{k}{(\lt)^2}\Bigr)\Bigr\},
 \end{equation}
-and the same holds with $(\Omega,\lambda_\Omega)$ in place of $(\omega,\lambda)$, uniformly for $1\le k\le(3-\delta)\lt$. Consequently
+and the same holds with $(\Omega,\lambda_{b,\Omega})$ in place of $(\omega,\lambda_b)$, uniformly for $1\le k\le(q_0-\delta)\lt$. Consequently
 \begin{equation}\label{eq:Mlower}
-M_k(x)\asymp_C\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(1\le k\le C\lt),
+M_k(x)\asymp_{\eps,C}\frac{x}{\log x}\cdot\frac{(\lt)^{k-1}}{(k-1)!}\qquad(\eps\lt\le k\le C\lt),
 \end{equation}
-and the same for $M^{\Omega}_k(x)$ when $1\le k\le(3-\delta)\lt$; both are $\gg xL^{-A_1}$ for some $A_1=A_1(C)$. Moreover, for fixed
-complex $z$ (with $|z|<3$ in the case of $\Omega$),
+and the same for $M^{\Omega}_k(x)$ when $\eps\lt\le k\le(q_0-\delta)\lt$; both are $\gg xL^{-A_1}$ for some $A_1=A_1(C)$. Moreover, for fixed
+complex $z$ (with $|z|<q_0$ in the case of $\Omega$),
 \begin{equation}\label{eq:SDz}
-\sum_{\substack{u\le x\\ u\ \mathrm{odd}}}z^{\omega(u)}\fS(u)=\bigl(z\lambda(z)+o(1)\bigr)\,x(\log x)^{z-1},
+\sum_{\substack{u\le x}}z^{\omega(u)}\fS_b(u)=\bigl(z\lambda_b(z)+o(1)\bigr)\,x(\log x)^{z-1},
 \end{equation}
-and likewise for $\Omega$ and $\lambda_\Omega$.
+and likewise for $\Omega$ and $\lambda_{b,\Omega}$.
 \end{lemma}
 \begin{proof}
-For $\omega$ take $A=\max(C,1)$ and $a_z(n)=z^{\omega(n)}\fS(n)\one_{2\nmid n}$. Then
+For $\omega$ take $A=\max(C,1)$ and $a_z(n)=z^{\omega(n)}\fS_b(n)$. Then
 \[
-G(s;z)=2C_2\,(1-2^{-s})^{z}\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr)(1-p^{-s})^{z}.
+G(s;z)=\prod_{p\mid b}\iota_p\,(1-p^{-s})^{z}\ \prod_{p\nmid b}\Bigl(\kappa_p+\iota_p\,\frac{z\,p^{-s}}{1-p^{-s}}\Bigr)(1-p^{-s})^{z}.
 \]
-For $\sigma\ge\tfrac34$ and $|z|\le A$ the factor at $p$ is $1+O_A(p^{-3/2})$, so the product converges uniformly; $G$ is holomorphic in
-$(s,z)$ and bounded there. The sequence $b_n=A^{\omega(n)}\fS(n)\one_{2\nmid n}$ is a majorant of the same type with $w=A$. Hence
-the hypotheses of Lemma~\ref{lem:extract} hold with $c_0=\tfrac2{11}$, $\delta_0=1$, and $h(z)=G(1;z)/\Gamma(1+z)=\lambda(z)$ is entire. For
-$\Omega$ take $A=3-\delta$, $a_z(n)=z^{\Omega(n)}\fS(n)\one_{2\nmid n}$ and $c_0\in(0,\tfrac2{11}]$ so small that $3^{1-c_0}\ge3-\delta/2$. Then
-$|zp^{-s}|\le(3-\delta)/(3-\delta/2)<1$ for all $p\ge3$, $|z|\le A$ and $\sigma\ge1-c_0$, and the same argument applies to
+Since $\kappa_p=1+O(p^{-2})$ and $\iota_p=1+O(p^{-1})$, for $\sigma\ge\tfrac34$ and $|z|\le A$ the factor at $p$ is $1+O_A(p^{-3/2})$, so the product converges uniformly; $G$ is holomorphic in
+$(s,z)$ and bounded there. The sequence $b_n=A^{\omega(n)}\fS_b(n)$ is a majorant of the same type with $w=A$. Hence
+the hypotheses of Lemma~\ref{lem:extract} hold with $c_0=\tfrac2{11}$, $\delta_0=1$, and $h(z)=G(1;z)/\Gamma(1+z)=\lambda_b(z)$ is entire. For
+$\Omega$ take $A=q_0-\delta$, $a_z(n)=z^{\Omega(n)}\fS_b(n)$ and $c_0\in(0,\tfrac2{11}]$ so small that $q_0^{1-c_0}\ge q_0-\delta/2$. Then
+$|zp^{-s}|\le(q_0-\delta)/(q_0-\delta/2)<1$ for all primes $p\nmid b$, $|z|\le A$ and $\sigma\ge1-c_0$, and the same argument applies to
 \[
-G(s;z)=2C_2\,(1-2^{-s})^{z}\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr)(1-p^{-s})^{z},
+G(s;z)=\prod_{p\mid b}\iota_p\,(1-p^{-s})^{z}\ \prod_{p\nmid b}\Bigl(\kappa_p+\iota_p\,\frac{z\,p^{-s}}{1-z\,p^{-s}}\Bigr)(1-p^{-s})^{z},
 \]
-with majorant $b_n=A^{\Omega(n)}\fS(n)\one_{2\nmid n}$ and $h=\lambda_\Omega$, which is holomorphic for $|z|<3$. This gives \eqref{eq:SD}.
-The estimate \eqref{eq:Mlower} follows by subtracting \eqref{eq:SD} at $x$ from the same formula at $2x$, because $\lambda$ and $\lambda_\Omega$ are
-positive and continuous on $[0,C]$ and $[0,3-\delta]$. Finally \eqref{eq:SDz} is Lemma~\ref{lem:SD} for a single $z$.
+with majorant $b_n=A^{\Omega(n)}\fS_b(n)$ and $h=\lambda_{b,\Omega}$, which is holomorphic for $|z|<q_0$. This gives \eqref{eq:SD}.
+The estimate \eqref{eq:Mlower} follows by subtracting \eqref{eq:SD} at $x$ from the same formula at $2x$, because $\lambda_b$ and $\lambda_{b,\Omega}$ are
+positive and continuous on $(0,C]$ and $(0,q_0-\delta]$; when $b$ is even they are also positive at $0$, and \eqref{eq:Mlower} then holds for $1\le k\le C\lt$. Finally \eqref{eq:SDz} is Lemma~\ref{lem:SD} for a single $z$.
 \end{proof}
 
 \subsection{Proof of Theorem \ref{thm:tv}}
-Let $A=2$, $K=K_0(14)$ and $|g|\le1$. Apply Lemma~\ref{lem:partition} with $\Phi(u)=g(\omega(u),\Omega(u))$. By Lemma~\ref{lem:bvG} and
+Let $A=2$, $K=K_0(14)$ and $|g|\le1$. Apply Lemma~\ref{lem:partition} with $\Phi(u)=g(\omega(u),\Omega(u))$. By Lemma~\ref{lem:bvG} (applied to $\widetilde{G_T}$) and
 Proposition~\ref{prop:transfer}, for each of the $\binom NK$ sets $T$,
 \[
-\sum_{x<p\le2x}\log p\ G_T(p+2)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}G_T(u)\fS(u)+O_N(xL^{-2}),
+\sum_{x<p\le2x}\log p\ G_T(p+b)=\sum_{\substack{x<u\le2x}}G_T(u)\fS_b(u)+O_N(xL^{-2}),
 \]
 uniformly in $g$. Summing over $T$ and using Lemma~\ref{lem:partition} (the integers that are not clean contribute $O(xL^{K+1}\exp(-L^{0.1}))$ to
 either side),
 \[
-\sum_{x<p\le2x}\log p\ g(\omega,\Omega)(p+2)\,\one_{p+2\ \mathrm{covered}}=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}g(\omega,\Omega)(u)\,\one_{u\ \mathrm{covered}}\,\fS(u)+O_N(xL^{-2}).
+\sum_{x<p\le2x}\log p\ g(\omega,\Omega)(p+b)\,\one_{p+b\ \mathrm{covered}}=\sum_{\substack{x<u\le2x}}g(\omega,\Omega)(u)\,\one_{u\ \mathrm{covered}}\,\fS_b(u)+O_N(xL^{-2}).
 \]
 By the second part of Lemma~\ref{lem:model} applied to the sets $E_{T'}$, and \eqref{eq:ET}, the integers that are not covered contribute
 $\ll\binom{N}{K-1}2^{-(N-K+1)}x$ to each side. Hence
 \[
-\limsup_{x\to\infty}\ \frac1x\ \sup_{|g|\le1}\Bigl|\sum_{x<p\le2x}\log p\ g(\omega,\Omega)(p+2)-\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}g(\omega,\Omega)(u)\fS(u)\Bigr|\ll_K\binom{N}{K-1}2^{-N},
+\limsup_{x\to\infty}\ \frac1x\ \sup_{|g|\le1}\Bigl|\sum_{x<p\le2x}\log p\ g(\omega,\Omega)(p+b)-\sum_{\substack{x<u\le2x}}g(\omega,\Omega)(u)\fS_b(u)\Bigr|\ll_K\binom{N}{K-1}2^{-N},
 \]
 and letting $N\to\infty$ proves the theorem. \qed
 
 \subsection{The weighted local laws}
 \begin{proposition}\label{prop:local}
 Assume Hypothesis~H. Let $0<\eps<C$ and $0<\delta<1$. As $x\to\infty$, $P_k(x)=(1+o(1))M_k(x)$ uniformly for
-$\eps\lt\le k\le C\lt$, and $P^{\Omega}_k(x)=(1+o(1))M^{\Omega}_k(x)$ uniformly for $\eps\lt\le k\le(3-\delta)\lt$.
+$\eps\lt\le k\le C\lt$, and $P^{\Omega}_k(x)=(1+o(1))M^{\Omega}_k(x)$ uniformly for $\eps\lt\le k\le(q_0-\delta)\lt$.
 \end{proposition}
 \begin{proof}
-Let $A_1$ be as in \eqref{eq:Mlower}, $A=A_1+1$ and $K=K_0(2A+10)$. Apply Lemma~\ref{lem:partition} with $\Phi=\one_{\omega(\cdot)=k}$ (that is, $g(a,b)=\one_{a=k}$). Exactly as in the proof
+Let $A_1$ be as in \eqref{eq:Mlower}, $A=A_1+1$ and $K=K_0(2A+10)$. Apply Lemma~\ref{lem:partition} with $\Phi=\one_{\omega(\cdot)=k}$ (that is, $g(i,j)=\one_{i=k}$). Exactly as in the proof
 of Theorem~\ref{thm:tv},
 \[
-P_k(x)=M_k(x)-\!\!\sum_{\substack{x<u\le2x,\ u\ \mathrm{odd}\\ \omega(u)=k,\ u\ \mathrm{not\ covered}}}\!\!\fS(u)+\!\!\sum_{\substack{x<p\le2x\\ \omega(p+2)=k,\ p+2\ \mathrm{not\ covered}}}\!\!\log p\ +O_N(xL^{-A}),
+P_k(x)=M_k(x)-\!\!\sum_{\substack{x<u\le2x\\ \omega(u)=k,\ u\ \mathrm{not\ covered}}}\!\!\fS_b(u)+\!\!\sum_{\substack{x<p\le2x\\ \omega(p+b)=k,\ p+b\ \mathrm{not\ covered}}}\!\!\log p\ +O_N(xL^{-A}),
 \]
-uniformly in $k$. By Lemmas~\ref{lem:ford} and~\ref{lem:model} applied to the sets $E_{T'}$, and \eqref{eq:ET}, each of the two sums over integers that are not
+uniformly in $k$. By Lemmas~\ref{lem:ford} and~\ref{lem:model} applied to the sets $E_{T'}$, and \eqref{eq:ET} (the last factor in Lemma~\ref{lem:ford} is at most $1+2C$,
+since $E_{T'}(x)\ge\tfrac12\lt$ for large $x$), each of the two sums over integers that are not
 covered is
 \[
 \ll_C\binom{N}{K-1}\,\frac{x}{\log x}\cdot\frac{(\lt-D)^{k-1}}{(k-1)!},\qquad D=(N-K+1)\log2-O(1).
@@ -874,76 +952,77 @@ For $k-1\ge\tfrac12\eps\lt$ we have $(\lt-D)^{k-1}\le(\lt)^{k-1}e^{-\eps D/2}$. 
 \limsup_{x\to\infty}\ \sup_{\eps\lt\le k\le C\lt}\Bigl|\frac{P_k(x)}{M_k(x)}-1\Bigr|\ll_{C,K}\binom{N}{K-1}2^{-\eps N/2},
 \]
 and we let $N\to\infty$. For $\Omega$ the argument is identical, with $\Phi=\one_{\Omega(\cdot)=k}$ and Lemma~\ref{lem:U} in place of
-Lemmas~\ref{lem:ford} and~\ref{lem:model}; its hypothesis $k-1\le(3-\tfrac\delta2)(E_{T'}(x)+c_0)$ holds for large $x$ when $k\le(3-\delta)\lt$.
+Lemmas~\ref{lem:ford} and~\ref{lem:model}; its hypothesis $k-1\le(q_0-\tfrac\delta2)(E_{T'}(x)+c_0)$ holds for large $x$ when $k\le(q_0-\delta)\lt$.
 \end{proof}
 
 Note that the exponents of the bands are fixed before $x\to\infty$ for each $N$; no uniformity of Hypothesis~H in the
 configuration is needed.
 
 \begin{proof}[Proof of Theorems \ref{thm:omega} and \ref{thm:Omega}]
-Let $\Theta_k(t)=\sum_{p\le t}\log p\,\one_{\omega(p+2)=k}$. Applying Proposition~\ref{prop:local} on the dyadic intervals $(2^{-j-1}x,2^{-j}x]$ with
+Let $\Theta_k(t)=\sum_{p\le t}\log p\,\one_{\omega(p+b)=k}$. Applying Proposition~\ref{prop:local} on the dyadic intervals $(2^{-j-1}x,2^{-j}x]$ with
 $2^{j}\le L$ (for which $\log\log(2^{-j}x)=\lt+o(1)$), together with \eqref{eq:SD}, gives
-$\Theta_k(x)-\Theta_k(x/L)=(1+o(1))\lambda\bigl(\tfrac{k-1}{\lt}\bigr)\tfrac{x}{\log x}\tfrac{(\lt)^{k-1}}{(k-1)!}$, since $\lambda$ is
+$\Theta_k(x)-\Theta_k(x/L)=(1+o(1))\lambda_b\bigl(\tfrac{k-1}{\lt}\bigr)\tfrac{x}{\log x}\tfrac{(\lt)^{k-1}}{(k-1)!}$, since $\lambda_b$ is
 bounded away from $0$ on $[\eps/2,2C]$. On this range $\log p=(1+o(1))\log x$, and the primes $p\le x/L$ contribute a proportion
 $O(1/L)$ of the main term by Lemma~\ref{lem:ford}. Theorem~\ref{thm:Omega} is proved in the same way, using Lemma~\ref{lem:U} with $E$ the set of all primes
 for the range $p\le x/L$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary \ref{cor:means}]
-(iii) follows from Theorem~\ref{thm:tv} with $g(a,b)=z^{a}$ or $z^{b}$, and \eqref{eq:SDz}. For (i), let $z>0$, choose $C>e^{2}z$ and $\eps>0$
+(iii) follows from Theorem~\ref{thm:tv} with $g(i,j)=z^{i}$ or $z^{j}$, and \eqref{eq:SDz}. For (i), let $z>0$, choose $C>e^{2}z$ and $\eps>0$
 small. By Proposition~\ref{prop:local} and positivity, $\sum_kz^kP_k(x)$ and $\sum_kz^kM_k(x)$, restricted to $\eps\lt\le k\le C\lt$, are
-asymptotically equal. By Lemma~\ref{lem:ford} and the bound $\fS(u)\ll\lt$, both $P_k(x)$ and $M_k(x)$ are $\ll x(\lt)(\lt+c_0)^{k-1}/((k-1)!\log x)$ for all $k$.
+asymptotically equal. By Lemma~\ref{lem:ford} and the bound $\fS_b(u)\ll\lt$, both $P_k(x)$ and $M_k(x)$ are $\ll k\,x(\lt)(\lt+c_0)^{k-1}/((k-1)!\log x)$ for all $k$.
 Hence the terms with $k>C\lt$ contribute $\ll xL^{-C+o(1)}$, and those with $k<\eps\lt$ contribute $\ll xL^{-1+\eps\log(ez/\eps)+o(1)}$, to be
 compared with the total $\asymp xL^{z-1}$. Letting $\eps\to0$ and using \eqref{eq:SDz}, we obtain
-$\sum_{x<p\le2x}\log p\,z^{\omega(p+2)}\sim z\lambda(z)x(\log x)^{z-1}$, and (i) follows by partial summation. For (ii), let $0<z<3$ and fix $\delta\in(0,3-z)$ and $w>1$ with $zw<3$ and $z(w-1)<(3-\delta)\log w$; this is possible because
-$\log w/(w-1)\to1$ as $w\to1^{+}$. On the range $\eps\lt\le k\le(3-\delta)\lt$ we use Proposition~\ref{prop:local} as before. For $k<\eps\lt$,
+$\sum_{x<p\le2x}\log p\,z^{\omega(p+b)}\sim z\lambda_b(z)x(\log x)^{z-1}$, and (i) follows by partial summation. For (ii), let $0<z<q_0$ and fix $\delta\in(0,q_0-z)$ and $w>1$ with $zw<q_0$ and $z(w-1)<(q_0-\delta)\log w$; this is possible because
+$\log w/(w-1)\to1$ as $w\to1^{+}$. On the range $\eps\lt\le k\le(q_0-\delta)\lt$ we use Proposition~\ref{prop:local} as before. For $k<\eps\lt$,
 Lemma~\ref{lem:U} with $E$ the set of all primes gives the same bounds for $P^{\Omega}_k$ and $M^{\Omega}_k$ as in the case of $\omega$. For
-$k>K_1:=(3-\delta)\lt$ we have, by Lemma~\ref{lem:moment} and \eqref{eq:SDz},
+$k>K_1:=(q_0-\delta)\lt$ we have, by Lemma~\ref{lem:moment} and \eqref{eq:SDz},
 \[
-\sum_{k>K_1}z^{k}P^{\Omega}_k(x)\le w^{-K_1}\sum_{x<p\le2x}\log p\ (zw)^{\Omega(p+2)}\ll w^{-K_1}x(\log x)^{zw-1}=x(\log x)^{zw-1-(3-\delta)\log w},
+\sum_{k>K_1}z^{k}P^{\Omega}_k(x)\le w^{-K_1}\sum_{x<p\le2x}\log p\ (zw)^{\Omega(p+b)}\ll w^{-K_1}x(\log x)^{zw-1}=x(\log x)^{zw-1-(q_0-\delta)\log w},
 \]
 and the same bound for $\sum_{k>K_1}z^{k}M^{\Omega}_k(x)$; by the choice of $w$ this is $o(x(\log x)^{z-1})$. The conclusion follows as in
 case (i).
 \end{proof}
 
 \subsection{Proof of Corollary \ref{cor:ld}}
-Let $N_k=\#\{p\le x:\omega(p+2)=k\}$ and $t_k=(\lt)^{k-1}/(k-1)!$. By Theorem~\ref{thm:omega},
-$N_k=(1+o(1))\lambda\bigl(\tfrac{k-1}{\lt}\bigr)Xt_k$ uniformly for $\eps\lt\le k\le C\lt$, and by Lemma~\ref{lem:ford} with $E$ the set of all
-primes, $N_k\ll X(\lt+c_1)^{k-1}/(k-1)!$ for all $k\ge1$, with an absolute constant $c_1$.
+Let $N_k=\#\{p\le x:\omega(p+b)=k\}$ and $t_k=(\lt)^{k-1}/(k-1)!$. By Theorem~\ref{thm:omega},
+$N_k=(1+o(1))\lambda_b\bigl(\tfrac{k-1}{\lt}\bigr)Xt_k$ uniformly for $\eps\lt\le k\le C\lt$, and by Lemma~\ref{lem:ford} with $E$ the set of all
+primes, $N_k\ll X\bigl(1+\tfrac{k-1}{\lt}\bigr)(\lt+c_1)^{k-1}/(k-1)!$ for all $k\ge1$, with an absolute constant $c_1$.
 
 (i) Take $C=3\kappa$. For $j\ge0$ we have $t_{k_0+j}=r_jt_{k_0}$ with $r_j=\prod_{i=0}^{j-1}\lt/(k_0+i)\le\kappa^{-j}$, and $r_j\to\kappa^{-j}$
-for fixed $j$. Since $\lambda$ is continuous and bounded on $[0,C]$, dominated convergence gives
+for fixed $j$. Since $\lambda_b$ is continuous and bounded on $[0,C]$, dominated convergence gives
 \[
-\sum_{k_0\le k\le C\lt}N_k=(1+o(1))\,Xt_{k_0}\,\lambda(\kappa)\sum_{j\ge0}\kappa^{-j}.
+\sum_{k_0\le k\le C\lt}N_k=(1+o(1))\,Xt_{k_0}\,\lambda_b(\kappa)\sum_{j\ge0}\kappa^{-j}.
 \]
-For $k>C\lt$ the bound for $N_k$ decreases by a factor at most $\tfrac12$ from each $k$ to the next, so these $k$ contribute
-$\ll X(\lt+c_1)^{k_1-1}/(k_1-1)!$ with $k_1=\lfloor C\lt\rfloor+1$. The ratio of this to $Xt_{k_0}$ is at most
-$e^{c_1C}\prod_{i=k_0}^{k_1-1}\lt/i\le e^{c_1C}\kappa^{-(k_1-k_0)}\to0$.
+For $k>C\lt$ the bound for $N_k$ decreases by a factor at most $\tfrac12$ from each $k$ to the next (for large $x$), so these $k$ contribute
+$\ll(1+C)X(\lt+c_1)^{k_1-1}/(k_1-1)!$ with $k_1=\lfloor C\lt\rfloor+1$. The ratio of this to $Xt_{k_0}$ is at most
+$(1+C)e^{c_1C}\prod_{i=k_0}^{k_1-1}\lt/i\le(1+C)e^{c_1C}\kappa^{-(k_1-k_0)}\to0$.
 
 (ii) Take $\eps=\kappa/3$. Now $t_{k_0-j}=r_jt_{k_0}$ with $r_j=\prod_{i=1}^{j}(k_0-i)/\lt\le\kappa^{j}$ and $r_j\to\kappa^{j}$, so the range
-$\eps\lt\le k\le k_0$ contributes $(1+o(1))Xt_{k_0}\lambda(\kappa)/(1-\kappa)$. The bound for $N_k$ increases with $k$ for $k<\lt$, so
+$\eps\lt\le k\le k_0$ contributes $(1+o(1))Xt_{k_0}\lambda_b(\kappa)/(1-\kappa)$. The bound for $N_k$ increases with $k$ for $k<\lt$, and its factor $1+\tfrac{k-1}{\lt}$ is at most $2$ there, so
 the range $k<\eps\lt$ contributes $\ll\lt\cdot X(\lt+c_1)^{k_2-1}/(k_2-1)!$ with $k_2=\lceil\eps\lt\rceil$, and this is
 $\ll\lt\,\kappa^{k_0-k_2}\,Xt_{k_0}=o(Xt_{k_0})$.
 
 (iii) For $\Omega$ we use Theorem~\ref{thm:Omega}. In (ii) the range $k<\eps\lt$ is bounded by Lemma~\ref{lem:U} with $E$ the set of all
-primes. In (i) choose $\delta>0$ with $\kappa<3-2\delta$; the range $k_0\le k\le(3-\delta)\lt$ is treated as before, and by
-Lemma~\ref{lem:moment} with $y=3-\delta$,
+primes. In (i) choose $\delta>0$ with $\kappa<q_0-2\delta$; the range $k_0\le k\le(q_0-\delta)\lt$ is treated as before, and by
+Lemma~\ref{lem:moment} with $y=q_0-\delta$,
 \[
-\#\{p\le x:\ \Omega(p+2)>(3-\delta)\lt\}\le y^{-(3-\delta)\lt}\sum_{p\le x}y^{\Omega(p+2)}\ll x(\log x)^{-2+y-y\log y}.
+\#\{p\le x:\ \Omega(p+b)>(q_0-\delta)\lt\}\le y^{-(q_0-\delta)\lt}\sum_{p\le x}y^{\Omega(p+b)}\ll x(\log x)^{-2+y-y\log y}.
 \]
 Since $t\mapsto t-t\log t$ is decreasing for $t>1$ and $Xt_{k_0}=x(\log x)^{-2+\kappa-\kappa\log\kappa+o(1)}$ by Stirling's formula, this is
 $o(Xt_{k_0})$. \qed
 
 \section{Proof of Theorem \ref{thm:fixed}}
 
-Let $K_*=K_0(14)$, so that Proposition~\ref{prop:transfer} holds with $A=2$, fix a configuration of length $K_*$, and let $j=k-K_*-1\ge0$. Let
-$\mathcal S$ be the set of products of $j$ distinct odd primes, none of them marked and each at most $x^{1/(20(j+1))}$. Let
-$\gamma(h)=1$ if $h=s\ell$ with $s\in\mathcal S$ and $\ell>x^{1/2}$ prime, and $\gamma(h)=0$ otherwise. Then $G(u)\in\{0,1\}$, and
-$G(u)=1$ precisely when $u=as\ell$ with $a\in\cA$, $s\in\mathcal S$, $\ell>x^{1/2}$ prime; such $u$ are squarefree with exactly $k$ prime
-factors, and $t=as\le x^{0.1}$. For each $t$, the Bombieri--Vinogradov theorem for primes in intervals of length $\asymp x/t$ and moduli
-up to $x^{0.41}$ shows, after summation over $t$, that $G$ satisfies $\mathrm{BV}$. Proposition~\ref{prop:transfer} and $\fS\ge2C_2$ give
+Let $K_*=K_0(14)$, so that Proposition~\ref{prop:transfer} holds with $A=2$, fix a configuration of length $K_*$, and let $j=k-K_*-e_b\ge0$. Put
+$t_b=1$ if $b$ is even and $t_b=2$ if $b$ is odd. Let
+$\mathcal S$ be the set of products of $j$ distinct primes, none of them marked or dividing $2b$, and each at most $x^{1/(20(j+1))}$. Let
+$\gamma(h)=1$ if $h=t_bs\ell$ with $s\in\mathcal S$ and $\ell>x^{1/2}$ prime, and $\gamma(h)=0$ otherwise. Then $G(u)\in\{0,1\}$, and
+$G(u)=1$ precisely when $u=t_bas\ell$ with $a\in\cA$, $s\in\mathcal S$, $\ell>x^{1/2}$ prime; such $u$ are squarefree with exactly $k$ prime
+factors, they are coprime to $b$, the product $ub$ is even, and $t=t_bas\le x^{0.1}$. In particular $\widetilde G=G$ and $\fS_b(u)\ge2C_2$ whenever $G(u)=1$. For each $t$, the Bombieri--Vinogradov theorem for primes in intervals of length $\asymp x/t$ and moduli
+up to $x^{0.41}$ shows, after summation over $t$, that $G$ satisfies $\mathrm{BV}$. Proposition~\ref{prop:transfer} gives
 \[
-\sum_{\substack{x<p\le2x\\ G(p+2)=1}}\log p\ \ge\ 2C_2\,\#\{x<u\le2x:\ G(u)=1\}-O(xL^{-2})\ \gg\ \frac{x}{L}\sum_{a\in\cA}\frac1a\sum_{s\in\mathcal S}\frac1s-O(xL^{-2}),
+\sum_{\substack{x<p\le2x\\ G(p+b)=1}}\log p\ \ge\ 2C_2\,\#\{x<u\le2x:\ G(u)=1\}-O(xL^{-2})\ \gg\ \frac{x}{L}\sum_{a\in\cA}\frac1a\sum_{s\in\mathcal S}\frac1s-O(xL^{-2}),
 \]
 by the prime number theorem for each $t$. Here $\sum_{a\in\cA}1/a\gg_{K_*}1$, and $\sum_{s\in\mathcal S}1/s\gg_j(\lt)^{j}$ because the sum of
 the reciprocals of the admissible primes is $\lt-O_{j,K_*}(1)$. Dividing by $\log(2x)$ and summing over dyadic intervals proves the
@@ -952,28 +1031,32 @@ theorem. \qed
 \section{Proof of Theorem \ref{thm:cofactor}}
 
 \begin{lemma}\label{lem:Smean}
-\textup{(a)} For $y\ge1$, $S(y):=\sum_{m\le y,\ m\ \mathrm{odd}}\fS(m)=y+O(y^{1/2})$.
+\textup{(a)} For $y\ge1$, $S(y):=\sum_{m\le y}\fS_b(m)=y+O(y^{1/2})$.
 
 \noindent\textup{(b)} Uniformly for $2\le D\le x^{1/3}$,
 \[
-M(x;D):=\sum_{\substack{x<u\le2x,\ u\ \mathrm{odd}\\ P^+(u)\ge x/D}}\fS(u)=x\log\frac{L}{L-\log D}+O\Bigl(\frac xL\Bigr).
+M(x;D):=\sum_{\substack{x<u\le2x\\ P^+(u)\ge x/D}}\fS_b(u)=x\log\frac{L}{L-\log D}+O\Bigl(\frac xL\Bigr).
 \]
 \end{lemma}
 \begin{proof}
-(a) Let $f(m)=\prod_{p\mid m}\tfrac{p-1}{p-2}$ for odd $m$ and $f(m)=0$ for even $m$. Its Dirichlet series is
-$\zeta(s)(1-2^{-s})\prod_{p>2}\bigl(1+\tfrac{p^{-s}}{p-2}\bigr)$, so $f=1*g$ with $g$ multiplicative, $g(2)=-1$, $g(p)=1/(p-2)$ for $p>2$ and
-$g(p^{j})=0$ for $j\ge2$. Since $\sum_d|g(d)|d^{-1/2}<\infty$, we get $\sum_{m\le y}f(m)=y\sum_dg(d)/d+O(y^{1/2})$, and
-$\sum_dg(d)/d=\tfrac12\prod_{p>2}\bigl(1+\tfrac1{p(p-2)}\bigr)=1/(2C_2)$ because $1+\tfrac1{p(p-2)}=\tfrac{(p-1)^2}{p(p-2)}$. Finally $\fS(m)=2C_2f(m)$.
+(a) By the Euler product of Section~6 with $z=1$, $\sum_m\fS_b(m)m^{-s}=\zeta(s)H_b(s)$ with
+\[
+H_b(s)=\prod_{p\mid b}\iota_p\,(1-p^{-s})\ \prod_{p\nmid b}\bigl(\kappa_p+(\iota_p-\kappa_p)\,p^{-s}\bigr),\qquad \iota_p-\kappa_p=\frac{p}{(p-1)^2}.
+\]
+For odd $p\nmid b$ the factor is $\kappa_p\bigl(1+\tfrac{p^{-s}}{p-2}\bigr)$, and if $2\nmid b$ the factor at $2$ is $2^{1-s}$. Hence
+$H_b(s)=\sum_dg_b(d)d^{-s}$ with $\sum_d|g_b(d)|d^{-1/2}<\infty$, and $\fS_b=1*g_b$. Therefore
+$\sum_{m\le y}\fS_b(m)=yH_b(1)+O(y^{1/2})$, and $H_b(1)=1$: the factor at $p\mid b$ is $\iota_p(1-\tfrac1p)=1$, and the factor at $p\nmid b$ is
+$\kappa_p+\tfrac1{(p-1)^2}=1$.
 
-(b) An integer $u$ counted in $M(x;D)$ is uniquely $u=mq$ with $q=P^+(u)\ge x/D\ge x^{2/3}$ and $m=u/q\le2D<q$, and
-$\fS(u)=\fS(m)\bigl(1+\tfrac1{q-2}\bigr)$. If $m\le D$, every prime $q\in(x/m,2x/m]$ is admissible, and their number is
+(b) Let $x$ be so large that $x^{2/3}>|b|$. An integer $u$ counted in $M(x;D)$ is uniquely $u=mq$ with $q=P^+(u)\ge x/D\ge x^{2/3}$ and $m=u/q\le2D<q$, and
+$\fS_b(u)=\fS_b(m)\,\iota_q/\kappa_q=\fS_b(m)\bigl(1+\tfrac1{q-2}\bigr)$. If $m\le D$, every prime $q\in(x/m,2x/m]$ is admissible, and their number is
 $\tfrac{x}{m(L-\log m)}+O\bigl(\tfrac{x}{mL^{2}}\bigr)$ by the prime number theorem. If $D<m\le2D$ the number of admissible $q$ is at most
 this, and $m>2D$ does not occur. Let $w(t)=1/(t(L-\log t))$, so that $|w'(t)|\ll t^{-2}L^{-1}$ for $1\le t\le x^{1/3}$. By (a) and partial
 summation,
 \[
-\sum_{\substack{m\le D\\ m\ \mathrm{odd}}}\fS(m)\,w(m)=\int_1^{D}w(t)\,dt+O\Bigl(\frac1L\Bigr)=\log\frac{L}{L-\log D}+O\Bigl(\frac1L\Bigr),
+\sum_{\substack{m\le D}}\fS_b(m)\,w(m)=\int_1^{D}w(t)\,dt+O\Bigl(\frac1L\Bigr)=\log\frac{L}{L-\log D}+O\Bigl(\frac1L\Bigr),
 \]
-while $\sum_{m\le D}\fS(m)/m\ll\log D\le L$ and $\sum_{D<m\le2D}\fS(m)/m\le(S(2D)-S(D))/D\ll1$.
+while $\sum_{m\le D}\fS_b(m)/m\ll\log D\le L$ and $\sum_{D<m\le2D}\fS_b(m)/m\le(S(2D)-S(D))/D\ll1$.
 \end{proof}
 
 Note that $\log\tfrac{L}{L-\log D}\ge\tfrac{\log D}{L}$, so that $M(x;D)=(1+O(1/\log D))\,x\log\tfrac{L}{L-\log D}$.
@@ -982,19 +1065,19 @@ Note that $\log\tfrac{L}{L-\log D}\ge\tfrac{\log D}{L}$, so that $M(x;D)=(1+O(1/
 Fix $N\ge K\ge1$, $\theta_0\in(\tfrac1{10},\tfrac15]$ and a configuration of length $N$ with all exponents smaller than $\theta_0$. For large $x$ and
 all $y\ge\exp(L^{\theta_0})$,
 \[
-\sum_{\substack{m\le y,\ m\ \mathrm{odd}\\ |\hits(m)|\le K-1}}\Bigl(\frac1{\varphi(m)}+\frac{\fS(m)}{m}\Bigr)\ \ll\ \binom{N}{K-1}2^{-(N-K+1)}\log y,
+\sum_{\substack{m\le y\\ |\hits(m)|\le K-1}}\Bigl(\frac1{\varphi(m)}+\frac{\fS_b(m)}{m}\Bigr)\ \ll\ \binom{N}{K-1}2^{-(N-K+1)}\log y,
 \]
-with an absolute implied constant.
+with an implied constant depending only on $b$.
 \end{lemma}
 \begin{proof}
 If $|\hits(m)|\le K-1$, there is a set $S$ of $N-K+1$ bands none of which contains a prime factor of $m$. For a fixed $S$, the sum of
-$1/\varphi(m)$ over odd $m\le y$ coprime to the primes of these bands is at most
+$1/\varphi(m)$ over the $m\le y$ coprime to the primes of these bands is at most
 \[
-\prod_{2<p\le y}\Bigl(1+\frac{p}{(p-1)^{2}}\Bigr)\ \prod_{i\in S}\ \prod_{p\in\cP_i}\Bigl(1+\frac{p}{(p-1)^{2}}\Bigr)^{-1},
+\prod_{p\le y}\Bigl(1+\frac{p}{(p-1)^{2}}\Bigr)\ \prod_{i\in S}\ \prod_{p\in\cP_i}\Bigl(1+\frac{p}{(p-1)^{2}}\Bigr)^{-1},
 \]
 since all marked primes are at most $y$. The first product is $\ll\log y$, and for each band
 $\prod_{p\in\cP_i}\bigl(1+\tfrac{p}{(p-1)^2}\bigr)^{-1}\le\prod_{p\in\cP_i}\bigl(1+\tfrac1p\bigr)^{-1}\le\exp\bigl(-\sum_{p\in\cP_i}\tfrac1p+\sum_{p\in\cP_i}\tfrac1{2p^{2}}\bigr)=\tfrac12+o(1)$.
-There are $\binom{N}{K-1}$ sets $S$. For $\fS(m)/m$ the same argument applies with $1+\tfrac1{p-2}$ in place of $1+\tfrac{p}{(p-1)^2}$.
+There are $\binom{N}{K-1}$ sets $S$. For $\fS_b(m)/m$ the same argument applies, because $\fS_b(m)\le c_b\prod_{p\mid m,\,p>2}\bigl(1+\tfrac1{p-2}\bigr)$ by \eqref{eq:Sexp}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cofactor}]
@@ -1002,201 +1085,36 @@ Let $\theta_0=\min(\theta,\tfrac15)$, $A=1$ and $K=K_0(12)$. Fix $N\ge K$ and a 
 $(\tfrac1{10},\theta_0)$. Let $\exp(L^{\theta})\le D\le x^{1/3}$, $Q=x/D$ and $\Phi(u)=\one_{P^+(u)\ge Q}$. Since $Q\ge x^{2/3}$ exceeds every marked
 prime, Proposition~\ref{prop:covered} applies and gives
 \[
-\sum_{x<p\le2x}\log p\ \Phi(p+2)\,\one_{p+2\ \mathrm{covered}}=\sum_{\substack{x<u\le2x\\ u\ \mathrm{odd}}}\Phi(u)\,\one_{u\ \mathrm{covered}}\,\fS(u)+O_N\bigl(xL^{-1}\bigr),
+\sum_{x<p\le2x}\log p\ \Phi(p+b)\,\one_{p+b\ \mathrm{covered}}=\sum_{\substack{x<u\le2x}}\Phi(u)\,\one_{u\ \mathrm{covered}}\,\fS_b(u)+O_N\bigl(xL^{-1}\bigr),
 \]
-uniformly in $D$. If $\Phi(u)=1$ and $u\le2x+2$, then $u=mq$ with $q\ge Q$ prime and $m\le3D$, and $\hits(u)=\hits(m)$ because $q$ is not
-marked. Hence the primes $p$ with $\Phi(p+2)=1$ and $p+2$ not covered contribute to the left-hand side at most
+uniformly in $D$. If $\Phi(u)=1$ and $u\le2x+|b|$, then $u=mq$ with $q\ge Q$ prime and $m\le3D$, and $\hits(u)=\hits(m)$ because $q$ is not
+marked. Hence the primes $p$ with $\Phi(p+b)=1$ and $p+b$ not covered contribute to the left-hand side at most
 \begin{multline*}
-(L+1)\sum_{\substack{m\le3D,\ m\ \mathrm{odd}\\ |\hits(m)|\le K-1}}\#\Bigl\{q\le\frac{2x+2}{m}:\ q\ \text{and}\ mq-2\ \text{prime}\Bigr\}\\
-\ll\ \frac xL\sum_{\substack{m\le3D,\ m\ \mathrm{odd}\\ |\hits(m)|\le K-1}}\frac1{\varphi(m)}\ \ll\ \eps_N\,x\,\frac{\log D}{L},
+(L+1)\sum_{\substack{m\le3D\\ |\hits(m)|\le K-1}}\#\Bigl\{q\le\frac{2x+|b|}{m}:\ q\ \text{and}\ mq-b\ \text{prime}\Bigr\}\\
+\ll\ \frac xL\sum_{\substack{m\le3D\\ |\hits(m)|\le K-1}}\frac1{\varphi(m)}\ \ll\ \eps_N\,x\,\frac{\log D}{L},
 \end{multline*}
 where $\eps_N=\binom{N}{K-1}2^{-(N-K+1)}$; we used the upper bound sieve \cite[Corollary~2.4.1]{HR} as in the proof of Lemma~\ref{lem:U},
 uniformly in $m$, and Lemma~\ref{lem:uncovcof} with $y=3D$. On the other side, the integers $u$ with $\Phi(u)=1$ that are not covered
-contribute at most $\sum_m2\,\fS(m)\,\pi(2x/m)\ll\eps_N\,x\log D/L$, the sum being over the same $m$. Together with
+contribute at most $\sum_m2\,\fS_b(m)\,\pi(2x/m)\ll\eps_N\,x\log D/L$, the sum being over the same $m$. Together with
 Lemma~\ref{lem:Smean}(b),
 \[
-\Bigl|\sum_{x<p\le2x}\log p\ \one_{P^+(p+2)\ge x/D}-x\log\frac{L}{L-\log D}\Bigr|\le C_N\frac xL+C\,\eps_N\,x\,\frac{\log D}{L},
+\Bigl|\sum_{x<p\le2x}\log p\ \one_{P^+(p+b)\ge x/D}-x\log\frac{L}{L-\log D}\Bigr|\le C_N\frac xL+C\,\eps_N\,x\,\frac{\log D}{L},
 \]
-with $C$ absolute. Dividing by $x\log\tfrac{L}{L-\log D}\ge x\log D/L$, the right-hand side becomes at most $C_NL^{-\theta}+C\eps_N$.
+with $C$ depending only on $b$. Dividing by $x\log\tfrac{L}{L-\log D}\ge x\log D/L$, the right-hand side becomes at most $C_NL^{-\theta}+C\eps_N$.
 Letting $x\to\infty$ and then $N\to\infty$ proves the first formula.
 
-For the second, note that $\log p=L+O(1)$ for $x<p\le2x$, and that for $u=p+2\in(x,2x+2]$ with cofactor $m$,
+For the second, note that $\log p=L+O(1)$ for $x<p\le2x$, and that for $u=p+b\in(x+b,2x+b]$ with cofactor $m$ and large $x$,
 \[
-P^+(u)\ge\frac{3x}{D}\ \Longrightarrow\ m\le D\ \Longrightarrow\ P^+(u)\ge\frac xD.
+P^+(u)\ge\frac{3x}{D}\ \Longrightarrow\ m\le D\ \Longrightarrow\ P^+(u)>\frac xD-1.
 \]
-Apply the first formula with $D/3$ and with $D$ (and with $\tfrac12(\theta+\tfrac1{10})$ in place of $\theta$). The two main terms differ by
+Apply the first formula with $D/3$ and with $D$ (and with $\tfrac12(\theta+\tfrac1{10})$ in place of $\theta$). The primes $p\in(x,2x]$ for which
+$P^+(p+b)$ lies in $(x/D-1,x/D)$ number $O(D)$, since there is at most one prime in that interval. The two main terms differ by
 $x\log\tfrac{L-\log D+\log3}{L-\log D}\ll x/L=o(x\log D/L)$.
 \end{proof}
 
-\section{The shift \texorpdfstring{$-1$}{-1}}\label{sec:minus}
-
-The arguments of this note use the shift $2$ in three places only: in Hypothesis~H, in the residue classes of the Type~I sums, and
-in the parity of the integers of the model. In this section we record the statements for $p-1$ and the changes in the proofs. Since
-$p-1$ is even, the model consists of the \emph{even} integers $u$, with the same weight
-$\fS(u)=2C_2\prod_{p\mid u,\,p>2}\tfrac{p-1}{p-2}$; now $\fS(u)/\log u$ is the Hardy--Littlewood prediction for the probability that
-$u+1$ is prime, and the mean value of $\fS$ over the even integers is $2$. Define
-\[
-\lambda_{-}(z)=z\,\lambda(z),\qquad \lambda_{-,\Omega}(z)=\frac{z}{2-z}\,\lambda_\Omega(z)\quad(0\le z<2),
-\]
-so that $\lambda_-(1)=\lambda_{-,\Omega}(1)=1$ and $\lambda_-(0)=\lambda_{-,\Omega}(0)=0$; the latter reflects the fact that $\omega(p-1)=1$
-only if $p-1$ is a power of $2$.
-
-\begin{hypHm}
-The statement of Hypothesis~H with the condition $mn+2=ah$ replaced by $mn-1=ah$, and with the range $|v|\le x$ replaced by
-$|v|\le L^{C}$ for an arbitrary fixed $C>0$ (the implied constant may then depend on $C$).
-\end{hypHm}
-
-\begin{remark}[Status of Hypothesis~H$_-$]\label{rem:Hminus}
-We have not found Hypothesis~H$_-$ stated in the literature in this form. The Type~II estimate of \cite[Theorem~3.1]{OAI} is the
-statement for the shift $-1$ in which $\mu(m)R_Z(m)m^{iv}$ is replaced by
-$m^{iv}\bigl(\one_{m\ \mathrm{prime}}-\one_{R_Z(m)=1}/(V(Z)\log m)\bigr)$, where $V(Z)=\prod_{p\le Z}(1-1/p)$. Its proof consists of two parts. The first
-\cite[Proposition~4.1]{OAI} bounds the difference between the expanded square and a major arc model. It rests on a moment bound for
-an operator whose definition does not involve the coefficients; the coefficients enter through the norms and the suprema of two
-end point vectors, through divisor moments, and through the fact that they are supported on $Z$-sifted integers. As written, that
-argument therefore applies to arbitrary coefficients of modulus at most $L^{C}$ supported on $Z$-sifted integers of the two dyadic
-ranges; this is the generality in which the corresponding statement for the shift $2$ is formulated in \cite[Proposition~4.2]{LWW}. The second
-part \cite[Proposition~5.1]{OAI} bounds the major arc model, and uses the first coefficient sequence only through its size and
-support and through the bound of \cite[Lemma~5.2]{OAI} for its twists by characters of modulus at most a power of $L$ and by
-$m^{it}$; for $\mu(m)R_Z(m)$ that bound is \cite[Proposition~2.2]{LWW}, which does not involve the shift. Thus Hypothesis~H$_-$ follows
-from the proofs in \cite{OAI} combined with \cite[Proposition~2.2]{LWW}. We have read the relevant parts of \cite{OAI} to check this
-dependence on the coefficients, but we have not verified the proofs of \cite{OAI}, which is an unrefereed manuscript.
-\end{remark}
-
-\begin{theorem}\label{thm:minus}
-Assume Hypothesis~H$_-$. Let $0<\eps<C$ be fixed, and put $X=x/\log^{2}x$.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
-\item Uniformly for integers $k$ with $\eps\lt\le k\le C\lt$,
-\[
-\#\{p\le x:\ \omega(p-1)=k\}=(1+o(1))\,\lambda_-\Bigl(\frac{k-1}{\lt}\Bigr)X\,\frac{(\lt)^{k-1}}{(k-1)!}.
-\]
-\item If $\eps<1$, then uniformly for integers $k$ with $\eps\lt\le k\le(2-\eps)\lt$,
-\[
-\#\{p\le x:\ \Omega(p-1)=k\}=(1+o(1))\,\lambda_{-,\Omega}\Bigl(\frac{k-1}{\lt}\Bigr)X\,\frac{(\lt)^{k-1}}{(k-1)!}.
-\]
-\item As $x\to\infty$,
-\[
-\sup_{|g|\le1}\ \Bigl|\sum_{x<p\le2x}\!\log p\ g\bigl(\omega(p-1),\Omega(p-1)\bigr)-\!\!\sum_{\substack{x<u\le2x\\ u\ \mathrm{even}}}\!g\bigl(\omega(u),\Omega(u)\bigr)\fS(u)\Bigr|=o(x).
-\]
-\item For fixed real $z>0$, $\sum_{p\le x}z^{\omega(p-1)}\sim z\lambda_-(z)\,x(\log x)^{z-2}$; for fixed real $z\in(0,2)$,
-$\sum_{p\le x}z^{\Omega(p-1)}\sim z\lambda_{-,\Omega}(z)\,x(\log x)^{z-2}$; and for fixed complex $z$ with $|z|\le1$, $z\ne1$, both sums are
-$o(\pi(x))$.
-\item The formulas of Corollary~\ref{cor:ld} hold for $\omega(p-1)$ with $\lambda_-$ in place of $\lambda$, and for $\Omega(p-1)$ with
-$\lambda_{-,\Omega}$, in part \textup{(i)} for $1<\kappa<2$ and in part \textup{(ii)} for $0<\kappa<1$.
-\item Let $\tfrac1{10}<\theta<1$ be fixed. Uniformly for $\exp(L^{\theta})\le D\le x^{1/3}$,
-\[
-\#\{x<p\le2x:\ p-1=mq\ \text{with}\ q\ \text{prime and}\ m\le D\}=(1+o(1))\,\frac{x}{L}\log\frac{L}{L-\log D}.
-\]
-\end{enumerate}
-\end{theorem}
-
-The upper limit $2\lt$ in (ii) is the one familiar from the integers: beyond it, integers divisible by a high power of $2$
-dominate. By (i), the number of primes $p\le x$ with $\omega(p-1)=k$ is about $(k-1)/\lt$ times the number of those with $\omega(p+2)=k$.
-For $z=2$, part (iv) gives $\sum_{p\le x}2^{\omega(p-1)}\sim x$, in agreement with what one obtains from $2^{\omega(n)}=\sum_{d\mid n}\mu(d)^{2}$ and
-$\sum_{d\le y}\mu(d)^{2}/\varphi(d)\sim\log y$. In (vi) the cofactor $m$ is even, its smallest value $m=2$ corresponds to the primes $p=2q+1$, and, as in
-Theorem~\ref{thm:cofactor}, nothing is asserted about an individual $m$.
-
-\subsection{The transfer}
-For $G:\N\to\C$ put $G^{\mathrm e}(u)=G(u)\one_{2\mid u}$.
-
-\begin{proposition}\label{prop:transfer-minus}
-Assume Hypothesis~H$_-$. Let $A$, $K$, $\mathbf a$, $\gamma$ and $G$ be as in Proposition~\ref{prop:transfer}. If $G^{\mathrm e}$ satisfies
-$\mathrm{BV}$, then
-\[
-\sum_{x<p\le2x}\log p\ G(p-1)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{even}}}G(u)\,\fS(u)+O_{A,\mathbf a}\bigl(xL^{-A}\bigr).
-\]
-\end{proposition}
-\begin{proof}
-We apply \eqref{eq:vaughan} with $F(n)=G(n-1)$. The proof of Lemma~\ref{lem:typeII} applies with $mn-1=ah$ in place of $mn+2=ah$ and gives
-$T_3(F)\ll xL^{-A}$; the frequencies $v$ that occur there satisfy $|v|\le L^{2B}$.
-
-In $T_1$ and $T_2$ the inner variable $k$ is $Z$-sifted, hence odd, and for odd $k$ we have $R_Z(k)=\sum_{r\mid(k,P_Z)}\mu(r)$. Step~1 of the
-proof of Proposition~\ref{prop:typeI} is unchanged. In Step~2 let $q$ be $Z$-sifted and $r\mid P_Z$, write $k=rj$ and $u=qrj-1$. Since $qr$
-is odd, $j$ is odd if and only if $u$ is even, so the conditions on $j$ are equivalent to
-\[
-u\equiv-1\pmod{qr}\qquad\text{and}\qquad 2\mid u.
-\]
-(For the shift $2$ these two conditions were combined into one reduced residue class modulo $2qr$; here the class of $qr-1$ modulo
-$2qr$ is not reduced.) The modulus $qr\le x^{0.41}$ determines the pair $(q,r)$, the class $-1$ is reduced, and
-$\varphi(qr)=\varphi(q)\varphi(r)$. Applying \eqref{eq:BV} to $G^{\mathrm e}$ gives, with the same $v(u)$, $A_1(u)$, $A_2(u)$ as before except that
-$\log\tfrac{u-2}{d}$ is replaced by $\log\tfrac{u+1}{d}$,
-\[
-T_i(F)=\sum_{\substack{x-1<u\le2x-1\\ u\ \mathrm{even}}}G(u)\,A_i(u)\,v(u)+O(xL^{-A})\qquad(i=1,2).
-\]
-Steps~3 and~4 and Lemma~\ref{lem:E} hold for all $u\le3x$, with the same proofs. In Step~5 the prime $2$ contributes the factor
-$(1-\tfrac12)^{-1}=2$ of $C(u)$, as before, and the odd primes contribute as before, so $v_\infty(u)C(u)=\fS(u)$ for even $u$. The
-proposition follows as in the proof of Proposition~\ref{prop:transfer}.
-\end{proof}
-
-The functions to which the transfer is applied remain in the classes covered by Lemmas~\ref{lem:bv}--\ref{lem:bvA} after multiplication by $\one_{2\mid u}$,
-because the marked primes and the large primes are odd: in Lemma~\ref{lem:bv} one has $F_\Psi\cdot\one_{2\mid\cdot}=F_{\Psi'}$ with
-$\Psi'=\Psi\cdot\one_{2\mid\cdot}$, hence $G^{\flat}\cdot\one_{2\mid\cdot}$ satisfies $\mathrm{BV}$ in Lemma~\ref{lem:bvG}; and in
-Lemma~\ref{lem:bvA}, $(\one_{\cA}*\gamma)\cdot\one_{2\mid\cdot}=\one_{\cA}*(\gamma\cdot\one_{2\mid\cdot})$. Lemma~\ref{lem:partition} does not involve the shift. Consequently
-Proposition~\ref{prop:covered} holds with $p-1$ in place of $p+2$ and even $u$ in place of odd $u$.
-
-\subsection{Integers with prime factors in few bands}
-For an odd shift, \cite[Corollary~3]{For} counts the prime factors of $(p+a)/2$: uniformly for all sets $E$ of primes, $x\ge3$ and
-$k\ge1$,
-\[
-\#\Bigl\{p\le x:\ \tfrac{p-1}{2}\in Q(E),\ \omega\bigl(\tfrac{p-1}2\bigr)=k\Bigr\}\ll\pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}.
-\]
-Now $\omega(p-1)$ equals $\omega(\tfrac{p-1}2)$ if $4\mid p-1$ and $\omega(\tfrac{p-1}2)+1$ otherwise, and if $2\in E$ then $p-1\in Q(E)$ exactly when
-$\tfrac{p-1}2\in Q(E)$. Hence, for $2\in E$ and $k\ge2$,
-\begin{equation}\label{eq:ford-minus}
-\#\{p\le x:\ p-1\in Q(E),\ \omega(p-1)=k\}\ll\frac{\pi(x)}{\log x}\Bigl[\frac{(E(x)+c_0)^{k-1}}{(k-1)!}+\frac{(E(x)+c_0)^{k-2}}{(k-2)!}\Bigr].
-\end{equation}
-The second term is $(k-1)/(E(x)+c_0)$ times the first. In the proof of Proposition~\ref{prop:local} we have $k\le C\lt$ and
-$E_{T'}(x)\ge\tfrac12\lt$ for large $x$, and $2\in E_{T'}$, so \eqref{eq:ford-minus} replaces the second bound of Lemma~\ref{lem:ford} at the cost of a factor $1+2C$. In the tail
-estimates of the proofs of Corollaries~\ref{cor:means} and~\ref{cor:ld}, where $E$ is the set of all primes, the second term of
-\eqref{eq:ford-minus} is the first term with $k-1$ in place of $k$, and the same estimates apply to it. Lemma~\ref{lem:model} holds for
-even $u$ with the same proof, since $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$ with $e$ running over the odd squarefree divisors of $u$; for the sum
-of \eqref{eq:ford-minus} over $k$ we get $\#\{p\le x:p-1\in Q(E)\}\ll\pi(x)e^{E(x)}/\log x$.
-
-In Lemma~\ref{lem:U} the powerful part $s_0$ may now be even. We apply \cite[Theorem~1]{For} to
-$S=\{p-1:\ s_0\mid p-1,\ (p-1)/s_0\in Q(E)\}$ with $s=s_0$; the sieve bound concerns the primes $q$ for which $qrs_0+1$ is prime. The proof
-goes through with
-\[
-\sum_{s_0\ \mathrm{powerful}}\frac{\vartheta^{\Omega(s_0)}}{\varphi(s_0)}=\prod_{q}\Bigl(1+\frac{q}{q-1}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr),
-\]
-which converges precisely when $\vartheta<2$, and similarly for the weighted sum over even $u$. Thus Lemma~\ref{lem:U} holds for $p-1$ and for
-even $u$ in the range $k-1\le(2-\delta)(E(x)+c_0)$, and Lemma~\ref{lem:moment} holds in the form
-$\sum_{p\le x}y^{\Omega(p-1)}\ll_yx(\log x)^{y-2}$ for $0<y<2$.
-
-\subsection{The model and the conclusion of the proofs}
-For even $u$ the Dirichlet series are
-\begin{align*}
-\sum_{u\ \mathrm{even}}\frac{z^{\omega(u)}\fS(u)}{u^{s}}&=2C_2\,\frac{z\,2^{-s}}{1-2^{-s}}\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr),\\
-\sum_{u\ \mathrm{even}}\frac{z^{\Omega(u)}\fS(u)}{u^{s}}&=2C_2\,\frac{z\,2^{-s}}{1-z\,2^{-s}}\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr),
-\end{align*}
-the second for $|z|<2$. They differ from the series for odd $u$ only in the factor at $p=2$, whose value at $s=1$ is $z$ and $z/(2-z)$
-respectively instead of $1$. The proof of Lemma~\ref{lem:model-asymp} applies, for $\Omega$ with $A=2-\delta$ and $c_0$ so small that
-$2^{1-c_0}\ge2-\delta/2$, and gives \eqref{eq:SD} and \eqref{eq:SDz} for even $u$ with $h=\lambda_-$ and $h=\lambda_{-,\Omega}$, the latter for
-$1\le k\le(2-\delta)\lt$. Since $\lambda_-(0)=0$, the lower bound \eqref{eq:Mlower} now holds for $\eps\lt\le k\le C\lt$ (and, for $\Omega$,
-for $\eps\lt\le k\le(2-\delta)\lt$) only; these are the ranges in which it is used.
-
-With these changes, the proofs of Theorem~\ref{thm:tv}, Proposition~\ref{prop:local}, Theorems~\ref{thm:omega} and~\ref{thm:Omega} and
-Corollaries~\ref{cor:means} and~\ref{cor:ld} apply and give parts (i)--(v) of Theorem~\ref{thm:minus}; in the proof of Corollary~\ref{cor:means}(ii)
-one takes $0<z<2$, $\delta\in(0,2-z)$ and $w>1$ with $zw<2$ and $z(w-1)<(2-\delta)\log w$.
-
-For part (vi), Lemma~\ref{lem:Smean} holds with even $m$ and even $u$ in place of odd ones. Indeed, for $m=2m'$ we have
-$\fS(m)=2C_2f'(m')$ with $f'(m')=\prod_{p\mid m',\,p>2}\tfrac{p-1}{p-2}$, and $f'=1*g'$ with $g'$ supported on the odd squarefree integers and
-$g'(p)=1/(p-2)$; hence $\sum_{m'\le y/2}f'(m')=\tfrac y2\prod_{p>2}\bigl(1+\tfrac1{p(p-2)}\bigr)+O(y^{1/2})=\tfrac{y}{2C_2}+O(y^{1/2})$ and
-$\sum_{m\le y,\ m\ \mathrm{even}}\fS(m)=y+O(y^{1/2})$. Lemma~\ref{lem:uncovcof}
-holds for even $m$ with a larger absolute constant, and the proof of Theorem~\ref{thm:cofactor} applies with the upper bound sieve for
-the pairs $(q,mq+1)$.
-
-Theorem~\ref{thm:fixed} also has an analogue: for every fixed $k\ge K_*+2$, the number of primes $p\le x$ such that $p-1$ is
-squarefree with exactly $k$ prime factors is $\gg_kx(\lt)^{k-K_*-2}/\log^{2}x$; in the proof one takes $u=2as\ell$ with $s$ a product of $k-K_*-2$ odd primes.
-
-\subsection{Numerical illustration}
-For $10^{7}<p\le2\cdot10^{7}$, the ratios of $\sum\log p\,\one_{\omega(p-1)=k}$ to the model sums over even $u$ are
-$1.0063$, $0.9977$, $1.0012$, $0.9985$, $1.0015$, $0.9886$ for $k=2,\dots,7$, and the corresponding ratios for $\Omega$ lie between
-$0.9968$ and $1.0050$ for $2\le k\le11$. The number of primes in this range with $p-1=mq$ and even cofactor $m\le M$ is $25375$, $173920$
-and $303387$ for $M=2$, $100$ and $1000$, against the predictions $25292.2$, $173676.6$ and $303122.0$. As in Section~\ref{sec:num}, this
-illustrates the model only.
-
 \section{Numerical illustration}\label{sec:num}
 
-Table~\ref{tab:num} compares $P_k$, $M_k$ and their analogues for $\Omega$ at $x=10^{7}$. The agreement illustrates
+Table~\ref{tab:num} compares $P_k$, $M_k$ and their analogues for $\Omega$ at $x=10^{7}$ for the shift $b=2$. The agreement illustrates
 Proposition~\ref{prop:local}; it is of course no evidence for Hypothesis~H, and $\lt\approx2.8$ is far from the asymptotic regime. The row $k=1$ for
 $\Omega$ is the comparison of the twin prime count with the Hardy--Littlewood prediction. At the same height, the total variation
 distance between the two joint laws of Theorem~\ref{thm:tv} is $0.0020$, which is the size expected from sampling fluctuations alone for the
@@ -1217,16 +1135,44 @@ $k$ & $P_k$ & $M_k$ & $P_k/M_k$ & $P^{\Omega}_k$ & $M^{\Omega}_k$ & $P^{\Omega}_
 7 & 364.2 & 338.8 & 1.0751 & 145587.6 & 144715.6 & 1.0060\\
 \bottomrule
 \end{tabular}
-\caption{Weighted counts for $10^{7}<p\le2\cdot10^{7}$.}\label{tab:num}
+\caption{Weighted counts for $b=2$ and $10^{7}<p\le2\cdot10^{7}$.}\label{tab:num}
 \end{table}
 
-For Theorem~\ref{thm:cofactor} the model is the sum over odd $m\le M$ of the Hardy--Littlewood predictions for the pairs $(q,mq-2)$.
+For Theorem~\ref{thm:cofactor} with $b=2$ the model is the sum over odd $m\le M$ of the Hardy--Littlewood predictions for the pairs $(q,mq-2)$.
 For $10^{7}<p\le2\cdot10^{7}$ the number of primes with cofactor $m\le M$ is $48427$, $225793$ and $354892$ for $M=1$, $101$ and $1001$,
 against the predictions $48491.9$, $225956.6$ and $355668.4$. In the weighted form, with $x=10^{7}$,
 $\sum_{x<p\le2x}\log p\,\one_{P^+(p+2)\ge x/D}$ equals $3045733$ for $D=30$ and $6256522$ for $D=1000$, against the model sums
 $M(x;D)=3046426$ and $6262662$, whereas $x\log\tfrac{L}{L-\log D}$ is $2370109$ and $5596158$: at this height the model sum exceeds the
 main term by $29\%$ and $12\%$, in line with the relative error of order $1/\log D$ in Lemma~\ref{lem:Smean}. Again this only illustrates the model; the range of $D$ in the theorem
 is far beyond computation.
+
+Table~\ref{tab:shifts} gives the same comparisons for other shifts, in the range $10^{7}<p\le2\cdot10^{7}$, where $\sum\log p=10000661.6$. The second
+column is the model total $\sum_{x<u\le2x}\fS_b(u)$ (with the range of $u$ shifted by $b$); the next two are the largest values of $|P_k/M_k-1|$ and
+$|P^{\Omega}_k/M^{\Omega}_k-1|$ over the $k$ with $M_k\ge x/100$; the fifth is $x^{-1}\sum_{x<p\le2x}2^{\omega(p+b)}$, to be compared with its limit
+$\varphi(|b|)/|b|=2\lambda_b(2)$, which is approached at the rate $1/\log x$; and the last is the ratio of the number of primes with
+cofactor $m\le100$ to the model sum. For $b=6$ and $z=3.5$, beyond the range available for $b=2$, the ratio of
+$\sum\log p\,z^{\Omega(p+b)}$ to the model sum is $1.0006$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$b$ & model total & $\omega$ & $\Omega$ & $x^{-1}\sum2^{\omega(p+b)}$ & $\varphi(|b|)/|b|$ & cofactor\\
+\midrule
+$-1$ & 9999999.8 & 0.0063 & 0.0050 & 1.0697 & 1.0000 & 1.0014\\
+$1$ & 9999999.8 & 0.0045 & 0.0129 & 1.0703 & 1.0000 & 1.0001\\
+$2$ & 10000001.0 & 0.0036 & 0.0060 & 0.5770 & 0.5000 & 0.9998\\
+$-2$ & 10000000.6 & 0.0031 & 0.0086 & 0.5769 & 0.5000 & 1.0007\\
+$3$ & 10000002.7 & 0.0031 & 0.0110 & 0.7573 & 0.6667 & 1.0015\\
+$4$ & 10000000.9 & 0.0044 & 0.0054 & 0.5768 & 0.5000 & 1.0018\\
+$6$ & 10000001.5 & 0.0134 & 0.0038 & 0.4068 & 0.3333 & 0.9988\\
+$-6$ & 10000002.7 & 0.0048 & 0.0038 & 0.4070 & 0.3333 & 0.9980\\
+$15$ & 10000005.0 & 0.0027 & 0.0091 & 0.6323 & 0.5333 & 1.0004\\
+$30$ & 10000005.2 & 0.0024 & 0.0172 & 0.3386 & 0.2667 & 0.9986\\
+\bottomrule
+\end{tabular}
+\caption{Model and counts for ten shifts, $10^{7}<p\le2\cdot10^{7}$.}\label{tab:shifts}
+\end{table}
 
 \subsection*{Statement on the use of AI}
 The mathematical content of this note, including the proofs, the numerical experiments and this draft, was produced with the
