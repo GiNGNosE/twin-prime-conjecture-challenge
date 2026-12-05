@@ -162,7 +162,52 @@ def part3(sing, ys=(10**3, 10**4, 10**5, 10**6)):
                 break
 
 
+def part4(x, sing, Ds=(30, 100, 300, 1000)):
+    """Both sides of (E1) of docs/48 at finite x, and their restriction to covered integers.
+
+    Left:  sum of log p over primes x < p <= 2x with P^+(p+2) >= x/D.
+    Model: sum of S(u) over odd u in (x+2, 2x+2] with P^+(u) >= x/D.
+    Covered means: the cofactor has prime factors in at least 2 of the toy bands
+    {3,5}, {7,11}, {13,17,19} (Proposition G of docs/48 with these bands in place of the real ones).
+    """
+    nmax = 2 * x + 4
+    sieve = np.ones(nmax + 1, dtype=bool)
+    sieve[:2] = False
+    for i in range(2, int(nmax**0.5) + 1):
+        if sieve[i]:
+            sieve[i * i::i] = False
+    primes = np.flatnonzero(sieve)
+    bands = [(3, 5), (7, 11), (13, 17, 19)]
+    big_l = log(x)
+    print("Part 4: both sides of (E1) at x = %d (toy bands for 'covered')" % x)
+    print("     D   sum log p     model M    ratio | covered: sum log p   model    ratio | x log(L/(L-log D))   M / that")
+    for d in Ds:
+        q_min = x / d
+        lhs = mod = lhs_c = mod_c = 0.0
+        for m in range(1, int((2 * x + 2) / q_min) + 2, 2):
+            lo = np.searchsorted(primes, max(q_min, (x + 2) / m), side="left")
+            hi = np.searchsorted(primes, (2 * x + 2) / m, side="right")
+            q = primes[lo:hi]
+            q = q[(m * q > x + 2) & (q >= q_min)]
+            if q.size == 0:
+                continue
+            p = m * q - 2
+            a = float(np.sum(np.log(p[sieve[p]])))
+            b = sing(m) * float(np.sum((q - 1.0) / (q - 2.0)))
+            cov = sum(1 for band in bands if any(m % r == 0 for r in band)) >= 2
+            lhs += a
+            mod += b
+            if cov:
+                lhs_c += a
+                mod_c += b
+        main = x * log(big_l / (big_l - log(d)))
+        print(f"  {d:5d} {lhs:11.1f} {mod:11.1f}   {lhs / mod:.4f} |      {lhs_c:11.1f} {mod_c:11.1f}   {lhs_c / mod_c:.4f} |"
+              f"      {main:11.1f}     {mod / main:.4f}")
+
+
 if __name__ == "__main__":
-    s = part1(int(float(sys.argv[1])) if len(sys.argv) > 1 else 10**7)
+    x0 = int(float(sys.argv[1])) if len(sys.argv) > 1 else 10**7
+    s = part1(x0)
     part2()
     part3(s)
+    part4(x0, s)

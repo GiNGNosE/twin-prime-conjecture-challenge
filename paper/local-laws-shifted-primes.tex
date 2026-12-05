@@ -212,6 +212,14 @@ $\fS(m)\,x/(m\log x\,\log(x/m))$ for the number of primes $q\in(x/m,2x/m]$ with 
 concerns this sum over $m$ only: it says nothing about an individual $m$, and the proof needs the cofactor to have prime factors in at
 least $K$ bands.
 
+For $x<p\le2x$ the integer $p+2$ has at most one prime factor $q\ge x/D$, so the theorem can also be stated as
+\[
+\sum_{q\ge x/D}\bigl(\pi(2x;q,-2)-\pi(x;q,-2)\bigr)=(1+o(1))\sum_{x/D\le q\le2x}\frac{\pi(2x)-\pi(x)}{q-1},
+\]
+where $q$ runs over primes: on average over the prime moduli $q\ge x/D$, the residue class $-2$ contains the expected number of
+primes to leading order. The convergence is slow, since the model sum itself exceeds the main term by a relative amount of order
+$1/\log D$ (Lemma~\ref{lem:Smean} and Section~\ref{sec:num}).
+
 \subsection{Remarks}
 \begin{remark}[Twin primes]
 $\Omega(p+2)=1$ means that $p+2$ is prime, and $\lambda_\Omega(0)=2C_2$. Thus the formula of Theorem~\ref{thm:Omega}, continued formally to
@@ -243,8 +251,14 @@ $p+2$. For the prime factors up to $y$ with $\log y=o(\log x)$, a total variatio
 \cite{For2}. (e) For the shift $-1$ and fixed $u\ge1$, the formula $\#\{p\le x:P^+(p-1)\le x^{1/u}\}\sim\rho(u)\pi(x)$, with $\rho$ the
 Dickman function, is part of the Poisson--Dirichlet law of \cite{OAI}, and \cite{Li} gives a rate; both keep $u$ fixed.
 Theorem~\ref{thm:cofactor} with $D=x^{\delta}$ is the statement of this type for $p+2$ and $u=1/(1-\delta)$, since $1-\rho(u)=\log u$ for
-$1\le u\le2$; for $D=\exp(L^{\theta})$ the threshold $x/D$ is $x^{1-o(1)}$. Unconditionally, upper bounds of the expected order for the
-number of primes $p\le x$ with $P^+(p-1)\ge p^{c}$, $c$ close to $1$, were obtained by Ding and Wang \cite{DW}; see the references there.
+$1\le u\le2$; for $D=\exp(L^{\theta})$ the threshold $x/D$ is $x^{1-o(1)}$. Unconditionally, Erd\H{o}s \cite{Erd} showed that the upper
+density of the primes $p$ with $P^+(p-1)\ge p^{c}$ tends to $0$ as $c\to1$, and upper bounds of the expected order $\log(1/c)$ were
+obtained by Ding \cite{Di}, Bharadwaj and Rodgers \cite{BR} and Ding and Wang \cite{DW}; positive lower bounds for the lower density are
+known for $c$ up to $0.677$ (Goldfeld \cite{Gol}, Baker and Harman \cite{BH}). Under the Elliott--Halberstam conjecture the asymptotic
+formula with the factor $1-\rho(1/c)$ holds for fixed $c$; see \cite{DW} for the references. We have not found an asymptotic formula
+with $c\to1$ in the literature (search of December~6, 2026). For all moduli $q\le x/N$, instead of the prime moduli $q\ge x/D$
+considered here, the first moment of $\psi(x;q,a)-x/\varphi(q)$ was studied by Fiorilli \cite{Fio} and by Drappeau and Fiorilli
+\cite{DF} for $N$ up to $\exp(c\sqrt{\log x})$.
 \end{remark}
 
 \subsection{Method}
@@ -1009,7 +1023,7 @@ Apply the first formula with $D/3$ and with $D$ (and with $\tfrac12(\theta+\tfra
 $x\log\tfrac{L-\log D+\log3}{L-\log D}\ll x/L=o(x\log D/L)$.
 \end{proof}
 
-\section{Numerical illustration}
+\section{Numerical illustration}\label{sec:num}
 
 Table~\ref{tab:num} compares $P_k$, $M_k$ and their analogues for $\Omega$ at $x=10^{7}$. The agreement illustrates
 Proposition~\ref{prop:local}; it is of course no evidence for Hypothesis~H, and $\lt\approx2.8$ is far from the asymptotic regime. The row $k=1$ for
@@ -1037,7 +1051,10 @@ $k$ & $P_k$ & $M_k$ & $P_k/M_k$ & $P^{\Omega}_k$ & $M^{\Omega}_k$ & $P^{\Omega}_
 
 For Theorem~\ref{thm:cofactor} the model is the sum over odd $m\le M$ of the Hardy--Littlewood predictions for the pairs $(q,mq-2)$.
 For $10^{7}<p\le2\cdot10^{7}$ the number of primes with cofactor $m\le M$ is $48427$, $225793$ and $354892$ for $M=1$, $101$ and $1001$,
-against the predictions $48491.9$, $225956.6$ and $355668.4$. Again this only illustrates the model; the range of $D$ in the theorem
+against the predictions $48491.9$, $225956.6$ and $355668.4$. In the weighted form, with $x=10^{7}$,
+$\sum_{x<p\le2x}\log p\,\one_{P^+(p+2)\ge x/D}$ equals $3045733$ for $D=30$ and $6256522$ for $D=1000$, against the model sums
+$M(x;D)=3046426$ and $6262662$, whereas $x\log\tfrac{L}{L-\log D}$ is $2370109$ and $5596158$: at this height the model sum exceeds the
+main term by $29\%$ and $12\%$, in line with the relative error of order $1/\log D$ in Lemma~\ref{lem:Smean}. Again this only illustrates the model; the range of $D$ in the theorem
 is far beyond computation.
 
 \subsection*{Statement on the use of AI}
@@ -1047,12 +1064,19 @@ by a specialist.
 
 \begin{thebibliography}{99}
 \bibitem{And} J.~Andreevski, \emph{A joint local limit theorem for prime divisor counting functions}, preprint, arXiv:2610.28328 (2026).
+\bibitem{BH} R.~C.~Baker and G.~Harman, \emph{Shifted primes without large prime factors}, Acta Arith. \textbf{83} (1998), no.~4, 331--361.
+\bibitem{BR} A.~Bharadwaj and B.~Rodgers, \emph{Large prime factors of well-distributed sequences}, preprint, arXiv:2402.11884 (2024).
 \bibitem{CM} B.~Chang and G.~Martin, \emph{The smallest invariant factor of the multiplicative group}, Int. J. Number Theory \textbf{16} (2020), no.~6, 1377--1405.
 \bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, second edition, revised by H.~L.~Montgomery, Grad. Texts in Math. \textbf{74}, Springer, New York, 1980.
+\bibitem{Di} Y.~Ding, \emph{On a conjecture on shifted primes with large prime factors, II}, Bull. Aust. Math. Soc. \textbf{111} (2025), no.~1, 48--55.
 \bibitem{DW} Y.~Ding and Z.~Wang, \emph{Note on shifted primes with large prime factors}, preprint, arXiv:2510.04026 (2025).
+\bibitem{DF} S.~Drappeau and D.~Fiorilli, \emph{The first moment of primes in arithmetic progressions: beyond the Siegel--Walfisz range}, Trans. London Math. Soc. \textbf{8} (2021), no.~1, 174--185.
+\bibitem{Erd} P.~Erd\H{o}s, \emph{On the normal number of prime factors of $p-1$ and some related problems concerning Euler's $\varphi$-function}, Quart. J. Math. Oxford Ser. \textbf{6} (1935), 205--213.
 \bibitem{Fan} S.~Fan, \emph{The Hardy--Ramanujan inequality for sifted sets and its applications}, preprint, arXiv:2508.06005 (2025).
+\bibitem{Fio} D.~Fiorilli, \emph{Residue classes containing an unexpected number of primes}, Duke Math. J. \textbf{161} (2012), no.~15, 2923--2943.
 \bibitem{For} K.~Ford, \emph{A Hardy--Ramanujan-type inequality for shifted primes and sifted sets}, Lith. Math. J. \textbf{61} (2021), no.~3, 323--329.
 \bibitem{For2} K.~Ford, \emph{Poisson approximation of prime divisors of shifted primes}, preprint, arXiv:2408.03803 (2024).
+\bibitem{Gol} M.~Goldfeld, \emph{On the number of primes $p$ for which $p+a$ has a large prime factor}, Mathematika \textbf{16} (1969), 23--27.
 \bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
 \bibitem{HLWW} G.~Hu, G.~L\"u, Z.~Wang and J.~Wu, \emph{On the higher-order Titchmarsh divisor problem}, preprint, arXiv:2611.12756 (2026).
 \bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc., Providence, RI, 2004.
