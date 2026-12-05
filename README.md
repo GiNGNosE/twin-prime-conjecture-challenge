@@ -109,8 +109,10 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/49-large-deviations.md` | 条件つきの系：$\#\{p\le x:\omega(p+2)\ge\kappa\log_2x\}$（$\kappa>1$）と $\le\kappa\log_2x$（$0<\kappa<1$）の漸近式。$\Omega$ は上側が $\kappa<3$ まで。局所的な漸近式を $k$ について足したもの |
 | `docs/50-lean-partition.md` | 分割の等式（補題 P）の組合せの部分を Lean 4 で検証した記録。`lean/TwinPrimeChallenge/LocalLaw/Partition.lean`（`sorry` なし、標準の公理のみ）。整数と「帯ごとの印の素因数の集合」の対応は形式化していない |
 | `docs/51-reread-and-older-literature.md` | 定理 E（docs/48）の証明の読み直し（誤りは見つからず）と、古い文献の確認。$P^+(p+a)\ge x^{1-o(1)}$ の範囲での漸近式は見つからず、無条件で知られているのは上界（Erdős、Ding、Ding–Wang、Yang、Bharadwaj–Rodgers）と $c\le0.677$ での下界。定理 E は「素数の法 $q\ge x/D$ についての平均での一様分布」と同じ主張。$x=10^7$ での両辺の比は 0.999、主項への収束は $1/\log D$ の速さ |
+| `docs/52-handover.md` | 引き継ぎ（2026-12-06 時点）：条件つきの定理の一覧、新しさについての注意、確かめていないこと、次の候補、失敗から決めたこと、リポジトリに入っていないもの。別の環境で作業を続けるときに最初に読む文書 |
 | `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、22 ページ）。docs/40、43、45、48、49 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md`。2026-12-06 に Lichtman、Ford（2024）、Fan への言及を加え、分割を「新しい道具」とする記述を訂正 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
+| `CLAUDE.md` | このリポジトリで作業する Claude への指示（応答のしかた、進め方、扱いの決まり、構築の手順）。Claude Code は作業の開始時にこのファイルを読む |
 | `checks/` | 数値検算に使った Python スクリプト |
 
 ## Lean の構築
