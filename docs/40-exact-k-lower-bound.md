@@ -91,6 +91,8 @@ $$T_1(F)-T_2(F)=\sum_{\substack{x+2<u\le2x+2\\ u\ \text{奇数}}}G(u)\,\mathfrak
 
 証明。$R_0=\lceil10\log L\rceil$、$P_Z=\prod_{2<p\le Z}p$。
 
+（訂正 2026-12-05：$R_0=\lceil10\log L\rceil$ では打ち切りの誤差は $L^{-27}$ 程度までしか小さくなりません（$(e\cdot0.24\log L/R_0)^{R_0}$）。任意の $A$ に対して $O(xL^{-A})$ とするには $R_0=\lceil B_0\log L\rceil$、$B_0=B_0(A)$ を大きく取ります。$r\le Z^{R_0}=x^{o(1)}$ は変わらないので、他の部分はそのままです。英語の原稿（paper/）ではこの形にしてあります。）
+
 (i) $k$ の篩を打ち切る。$k$ が奇数のとき $\prod_{2<p\le Z}(1-1_{p\mid k})=\sum_{r\mid(k,P_Z)}\mu(r)$ で、$\omega(r)\le R_0$ で打ち切った誤差は $\#\{r\mid(k,P_Z):\omega(r)=R_0+1\}$ 以下（LWW (3.3) と同じ）。$T_2$ への寄与は
 $$\ll L\sum_{q\le x^{2/5},\ R_Z(q)=1}\ \sum_{\omega(r)=R_0+1}\Bigl(\frac{x}{qr}+1\Bigr)\ll xL^{2}\frac{(\sum_{p\le Z}1/p)^{R_0+1}}{(R_0+1)!}+x^{2/5+o(1)}\ll xL^{-A}.$$
 
