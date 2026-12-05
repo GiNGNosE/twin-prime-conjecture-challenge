@@ -84,6 +84,27 @@ Lichtman の証明の骨組み（2 節、4 節、6 節、7 節）：
 
 限界は §3 と同じです。著者名での検索は arXiv に載っている名前の綴りに依存します。Hu–Lü–Wang–Wu の 4 人目（G. Hu）は名前だけでは絞れず、語との組み合わせでしか探していません。
 
+## 6. 追記：3 回目の検索（2026-12-06、原稿を一般のずれ $b$ に書き直したあと）
+
+結論：**同じ主張の続報は見つかっていません。arXiv の 12 月 4 日以降の投稿分は、今回も確認できていません。** 検索した時刻は協定世界時で 12 月 5 日（土）19 時 40 分で、API が返す数論の最新は 12-03 投稿分（26 本）のままでした。金曜の投稿分が載るのは週明けです。**次に作業するときに、まずこの検索をやり直してください。**
+
+| 範囲 | 方法 | 結果 |
+| --- | --- | --- |
+| arXiv の math.NT、新しい順に 150 本（11-30〜12-03 投稿分） | 題名と要旨を語で絞る | 該当なし（当たったのは無関係の 3 本）[文献：題名と要旨] |
+| 著者名（Lichtman、Zhiwei Wang、Jie Wu、Guangshi Lü、Teräväinen、Gorodetsky、Kevin Ford、Pilatte） | API、更新順、12-01 以降の投稿・改訂 | 該当なし [文献：題名] |
+| 語（shifted primes、Chowla、prime predecessor(s)、Hardy–Littlewood–Chowla、Titchmarsh divisor、local limit / Sathe ＋ prime） | 同上 | 12-01 以降は既知の 2 本の改訂だけ（Sehrawat、Chowla の余弦問題） |
+| OpenAI の公開資料 | 更新履歴 | 最新は 12-05 付（4 次元球面の原稿 6 本）。5 節の時点から変化なし |
+| ウェブ検索 2 回 | 標準の検索 | 該当なし |
+
+**5 節・docs/53 で未確認としていた論文** [文献：要旨]。O. Gorodetsky, L. Grimmelt, *On an Erdős–Kac-type conjecture of Elliott*（arXiv:2307.13585、2023 年 7 月。v3 は 2024 年 7 月）。
+
+- 内容：Elliott–Halberstam の $\sum_{p<n}2^{\omega(n-p)}\sim\varphi(n)$ を出発点に、重み $2^{\omega(n-p)}$ をつけた $\omega(n-p)$ が $2\log\log n$ を中心とする正規分布に従うこと（Elliott の予想）を、Bombieri–Vinogradov の定理から示す。ポアソン–ディリクレ分布についての関連する結果も含む。
+- こちらとの関係：**こちらの主張と重なりません**が、関連研究として引くべきものです。$z=2$ では $2^{\omega}$ が約数についての和なので、分布が（積分した形で）無条件に分かります。こちらの定理は個々の $k$ についての局所的な形で、全ての $z>0$ を扱い、条件つきです。ずれも違います（あちらは $n-p$、こちらは固定した $b$）。
+- 原稿への反映：系 1.5 の後の「$z=2$ の場合の出典は探していない」という記述を、この論文と Elliott–Halberstam への言及に替え、文献に加えました。要旨しか読んでいないことも原稿に書きました。
+- docs/53 の 4 節で「題からは中心極限定理の型と見る」とした見立ては当たっていました。
+
+限界は 3 節・5 節と同じです。
+
 ## 文献
 
 - J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*：<https://arxiv.org/abs/2611.28392>

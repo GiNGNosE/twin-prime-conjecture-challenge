@@ -144,7 +144,7 @@ $$\sum_{u\ 偶数}\frac{z^{\omega(u)}\mathfrak S(u)}{u^s}=2C_2\cdot\frac{z\,2^{-
    - Lichtman（arXiv:2611.28392）の本文を「Sathe」「Erdős–Kac」「local limit」「number of prime factors」で検索：該当なし。定理は 1.1〜1.3 の 3 つ [原典：HTML 版の検索]。
    - arXiv（API、新着順、2026-06 以降を見る）：「prime predecessor(s)」、要旨に「p-1」と「number of prime factors / prime divisors」、「shifted primes」と「local limit / Sathe / Selberg–Delange / Erdős–Kac」、「shifted primes」と「prime factors / distinct prime」、「Poisson–Dirichlet」と「shifted / p-1」、「Hardy–Ramanujan」と「shifted」：該当なし [文献：題名]。
    - ウェブ検索 2 回：該当なし。Ford の論文の序文は、$\omega(p+a)=k$ の下界が知られていないと述べています（検索結果の要約による）[文献]。
-   - **未確認の 1 本**：Gorodetsky–Grimmelt, *On an Erdős–Kac-type conjecture of Elliott*（arXiv:2307.13585）。検索結果の要約では、ずらした素数についての Elliott の確率的な予想を Bombieri–Vinogradov から導く論文で、ポアソン–ディリクレ分布に関係する結果を含みます。題からは中心極限定理の型で、個数の漸近式ではないと見ますが [見立て]、要旨を取得できず（arXiv の API が応答しなかった）、確かめていません。
+   - **未確認の 1 本**：Gorodetsky–Grimmelt, *On an Erdős–Kac-type conjecture of Elliott*（arXiv:2307.13585）。検索結果の要約では、ずらした素数についての Elliott の確率的な予想を Bombieri–Vinogradov から導く論文で、ポアソン–ディリクレ分布に関係する結果を含みます。題からは中心極限定理の型で、個数の漸近式ではないと見ますが [見立て]、要旨を取得できず（arXiv の API が応答しなかった）、確かめていません。（追記 2026-12-06：要旨を読みました。重み $2^{\omega(n-p)}$ つきの正規分布の定理で、こちらの主張とは重なりません。docs/46 の 6 節。）
    - 限界は docs/46 の 3 節と同じです。arXiv の 12-04 以降の投稿分は未確認。OpenAI の原稿と Lichtman の論文は $p-1$ を直接扱うので、著者たちがこの系を書く可能性は $p+2$ の場合より高いと見ます [見立て]。
 
 ## 5. 一般のずれ $h$ について [導出：模型のみ。証明の点検はしていない]
