@@ -8,6 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{hypH}{Hypothesis H}
+\newtheorem*{hypHm}{Hypothesis H$_{-}$}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -43,7 +44,8 @@ $p\in(x,2x]$ for which $p+2$ is a prime times a cofactor not exceeding $D$, unif
 with any fixed $\theta>\tfrac1{10}$; twin primes correspond to the cofactor $1$, which is not reached. The auxiliary weight of L\"u, Wang and Wu is removed by
 an exact decomposition according to the prime bands that contain a prime factor, a device introduced by Lichtman in his
 quantitative version of their theorem; the integers with prime factors in few bands are controlled by Ford's inequality of
-Hardy--Ramanujan type.
+Hardy--Ramanujan type. A final section records the corresponding statements for $p-1$, under the analogous hypothesis for the
+shift $-1$.
 \end{abstract}
 
 \maketitle
@@ -220,6 +222,9 @@ where $q$ runs over primes: on average over the prime moduli $q\ge x/D$, the res
 primes to leading order. The convergence is slow, since the model sum itself exceeds the main term by a relative amount of order
 $1/\log D$ (Lemma~\ref{lem:Smean} and Section~\ref{sec:num}).
 
+The corresponding statements for $p-1$ are given in Section~\ref{sec:minus} (Theorem~\ref{thm:minus}). They rest on the analogue of
+Hypothesis~H for the shift $-1$, whose status is discussed in Remark~\ref{rem:Hminus}.
+
 \subsection{Remarks}
 \begin{remark}[Twin primes]
 $\Omega(p+2)=1$ means that $p+2$ is prime, and $\lambda_\Omega(0)=2C_2$. Thus the formula of Theorem~\ref{thm:Omega}, continued formally to
@@ -238,8 +243,8 @@ recently obtained by Andreevski \cite{And}. (b) Hu, L\"u, Wang and Wu \cite{HLWW
 $\sum_{x<n\le2x}\Lambda(n)\tau_k(n+h)\sim C_{k,h}\,x(\log x)^{k-1}$ for fixed integers $k\ge2$, $h\ne0$, by an extension of the
 Type~II estimate of \cite{OAI} to general shifts. The model of Theorem~\ref{thm:tv} predicts the constant
 $\tfrac1{(k-1)!}\,2^{-(k-1)}\prod_{p>2}\tfrac{p}{p-1}\bigl[1-\tfrac1p(1-\tfrac1p)^{k-1}\bigr]$ for $h=2$, which agrees with $C_{k,2}$.
-Their Type~II estimate allows an arbitrary shift $h\neq0$, and we expect the results of this note to extend to $p+h$ accordingly;
-we have not carried this out. (c) Lichtman \cite{Li} splits $[\exp(L^{\alpha}),\exp(L^{\beta})]$, $0<\alpha<\beta<\tfrac12$, into
+Their Type~II estimate allows an arbitrary shift $h\neq0$, and we expect the results of this note to extend to $p+h$ accordingly.
+The case $h=-1$ is carried out in Section~\ref{sec:minus}, in the form adapted to the Vaughan identity used here; we have not carried out the general case. (c) Lichtman \cite{Li} splits $[\exp(L^{\alpha}),\exp(L^{\beta})]$, $0<\alpha<\beta<\tfrac12$, into
 about $(\beta-\alpha)\log L/\log 2$ intervals $(y,y^{2}]$, calls an integer typical if at least $3k$ of these intervals contain one of
 its prime factors, writes the indicator function of the typical integers as a sum of disjoint pattern indicators
 \cite[(4.3)]{Li}, and extracts one prime from each active interval by Ramar\'e's identity \cite[Lemma~6.1]{Li}.
@@ -1023,6 +1028,172 @@ Apply the first formula with $D/3$ and with $D$ (and with $\tfrac12(\theta+\tfra
 $x\log\tfrac{L-\log D+\log3}{L-\log D}\ll x/L=o(x\log D/L)$.
 \end{proof}
 
+\section{The shift $-1$}\label{sec:minus}
+
+The arguments of this note use the shift $2$ in three places only: in Hypothesis~H, in the residue classes of the Type~I sums, and
+in the parity of the integers of the model. In this section we record the statements for $p-1$ and the changes in the proofs. Since
+$p-1$ is even, the model consists of the \emph{even} integers $u$, with the same weight
+$\fS(u)=2C_2\prod_{p\mid u,\,p>2}\tfrac{p-1}{p-2}$; now $\fS(u)/\log u$ is the Hardy--Littlewood prediction for the probability that
+$u+1$ is prime, and the mean value of $\fS$ over the even integers is $2$. Define
+\[
+\lambda_{-}(z)=z\,\lambda(z),\qquad \lambda_{-,\Omega}(z)=\frac{z}{2-z}\,\lambda_\Omega(z)\quad(0\le z<2),
+\]
+so that $\lambda_-(1)=\lambda_{-,\Omega}(1)=1$ and $\lambda_-(0)=\lambda_{-,\Omega}(0)=0$; the latter reflects the fact that $\omega(p-1)=1$
+only if $p-1$ is a power of $2$.
+
+\begin{hypHm}
+The statement of Hypothesis~H with the condition $mn+2=ah$ replaced by $mn-1=ah$, and with the range $|v|\le x$ replaced by
+$|v|\le L^{C}$ for an arbitrary fixed $C>0$ (the implied constant may then depend on $C$).
+\end{hypHm}
+
+\begin{remark}[Status of Hypothesis~H$_-$]\label{rem:Hminus}
+We have not found Hypothesis~H$_-$ stated in the literature in this form. The Type~II estimate of \cite[Theorem~3.1]{OAI} is the
+statement for the shift $-1$ in which $\mu(m)R_Z(m)m^{iv}$ is replaced by
+$m^{iv}\bigl(\one_{m\ \mathrm{prime}}-\one_{R_Z(m)=1}/(V(Z)\log m)\bigr)$, where $V(Z)=\prod_{p\le Z}(1-1/p)$. Its proof consists of two parts. The first
+\cite[Proposition~4.1]{OAI} bounds the difference between the expanded square and a major arc model. It rests on a moment bound for
+an operator whose definition does not involve the coefficients; the coefficients enter through the norms and the suprema of two
+end point vectors, through divisor moments, and through the fact that they are supported on $Z$-sifted integers. As written, that
+argument therefore applies to arbitrary coefficients of modulus at most $L^{C}$ supported on $Z$-sifted integers of the two dyadic
+ranges; this is the generality in which the corresponding statement for the shift $2$ is formulated in \cite[Proposition~4.2]{LWW}. The second
+part \cite[Proposition~5.1]{OAI} bounds the major arc model, and uses the first coefficient sequence only through its size and
+support and through the bound of \cite[Lemma~5.2]{OAI} for its twists by characters of modulus at most a power of $L$ and by
+$m^{it}$; for $\mu(m)R_Z(m)$ that bound is \cite[Proposition~2.2]{LWW}, which does not involve the shift. Thus Hypothesis~H$_-$ follows
+from the proofs in \cite{OAI} combined with \cite[Proposition~2.2]{LWW}. We have read the relevant parts of \cite{OAI} to check this
+dependence on the coefficients, but we have not verified the proofs of \cite{OAI}, which is an unrefereed manuscript.
+\end{remark}
+
+\begin{theorem}\label{thm:minus}
+Assume Hypothesis~H$_-$. Let $0<\eps<C$ be fixed, and put $X=x/\log^{2}x$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Uniformly for integers $k$ with $\eps\lt\le k\le C\lt$,
+\[
+\#\{p\le x:\ \omega(p-1)=k\}=(1+o(1))\,\lambda_-\Bigl(\frac{k-1}{\lt}\Bigr)X\,\frac{(\lt)^{k-1}}{(k-1)!}.
+\]
+\item If $\eps<1$, then uniformly for integers $k$ with $\eps\lt\le k\le(2-\eps)\lt$,
+\[
+\#\{p\le x:\ \Omega(p-1)=k\}=(1+o(1))\,\lambda_{-,\Omega}\Bigl(\frac{k-1}{\lt}\Bigr)X\,\frac{(\lt)^{k-1}}{(k-1)!}.
+\]
+\item As $x\to\infty$,
+\[
+\sup_{|g|\le1}\ \Bigl|\sum_{x<p\le2x}\!\log p\ g\bigl(\omega(p-1),\Omega(p-1)\bigr)-\!\!\sum_{\substack{x<u\le2x\\ u\ \mathrm{even}}}\!g\bigl(\omega(u),\Omega(u)\bigr)\fS(u)\Bigr|=o(x).
+\]
+\item For fixed real $z>0$, $\sum_{p\le x}z^{\omega(p-1)}\sim z\lambda_-(z)\,x(\log x)^{z-2}$; for fixed real $z\in(0,2)$,
+$\sum_{p\le x}z^{\Omega(p-1)}\sim z\lambda_{-,\Omega}(z)\,x(\log x)^{z-2}$; and for fixed complex $z$ with $|z|\le1$, $z\ne1$, both sums are
+$o(\pi(x))$.
+\item The formulas of Corollary~\ref{cor:ld} hold for $\omega(p-1)$ with $\lambda_-$ in place of $\lambda$, and for $\Omega(p-1)$ with
+$\lambda_{-,\Omega}$, in part \textup{(i)} for $1<\kappa<2$ and in part \textup{(ii)} for $0<\kappa<1$.
+\item Let $\tfrac1{10}<\theta<1$ be fixed. Uniformly for $\exp(L^{\theta})\le D\le x^{1/3}$,
+\[
+\#\{x<p\le2x:\ p-1=mq\ \text{with}\ q\ \text{prime and}\ m\le D\}=(1+o(1))\,\frac{x}{L}\log\frac{L}{L-\log D}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The upper limit $2\lt$ in (ii) is the one familiar from the integers: beyond it, integers divisible by a high power of $2$
+dominate. By (i), the number of primes $p\le x$ with $\omega(p-1)=k$ is about $(k-1)/\lt$ times the number of those with $\omega(p+2)=k$.
+For $z=2$, part (iv) gives $\sum_{p\le x}2^{\omega(p-1)}\sim x$, in agreement with what one obtains from $2^{\omega(n)}=\sum_{d\mid n}\mu(d)^{2}$ and
+$\sum_{d\le y}\mu(d)^{2}/\varphi(d)\sim\log y$. In (vi) the cofactor $m$ is even, its smallest value $m=2$ corresponds to the primes $p=2q+1$, and, as in
+Theorem~\ref{thm:cofactor}, nothing is asserted about an individual $m$.
+
+\subsection{The transfer}
+For $G:\N\to\C$ put $G^{\mathrm e}(u)=G(u)\one_{2\mid u}$.
+
+\begin{proposition}\label{prop:transfer-minus}
+Assume Hypothesis~H$_-$. Let $A$, $K$, $\mathbf a$, $\gamma$ and $G$ be as in Proposition~\ref{prop:transfer}. If $G^{\mathrm e}$ satisfies
+$\mathrm{BV}$, then
+\[
+\sum_{x<p\le2x}\log p\ G(p-1)=\sum_{\substack{x<u\le2x\\ u\ \mathrm{even}}}G(u)\,\fS(u)+O_{A,\mathbf a}\bigl(xL^{-A}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+We apply \eqref{eq:vaughan} with $F(n)=G(n-1)$. The proof of Lemma~\ref{lem:typeII} applies with $mn-1=ah$ in place of $mn+2=ah$ and gives
+$T_3(F)\ll xL^{-A}$; the frequencies $v$ that occur there satisfy $|v|\le L^{2B}$.
+
+In $T_1$ and $T_2$ the inner variable $k$ is $Z$-sifted, hence odd, and for odd $k$ we have $R_Z(k)=\sum_{r\mid(k,P_Z)}\mu(r)$. Step~1 of the
+proof of Proposition~\ref{prop:typeI} is unchanged. In Step~2 let $q$ be $Z$-sifted and $r\mid P_Z$, write $k=rj$ and $u=qrj-1$. Since $qr$
+is odd, $j$ is odd if and only if $u$ is even, so the conditions on $j$ are equivalent to
+\[
+u\equiv-1\pmod{qr}\qquad\text{and}\qquad 2\mid u.
+\]
+(For the shift $2$ these two conditions were combined into one reduced residue class modulo $2qr$; here the class of $qr-1$ modulo
+$2qr$ is not reduced.) The modulus $qr\le x^{0.41}$ determines the pair $(q,r)$, the class $-1$ is reduced, and
+$\varphi(qr)=\varphi(q)\varphi(r)$. Applying \eqref{eq:BV} to $G^{\mathrm e}$ gives, with the same $v(u)$, $A_1(u)$, $A_2(u)$ as before except that
+$\log\tfrac{u-2}{d}$ is replaced by $\log\tfrac{u+1}{d}$,
+\[
+T_i(F)=\sum_{\substack{x-1<u\le2x-1\\ u\ \mathrm{even}}}G(u)\,A_i(u)\,v(u)+O(xL^{-A})\qquad(i=1,2).
+\]
+Steps~3 and~4 and Lemma~\ref{lem:E} hold for all $u\le3x$, with the same proofs. In Step~5 the prime $2$ contributes the factor
+$(1-\tfrac12)^{-1}=2$ of $C(u)$, as before, and the odd primes contribute as before, so $v_\infty(u)C(u)=\fS(u)$ for even $u$. The
+proposition follows as in the proof of Proposition~\ref{prop:transfer}.
+\end{proof}
+
+The functions to which the transfer is applied remain in the classes covered by Lemmas~\ref{lem:bv}--\ref{lem:bvA} after multiplication by $\one_{2\mid u}$,
+because the marked primes and the large primes are odd: in Lemma~\ref{lem:bv} one has $F_\Psi\cdot\one_{2\mid\cdot}=F_{\Psi'}$ with
+$\Psi'=\Psi\cdot\one_{2\mid\cdot}$, hence $G^{\flat}\cdot\one_{2\mid\cdot}$ satisfies $\mathrm{BV}$ in Lemma~\ref{lem:bvG}; and in
+Lemma~\ref{lem:bvA}, $(\one_{\cA}*\gamma)\cdot\one_{2\mid\cdot}=\one_{\cA}*(\gamma\cdot\one_{2\mid\cdot})$. Lemma~\ref{lem:partition} does not involve the shift. Consequently
+Proposition~\ref{prop:covered} holds with $p-1$ in place of $p+2$ and even $u$ in place of odd $u$.
+
+\subsection{Integers with prime factors in few bands}
+For an odd shift, \cite[Corollary~3]{For} counts the prime factors of $(p+a)/2$: uniformly for all sets $E$ of primes, $x\ge3$ and
+$k\ge1$,
+\[
+\#\Bigl\{p\le x:\ \tfrac{p-1}{2}\in Q(E),\ \omega\bigl(\tfrac{p-1}2\bigr)=k\Bigr\}\ll\pi(x)\,\frac{(E(x)+c_0)^{k-1}}{(k-1)!\,\log x}.
+\]
+Now $\omega(p-1)$ equals $\omega(\tfrac{p-1}2)$ if $4\mid p-1$ and $\omega(\tfrac{p-1}2)+1$ otherwise, and if $2\in E$ then $p-1\in Q(E)$ exactly when
+$\tfrac{p-1}2\in Q(E)$. Hence, for $2\in E$ and $k\ge2$,
+\begin{equation}\label{eq:ford-minus}
+\#\{p\le x:\ p-1\in Q(E),\ \omega(p-1)=k\}\ll\frac{\pi(x)}{\log x}\Bigl[\frac{(E(x)+c_0)^{k-1}}{(k-1)!}+\frac{(E(x)+c_0)^{k-2}}{(k-2)!}\Bigr].
+\end{equation}
+The second term is $(k-1)/(E(x)+c_0)$ times the first. In the proof of Proposition~\ref{prop:local} we have $k\le C\lt$ and
+$E_{T'}(x)\ge\tfrac12\lt$ for large $x$, and $2\in E_{T'}$, so \eqref{eq:ford-minus} replaces the second bound of Lemma~\ref{lem:ford} at the cost of a factor $1+2C$. In the tail
+estimates of the proofs of Corollaries~\ref{cor:means} and~\ref{cor:ld}, where $E$ is the set of all primes, the second term of
+\eqref{eq:ford-minus} is the first term with $k-1$ in place of $k$, and the same estimates apply to it. Lemma~\ref{lem:model} holds for
+even $u$ with the same proof, since $\fS(u)=2C_2\sum_{e\mid u}\theta(e)$ with $e$ running over the odd squarefree divisors of $u$; for the sum
+of \eqref{eq:ford-minus} over $k$ we get $\#\{p\le x:p-1\in Q(E)\}\ll\pi(x)e^{E(x)}/\log x$.
+
+In Lemma~\ref{lem:U} the powerful part $s_0$ may now be even. We apply \cite[Theorem~1]{For} to
+$S=\{p-1:\ s_0\mid p-1,\ (p-1)/s_0\in Q(E)\}$ with $s=s_0$; the sieve bound concerns the primes $q$ for which $qrs_0+1$ is prime. The proof
+goes through with
+\[
+\sum_{s_0\ \mathrm{powerful}}\frac{\vartheta^{\Omega(s_0)}}{\varphi(s_0)}=\prod_{q}\Bigl(1+\frac{q}{q-1}\sum_{j\ge2}\Bigl(\frac{\vartheta}{q}\Bigr)^{j}\Bigr),
+\]
+which converges precisely when $\vartheta<2$, and similarly for the weighted sum over even $u$. Thus Lemma~\ref{lem:U} holds for $p-1$ and for
+even $u$ in the range $k-1\le(2-\delta)(E(x)+c_0)$, and Lemma~\ref{lem:moment} holds in the form
+$\sum_{p\le x}y^{\Omega(p-1)}\ll_yx(\log x)^{y-2}$ for $0<y<2$.
+
+\subsection{The model and the conclusion of the proofs}
+For even $u$ the Dirichlet series are
+\begin{align*}
+\sum_{u\ \mathrm{even}}\frac{z^{\omega(u)}\fS(u)}{u^{s}}&=2C_2\,\frac{z\,2^{-s}}{1-2^{-s}}\prod_{p>2}\Bigl(1+z\,\frac{p-1}{p-2}\cdot\frac{p^{-s}}{1-p^{-s}}\Bigr),\\
+\sum_{u\ \mathrm{even}}\frac{z^{\Omega(u)}\fS(u)}{u^{s}}&=2C_2\,\frac{z\,2^{-s}}{1-z\,2^{-s}}\prod_{p>2}\Bigl(1+\frac{p-1}{p-2}\cdot\frac{zp^{-s}}{1-zp^{-s}}\Bigr),
+\end{align*}
+the second for $|z|<2$. They differ from the series for odd $u$ only in the factor at $p=2$, whose value at $s=1$ is $z$ and $z/(2-z)$
+respectively instead of $1$. The proof of Lemma~\ref{lem:model-asymp} applies, for $\Omega$ with $A=2-\delta$ and $c_0$ so small that
+$2^{1-c_0}\ge2-\delta/2$, and gives \eqref{eq:SD} and \eqref{eq:SDz} for even $u$ with $h=\lambda_-$ and $h=\lambda_{-,\Omega}$, the latter for
+$1\le k\le(2-\delta)\lt$. Since $\lambda_-(0)=0$, the lower bound \eqref{eq:Mlower} now holds for $\eps\lt\le k\le C\lt$ (and, for $\Omega$,
+for $\eps\lt\le k\le(2-\delta)\lt$) only; these are the ranges in which it is used.
+
+With these changes, the proofs of Theorem~\ref{thm:tv}, Proposition~\ref{prop:local}, Theorems~\ref{thm:omega} and~\ref{thm:Omega} and
+Corollaries~\ref{cor:means} and~\ref{cor:ld} apply and give parts (i)--(v) of Theorem~\ref{thm:minus}; in the proof of Corollary~\ref{cor:means}(ii)
+one takes $0<z<2$, $\delta\in(0,2-z)$ and $w>1$ with $zw<2$ and $z(w-1)<(2-\delta)\log w$.
+
+For part (vi), Lemma~\ref{lem:Smean} holds with even $m$ and even $u$ in place of odd ones. Indeed, for $m=2m'$ we have
+$\fS(m)=2C_2f'(m')$ with $f'(m')=\prod_{p\mid m',\,p>2}\tfrac{p-1}{p-2}$, and $f'=1*g'$ with $g'$ supported on the odd squarefree integers and
+$g'(p)=1/(p-2)$; hence $\sum_{m'\le y/2}f'(m')=\tfrac y2\prod_{p>2}\bigl(1+\tfrac1{p(p-2)}\bigr)+O(y^{1/2})=\tfrac{y}{2C_2}+O(y^{1/2})$ and
+$\sum_{m\le y,\ m\ \mathrm{even}}\fS(m)=y+O(y^{1/2})$. Lemma~\ref{lem:uncovcof}
+holds for even $m$ with a larger absolute constant, and the proof of Theorem~\ref{thm:cofactor} applies with the upper bound sieve for
+the pairs $(q,mq+1)$.
+
+Theorem~\ref{thm:fixed} also has an analogue: for every fixed $k\ge K_*+2$ there are $\gg_kx(\lt)^{k-K_*-2}/\log^{2}x$ primes $p\le x$ such that
+$p-1$ is squarefree with exactly $k$ prime factors; in the proof one takes $u=2as\ell$ with $s$ a product of $k-K_*-2$ odd primes.
+
+\subsection{Numerical illustration}
+For $10^{7}<p\le2\cdot10^{7}$, the ratios of $\sum\log p\,\one_{\omega(p-1)=k}$ to the model sums over even $u$ are
+$1.0063$, $0.9977$, $1.0012$, $0.9985$, $1.0015$, $0.9886$ for $k=2,\dots,7$, and the corresponding ratios for $\Omega$ lie between
+$0.9968$ and $1.0050$ for $2\le k\le11$. The number of primes in this range with $p-1=mq$ and even cofactor $m\le M$ is $25375$, $173920$
+and $303387$ for $M=2$, $100$ and $1000$, against the predictions $25292.2$, $173676.6$ and $303122.0$. As in Section~\ref{sec:num}, this
+illustrates the model only.
+
 \section{Numerical illustration}\label{sec:num}
 
 Table~\ref{tab:num} compares $P_k$, $M_k$ and their analogues for $\Omega$ at $x=10^{7}$. The agreement illustrates
@@ -1083,7 +1254,7 @@ by a specialist.
 \bibitem{Li} J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, preprint, arXiv:2611.28392 (2026).
 \bibitem{LWW} G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, preprint, arXiv:2610.20242v2 (2026).
 \bibitem{Mot} Y.~Motohashi, \emph{An induction principle for the generalization of Bombieri's prime number theorem}, Proc. Japan Acad. \textbf{52} (1976), no.~6.
-\bibitem{OAI} OpenAI, \emph{The Poisson--Dirichlet law for prime predecessors}, manuscript (2026), cited as reference [17] in \cite{LWW}.
+\bibitem{OAI} OpenAI, \emph{The Poisson--Dirichlet law for prime predecessors}, manuscript dated September 24, 2026, available at \url{https://github.com/openai/math}; cited as reference [17] in \cite{LWW}.
 \bibitem{Ten} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, third edition, Grad. Stud. Math. \textbf{163}, Amer. Math. Soc., Providence, RI, 2015.
 \bibitem{Tim} N.~M.~Timofeev, \emph{The Hardy--Ramanujan and Hal\'asz inequalities for shifted primes}, Math. Notes \textbf{57} (1995), 522--535.
 \end{thebibliography}
