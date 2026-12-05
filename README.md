@@ -18,7 +18,7 @@
 | Lean による形式化 | 代数・組合せの補題 3 本のみ（`lean/`）。解析的な部分は未着手 |
 | 双子素数予想 | 未解決（2026-11-30 に公開成果を調べ直して確認）。この方法では届かない理由を `docs/04-findings-and-strategy.md`、残る距離の言い直しを `docs/15-literature-survey-2026-11.md` §3 に整理 |
 | 外部の成果の確認 | 2026-11-30 に初めて系統的に調査。それ以前の docs/01〜14 は 2026 年 6 月より後の成果を踏まえていない箇所がある |
-| 条件つきの定理（`docs/40`、`43`、`45`、`paper/`。2026-12-05〜06） | Lü–Wang–Wu の命題 4.2・5.3（査読前）が正しければ、$\omega(p+2)=k$ と $\Omega(p+2)=k$ となる素数の個数の漸近式などが出る。主張そのものは 2026-12-06 の検索では他に見つかっていない。**証明の道具は既存の原稿（Lichtman、OpenAI、Hu–Lü–Wang–Wu、Ford）の組み合わせで、新しい方法ではない**（`docs/46`）。専門家の確認は受けていない。双子素数予想（$k=1$）には届かない |
+| 条件つきの定理（`docs/40`、`43`、`45`、`48`、`49`、`paper/`。2026-12-05〜06） | Lü–Wang–Wu の命題 4.2・5.3（査読前）が正しければ、$\omega(p+2)=k$ と $\Omega(p+2)=k$ となる素数の個数の漸近式、$p+2$ が「素数 × 余因子 $m\le\exp((\log x)^{\theta})$」となる素数の個数の漸近式（$\theta>0.1$）などが出る。主張そのものは 2026-12-06 の検索では他に見つかっていない。**証明の道具は既存の原稿（Lichtman、OpenAI、Hu–Lü–Wang–Wu、Ford）の組み合わせで、新しい方法ではない**（`docs/46`）。専門家の確認は受けていない。双子素数予想（$k=1$）には届かない |
 
 P₂ は双子素数予想ではありません。P₂ で得られる p+2 は、小さい素数を含む多数の素因数を持ちます。
 
@@ -105,7 +105,9 @@ P₂ の論法は、こちらの独自のものではありません。次の原
 | `docs/45-local-law-for-Omega.md` | 条件つきの定理：同じ 2 つの命題の下で、$\varepsilon\log_2x\le k\le(3-\delta)\log_2x$ について $\#\{p\le x:\Omega(p+2)=k\}\sim\lambda_2^\Omega(\tfrac{k-1}{\log_2x})\,\tfrac{x}{\log^2x}\tfrac{(\log_2x)^{k-1}}{(k-1)!}$。新しい部品は、覆われていない数についての $\Omega$ を固定した無条件の上界（Ford 2021 の定理 1 を平方因子の部分ごとに使う）。系として $\sum_{p\le x}z^{\omega(p+2)}$（$z>0$）と $\sum_{p\le x}z^{\Omega(p+2)}$（$0<z<3$）の漸近式。Hu–Lü–Wang–Wu（2026）の $\tau_k(p+h)$ の結果との関係と定数の照合 |
 | `docs/46-novelty-search-2026-12-06.md` | 「まだ誰も公表していないか」の検索の記録（arXiv の math.NT の新着 1807 本、Lü–Wang–Wu の引用元、OpenAI の公開資料、ウェブ検索）と、新しさについての訂正。docs/40・43・45 の**主張**を述べた文書は見つからず。ただし証明の道具（$K$ 個組についての分割）は Lichtman（arXiv:2611.28392）の分割の変形で、新しくない。docs/43 と原稿の「新しい道具」という記述を訂正 |
 | `docs/47-next-candidates.md` | 次に出せそうな成果の候補（2026-12-06）。第 1 候補：$p+2=mq$（$q$ 素数、余因子 $m\le\exp((\log x)^\theta)$）となる素数 $p$ の個数の漸近式（条件つき、**未証明の見通し**）。ほかに一般の転送定理、量的な形、$p-1$ への拡張、大きな偏差、補題 P の形式化。模型の側の検算は `checks/almost_twin_cofactor.py` |
-| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、17 ページ）。docs/40、43、45 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md`。2026-12-06 に Lichtman、Ford（2024）、Fan への言及を加え、分割を「新しい道具」とする記述を訂正 |
+| `docs/48-small-cofactor.md` | 条件つきの定理 E：同じ 2 つの命題の下で、$p+2=mq$（$q$ 素数）の余因子が $m\le D$ である素数 $x<p\le2x$ の個数は $(1+o(1))\frac xL\log\frac{L}{L-\log D}$（$\exp(L^{\theta})\le D\le x^{1/3}$、$\theta>0.1$、$L=\log x$）。双子素数（$m=1$）には届かない。部品：任意の $\gamma$ についての Bombieri–Vinogradov 型の評価（補題 BV′）、印の素数が見えない関数についての転送（命題 G）。道具は既存 |
+| `docs/49-large-deviations.md` | 条件つきの系：$\#\{p\le x:\omega(p+2)\ge\kappa\log_2x\}$（$\kappa>1$）と $\le\kappa\log_2x$（$0<\kappa<1$）の漸近式。$\Omega$ は上側が $\kappa<3$ まで。局所的な漸近式を $k$ について足したもの |
+| `paper/` | 英語の原稿の下書き `local-laws-shifted-primes.tex`（と PDF、21 ページ）。docs/40、43、45、48、49 の条件つきの定理をまとめたもの。双線形の Bombieri–Vinogradov 型の評価、Selberg–Delange の公式からの取り出し、$\Omega$ についての上界は原稿の中に証明を書いた。確かめたことと、公開前にまだ確かめるべき箇所は `paper/README.md`。2026-12-06 に Lichtman、Ford（2024）、Fan への言及を加え、分割を「新しい道具」とする記述を訂正 |
 | `lean/` | Lean 4 のプロジェクト（Lean 4.36.0、Mathlib v4.36.0 で確認） |
 | `checks/` | 数値検算に使った Python スクリプト |
 
