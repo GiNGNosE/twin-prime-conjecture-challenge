@@ -43,7 +43,14 @@ $2^{32}$ までの全ての組（$h=2$：12739573 組）。素数の法 $m$ を 
 ## 2. 既存の研究との関係
 
 - Sahoo（arXiv:2111.09053）[文献]：法 4 で、双子素数の小さいほうが $1 \bmod 4$ に多いという数値の報告（$x\approx1.1\times10^{10}$ まで）。向きはこの文書の予測と同じ（$p\equiv1$ は $p+2\equiv3$、平方非剰余）。大きさの予測、素数の平方による説明、$p$ と $p+2$ の非対称、$h=4,6$ との対比はありません。なお法 4 だけでは、上のとおり偏りは揺らぎより小さく、こちらの $2^{32}$ までの計算でも符号は安定しません。
-- 検索した範囲：arXiv を「Chebyshev bias + twin primes」「Chebyshev's bias + prime pairs」「bias + Hardy–Littlewood + residue classes + prime pairs」「prime races + twin」「Chebyshev bias + prime tuples」で、ウェブを同種の語で検索（2026-12-06）。Rubinstein–Sarnak、Ford–Sneed（2 つの素数の積）、Lemke Oliver–Soundararajan（隣り合う素数）は別の対象です。**著者名での検索と、素数の競争（comparative prime number theory）の総説の確認はまだです。**「新しい」とはまだ書けません。
+- Puszkarz（arXiv:1807.00406）[文献]：双子素数の中央の数が平方因子を持つ 6 の倍数に寄るという数値の報告。平方剰余も素数の平方も出てこない。別の現象。
+- Lemke Oliver–Soundararajan（arXiv:1603.03720）[文献、前半は本文、後半は要約のみ]：対象は隣り合う素数（と $p_n,p_{n+k}$）で、差 $h$ を固定した組ではない。偏りの大きさは $1/\log x$ の程度で、出どころは Hardy–Littlewood の特異級数。$\Lambda$ と素数の数え方の差（素数の冪の項）は使っていない。Hardy–Littlewood の個数の誤差を $O(x^{1/2+\varepsilon})$ と置いている点は、こちらの前提と同じ向き。
+- Tao のブログ記事（2016-03-14、本文のみ、コメント欄は未読）[文献]：素数の平方による説明は素数 1 個の Chebyshev の偏りについて述べられ、組の偏りは「別の出どころ」とされている。双子素数については法 3 で類が決まるという事実だけ。
+- Martin–Scarfy の総説（arXiv:1202.3408）[文献、本文の約 3 割と残りの要約。文献表は未読]：双子素数・素数の組の競争の節はない。
+
+**検索の範囲（2026-12-06）**：arXiv の API で、語（Chebyshev bias × twin／Hardy–Littlewood／prime pairs／prime tuples、prime number races × twin、twin primes × quadratic residue／residue classes、twin prime × bias、cousin primes）と著者名（Fiorilli、Devin、Meng、Martin、Lemke Oliver）。ウェブ検索 4 回。同じ現象（差を固定した素数の組で、$h$ によって偏る側が決まり、大きさが素数の平方の個数で決まる）を述べた資料は見つかりませんでした。
+
+**限界**：arXiv の API は応答が不安定で、一部の問い合わせは再試行でようやく返った（著者名 Lemke Oliver は 0 件のままで、検索式が効いていない可能性が高い）。MathOverflow は取得できず未確認。雑誌だけに載った論文、MathSciNet、Rubinstein–Sarnak 以後の素数の競争の論文の本文は見ていません。仕組み自体（$\Lambda$ と素数の差から来る偏り）は古典的なので、専門家には既知、あるいは「言われればすぐ分かる」類である可能性は残ります [見立て]。したがって書けるのは「探した範囲では見つからなかった」までです。
 
 ## 3. 確かめていないこと
 
