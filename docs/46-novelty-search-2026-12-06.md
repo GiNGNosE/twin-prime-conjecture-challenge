@@ -105,6 +105,26 @@ Lichtman の証明の骨組み（2 節、4 節、6 節、7 節）：
 
 限界は 3 節・5 節と同じです。
 
+## 7. 追記：4 回目の検索（2026-12-07、予約した自動実行）
+
+結論：**同じ主張の論文は見つかっていません。今回は arXiv の 12 月 4 日投稿分が掲載されていて、5 節・6 節で残っていた穴の大部分が埋まりました。** 検索した時刻は協定世界時で 12 月 7 日（月）4 時 33 分〜4 時 37 分。API が返した数論の最新は 12-04 の 18 時 35 分（協定世界時）投稿の 1 本で、12-04 投稿分は 17 本でした。**12-04 の 19 時ごろ（締め切り）より後から週末にかけての投稿分は、まだ掲載されていません**（掲載は協定世界時で 12-08 の 1 時ごろの見込み [記憶：arXiv の掲載の日程]）。
+
+| 範囲 | 方法 | 結果 |
+| --- | --- | --- |
+| arXiv の math.NT、新しい順に 300 本（11-26〜12-04 投稿分。12-03 が 35 本、12-04 が 17 本） | 12-03 以降の題名と要旨を語で絞る（shifted prime(s)、Chowla、Liouville、Möbius、twin prime、prime factors、largest prime factor、$p+2$、$p-1$、Bombieri、Sathe、Erdős–Kac、parity、Titchmarsh、Hardy–Littlewood、local limit、prime predecessor、Poisson–Dirichlet）。12-04 の 17 本は題名を全部見た | 該当なし。語に当たったのは無関係の 6 本（下に記す）[文献：題名と要旨] |
+| 著者名（Lichtman、Zhiwei Wang、Jie Wu、Guangshi Lü、Teräväinen、Gorodetsky、Kevin Ford、Pilatte、Guangwei Hu） | API、更新順、12-01 以降の投稿・改訂 | 該当なし（12-01 以降の投稿・改訂は 1 本もない）[文献：題名] |
+| 語（shifted prime(s)、Chowla、prime predecessor(s)、Hardy–Littlewood–Chowla、Titchmarsh divisor、local limit ＋ prime、Sathe ＋ prime、Erdős–Kac、twin primes、largest prime factor） | 同上 | 12-01 以降は 3 本だけ：既知の 2 本の改訂（Sehrawat arXiv:2603.11196v18、Chowla の余弦問題 arXiv:2610.17160v4）と、下の arXiv:2612.06904 |
+| 既知の 3 本の版 | 番号で照会 | 変化なし：arXiv:2610.20242 は v2（11-19）、arXiv:2611.12756 は v1、arXiv:2611.28392 は v1 |
+| OpenAI の公開資料 | 更新履歴（最新 5 件） | 最新は 12-05 付（4 次元球面の原稿 6 本）のまま。それより後の更新はない |
+
+語に当たったが無関係と判断したもの [文献：題名と要旨]：
+
+- arXiv:2612.06904（Yu-jie Wang、12-04）：題に Chowla とあるが、剰余類の和集合についての Chowla の定理の類似で、加法的組合せ論。チャウラ予想やずらした素数とは別の話題。
+- arXiv:2612.04863（J. Wang, T. Zhu, X. Song、12-03）：ゴールドバッハ問題での Chen 型の評価の改良。篩の話題としては近いが、$\omega(p+b)$ の個数の法則ではない。
+- arXiv:2612.07569、arXiv:2612.05177（parity の語）、arXiv:2612.06113（Bombieri の語）、arXiv:2612.06532（prime factors の語）：$L$ 関数、岩澤理論、無理数度の話題。
+
+限界は 3 節・5 節と同じです。加えて、(1) 12-04 の締め切り後から 12-07 までの投稿分は未掲載なので、**12-08 以降にもう一度だけ検索が要ります**。(2) 今回はウェブ検索をしていません（予約した手順に含まれていないため）。(3) math.NT 以外の分類（math.PR、math.CO）だけに出された論文は、語と著者名の検索でしか拾えません。
+
 ## 文献
 
 - J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*：<https://arxiv.org/abs/2611.28392>
